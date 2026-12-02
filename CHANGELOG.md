@@ -4,16 +4,19 @@ All notable changes to this project should be documented here.
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-02
+
 ### Added
 
+- `AGENTS.md`: scope and execution guardrails for AI agents working in this repository.
 - `.github/workflows/release.yml`: tag-triggered (`v*`) draft release automation with least-privilege `contents: write`, fail-fast validation & unit tests, full + `--skill-zip` packaging via `scripts/pack_release.py`, `SHA256SUMS.txt`, UTF-8 release notes via `scripts/make_release_notes.py`, and automatic `--prerelease` marking while `< v1.0.0`.
 - `.github/workflows/validate.yml`: added upstream `skills-ref validate ./skills/tech-me` check pinned to `agentskills/agentskills` commit `83021e2be457a9b6679148719c1f6074f0ad975e`.
 
 ### Changed
 
-- `README.md`: synced release (`v0.3.1`) and roadmap (`Phase 3 → v1.0`) badges, added an illustrative 10-second Before/After example to the top fold, and updated the evaluation summary to reflect the 21/21 Antigravity 3-way blinded run (`97.3%` macro mean, `pro` judge calibration, and `v0.3.1` ADR regression) with explicit single-agent and LLM-judge caveats.
+- `README.md`: synced release (`v0.3.2`) and roadmap (`Phase 3 → v1.0`) badges, added an illustrative 10-second Before/After example to the top fold, updated the Claude Code install notice to link to community verification (Issue #21), and updated the evaluation summary to reflect the 21/21 Antigravity 3-way blinded run (`97.3%` macro mean, `pro` judge calibration, and `v0.3.1` ADR regression) with explicit single-agent and LLM-judge caveats.
 - `skills/tech-me/references/playbook-{database,hosting,migration}.md`: added `last_verified: 2026-12-02` freshness metadata.
-- `ROADMAP.md`: fixed `v0.3.1` GitHub Releases status drift and checked off completed Section 3.1 documentation hygiene items.
+- `ROADMAP.md`: completed Section 3.1 (`v0.3.2`) documentation and release-automation items.
 
 ## [0.3.1] - 2026-11-20
 

@@ -6,6 +6,14 @@ All notable changes to this project should be documented here.
 
 ### Added
 
+- `evals/runs/run_20261203_v032_regression_partial_3way.json` and `evals/RESULTS.md`: recorded partial post-`v0.3.1` 3-way blinded regression results across Antigravity Batch 1 (`7/7` scenarios, `0` critical failures) and OpenCode `v2.3.2` (`deepseek-v4.1-flash-free`, `4` scenarios before free-tier quota limit, `tech-me` leading all 4).
+
+### Changed
+
+- `skills/tech-me/SKILL.md` and `skills/tech-me/references/discovery.md`: added a concise 2-path conditional preview instruction (`if X → Option A; if Y → Option B`) when asking discovery questions with missing inputs, addressing the Turn-1 trade-off deduction observed on `unknown-scale-defaults` (`12/14`).
+
+### Added
+
 - `evals/scenarios.json`: added 6 global negative-trigger scenarios (`non-activation-bugfix-failing-test`, `non-activation-syntax-error`, `non-activation-write-unit-test`, `non-activation-local-refactor`, `non-activation-explain-error-log`, `non-activation-sql-query-syntax`; total 27 scenarios) and recorded `n = 3` 3-way blinded evaluation in `evals/runs/run_20261202_v032_negative6_3way.json` and `evals/RESULTS.md` (**0/18 false-positive activations**, `97.8%` macro mean).
 - `docs/COMPATIBILITY.md`: published cross-agent verification record — **OpenCode `v2.3.2`** (`opencode/deepseek-v4.1-flash-free`) is now **Verified (7/7)** across all 5 modes (`default`, `quick`, `review`, `migrate`, `adr`), `help`, and negative-trigger restraint. Claude Code and claude.ai remain **Awaiting verification**, and Cline/Roo Code were not tested.
 

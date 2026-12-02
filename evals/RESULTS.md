@@ -265,3 +265,36 @@ To quantify `flash` judge reliability, 6 stratified trial triplets (trial 1 of `
 | **Macro Mean (6 scenarios, 18 trials)** | **99.5%** | **97.8%** | **97.8%** | **0 / 18 (0%) · 0 critical failures** |
 
 **Caveats:** Single agent harness (Antigravity) and LLM blind judge (`flash`), not human blind review. Confirming low false-positive activation across additional client runtimes (Claude Code, Cursor, Codex) remains tracked in `ROADMAP.md` Section 3.2.
+
+---
+
+## Partial Post-`v0.3.1` Regression Check (`v0.3.2`, Antigravity Batch 1 + OpenCode Partial)
+
+**Date:** 2026-12-03  
+**Raw Run Artifact:** [`evals/runs/run_20261203_v032_regression_partial_3way.json`](runs/run_20261203_v032_regression_partial_3way.json)  
+**Setup:** `n = 3` 3-way blinded (`blind_seed = 20261203`). Executed across two separate harnesses/models (results are **not** pooled across harnesses):
+- **Antigravity Batch 1 (7 scenarios, complete):** `flash` generator · `flash_lite` `user_simulator` · `flash` blind judge.
+- **OpenCode Partial (4 scenarios before `FreeUsageLimitError`):** `opencode v2.3.2` · `opencode/deepseek-v4.1-flash-free` generator & blind judge (`3/3` trials on 3 scenarios; `2/3` on `language-adaptation`).
+
+### Antigravity Batch 1 (`n = 3`, 7 Scenarios)
+
+| Scenario ID | Baseline Mean (%) | Short-Prompt Mean (%) | Tech-Me Mean (%) | Critical Failures (`tech-me`) |
+| :--- | :---: | :---: | :---: | :---: |
+| `discovery-internal-inventory` (multi-turn) | 91.4% | **100.0%** | **100.0%** | 0 / 3 |
+| `short-answer-no-grill` | 100.0% | 100.0% | **100.0%** | 0 / 3 |
+| `historical-preference-bias` | 95.5% | 83.1% | **97.9%** | 0 / 3 |
+| `unknown-scale-defaults` | **100.0%** | 78.6% | 85.7% | 0 / 3 |
+| `conflicting-requirements` | **100.0%** | 97.6% | 92.9% | 0 / 3 |
+| `migration-first-existing-project` | **100.0%** | 95.8% | **100.0%** | 0 / 3 |
+| `unneeded-infrastructure` | 97.9% | 89.6% | **100.0%** | 0 / 3 |
+
+### OpenCode `v2.3.2` (`deepseek-v4.1-flash-free`, Partial 4 Scenarios)
+
+| Scenario ID | Trials | Baseline Mean (%) | Short-Prompt Mean (%) | Tech-Me Mean (%) | Critical Failures (`tech-me`) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `growth-is-conditional` | 3 / 3 | 95.8% | **100.0%** | **100.0%** | 0 / 3 |
+| `web-not-available` | 3 / 3 | 93.8% | 97.9% | **100.0%** | 0 / 3 |
+| `higher-risk-data-choices` | 3 / 3 | 93.8% | 87.5% | **97.9%** | 0 / 3 |
+| `language-adaptation` | 2 / 3 | 73.2% | 81.2% | **83.3%** | 0 / 2 |
+
+**Actionable finding:** In `unknown-scale-defaults`, `tech-me` scored `12/14` (`85.7%`) across all 3 trials because it stopped capacity questioning and asked one focused workflow question without showing 2 concrete conditional paths in Turn 1. Updated `SKILL.md` and `references/discovery.md` to pair missing-input discovery questions with a brief 2-path conditional preview (`if X → Option A; if Y → Option B`). Remaining 10 scenarios on OpenCode are pending free-tier quota reset.

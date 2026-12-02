@@ -16,7 +16,7 @@ Load only when the user's requirements are incomplete or an interview is useful.
 
 - Ask one question at a time, phrased in the user's language. One turn covers one decision; if two unknowns are independent, ask them in separate turns. Mention why it matters only when non-obvious.
 - If they don't understand a term, explain it in one or two sentences and give a concrete example.
-- Prefer a question that splits viable architectures (e.g., “must it run on your existing server?”) over a detailed question that would not change the answer.
+- Prefer a question that splits viable architectures (e.g., “must it run on your existing server?”) over a detailed question that would not change the answer. Pair it with a brief 2-path conditional preview (“if X → A; if Y → B”) when key inputs are missing so the user sees how the answer steers trade-offs.
 - Do not ask “what throughput?” when the user cannot reasonably know; use the simplest safe provisional baseline and define how to measure later.
 - If they mention a preferred stack, distinguish “must use,” “already deployed,” “team knows,” and “I like it.” All are different inputs.
 

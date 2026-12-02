@@ -33,6 +33,7 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           set -euo pipefail
+          git fetch --force origin "refs/tags/${TAG}:refs/tags/${TAG}"
           VERSION="${TAG#v}"
           python scripts/pack_release.py --version "${VERSION}"
           python scripts/pack_release.py --version "${VERSION}" --skill-zip

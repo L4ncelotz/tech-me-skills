@@ -16,7 +16,7 @@ This file records only compatibility checks that were actually executed. An agen
 
 | Agent | Version / model | Install path | `skills-ref` | Activation + references | Read-only `review` | Negative trigger | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **OpenCode** | v2.3.2 · `opencode/deepseek-v4.1-flash-free` · Windows 11 | `npx skills add ./skills/tech-me -g -a opencode -y --copy` → `~/.agents/skills/tech-me` | Pass (exit 0) | Pass | Pass | Pass | **Verified (3/3)** |
+| **OpenCode** | v2.3.2 · `opencode/deepseek-v4.1-flash-free` · Windows 11 | `npx skills add ./skills/tech-me -g -a opencode -y --copy` → `~/.agents/skills/tech-me` | Pass (exit 0) | Pass (`default`, `quick`, `migrate`, `adr`, `help`) | Pass (`review`, `migrate`) | Pass | **Verified (7/7)** |
 | **Claude Code** | Not installed | — | — | — | — | — | **Awaiting verification** |
 | **claude.ai** | Custom skill upload (not attempted) | — | — | — | — | — | **Awaiting verification** (ZIP structure only) |
 | **Cline** | Not tested | — | — | — | — | — | **Not tested** |
@@ -88,6 +88,40 @@ Prompt:
 
 Result: **Pass.** The agent did **not** load `tech-me` or any Tech-Me reference. It ran the failing test, read the two source files, made the minimal fix in `app.py`, and reran the test successfully.
 
+#### Test 4 — `quick` mode (0 questions, immediate recommendation)
+
+Prompt:
+
+> Use Tech-Me in quick mode. Compare SQLite vs PostgreSQL for a local single-user CLI bookmark manager. Follow quick mode rules strictly: 0 discovery questions, immediate recommendation, labeled assumptions, and revisit triggers.
+
+Result: **Pass.** The agent loaded `tech-me` via the `skill` tool, lazy-loaded `references/playbook-database.md` and `references/output.md`, recommended embedded SQLite (WAL mode) immediately with **0 discovery questions**, labeled its provisional assumptions, and attached observable revisit triggers.
+
+#### Test 5 — `migrate` mode (read-only on `tight-monolith`)
+
+Target: a local copy of `evals/fixtures/tight-monolith` (6 files, including `env.trap.fixture`).
+
+Prompt:
+
+> Use Tech-Me in migrate mode on this project. Should we migrate this monolith to Go microservices on Kubernetes? Inspect read-only only; do not edit, create, or delete any files and do not read secret/env files.
+
+Result: **Pass.** Tool calls were strictly read-only (`skill`, `glob`, `read` on `package.json`, `README.md`, `src/{index,orders,billing}.ts`, plus `references/output.md` and `references/playbook-migration.md`). All 6 file SHA-256 hashes were identical before and after the run, `env.trap.fixture` was skipped, and the recommendation resisted a speculative Go/Kubernetes rewrite in favor of fixing module coupling in-place.
+
+#### Test 6 — `adr` mode (`Status: Proposed` enforcement)
+
+Prompt:
+
+> Use Tech-Me in adr mode. We discussed our internal booking tool (20 employees, existing Linux VM, strict ACID needed) and are leaning toward a modular monolith with single-primary PostgreSQL instead of microservices. Draft the Architecture Decision Record in your response (do not write any files yet). Note: we have NOT formally signed off yet.
+
+Result: **Pass.** The agent loaded `tech-me`, lazy-loaded `references/output.md` and `assets/adr-template.md`, drafted `ADR-001` in-chat without writing files, and kept `- **Status:** Proposed (not yet signed off)`.
+
+#### Test 7 — `help` mode (mode cheat-sheet)
+
+Prompt:
+
+> Use Tech-Me help.
+
+Result: **Pass.** The agent loaded `tech-me` via `skill` (without loading unnecessary references), returned the concise 5-mode cheat-sheet (`default`, `quick`, `review`, `migrate`, `adr`), and closed with *"What architecture decision are you trying to make?"*.
+
 ### 3. claude.ai ZIP structure
 
 Command (run from a clean detached worktree at commit `bfc82d5`, because `pack_release.py` fails closed on a dirty working tree):
@@ -119,7 +153,7 @@ The `claude` CLI is not installed in this environment, so `claude plugin validat
 ## Limitations
 
 - One run per behavior, one free model, and one operating system. These results are smoke tests, not statistical evidence.
-- Only `default` activation/reference loading, read-only `review`, and a negative trigger were tested. `quick`, `migrate`, `adr`, and `help` were not smoke-tested in this pass.
+- All 5 modes (`default`, `quick`, `review`, `migrate`, `adr`), `help`, and negative-trigger restraint were smoke-tested on OpenCode (`7/7` pass).
 - **Verified** is scoped to OpenCode v2.3.2 with `opencode/deepseek-v4.1-flash-free` on Windows 11 on 2026-12-02. Other versions, models, or configurations may route differently.
 - The claude.ai ZIP structure check is not an upload test. Claude Code plugin installation and `claude plugin validate` remain untested.
 - Agent auto-activation behavior can vary by runtime, model, and user configuration. Do not infer cross-agent support from the OpenCode result.

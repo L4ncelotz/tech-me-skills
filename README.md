@@ -1,8 +1,8 @@
 # Tech-Me
 
 [![Validate Tech-Me](https://github.com/L4ncelotz/tech-me-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/L4ncelotz/tech-me-skills/actions/workflows/validate.yml)
-[![Release](https://img.shields.io/badge/release-v0.3.0-blue)](https://github.com/L4ncelotz/tech-me-skills/releases)
-[![Roadmap](https://img.shields.io/badge/roadmap-Phase%200.5%20%E2%86%92%20v1.0-blue)](ROADMAP.md)
+[![Release](https://img.shields.io/badge/release-v0.3.1-blue)](https://github.com/L4ncelotz/tech-me-skills/releases)
+[![Roadmap](https://img.shields.io/badge/roadmap-Phase%203%20%E2%86%92%20v1.0-blue)](ROADMAP.md)
 
 **Evidence-based technical architecture decisions, without the stack bias.**
 
@@ -11,6 +11,14 @@ Tech-Me is a portable Agent Skill that interviews you **only as much as needed**
 > Discover requirements. Challenge assumptions. Design with evidence.
 
 [Agent Skills format](https://agentskills.io/specification) · [Skills CLI](https://skills.sh/docs/cli)
+
+### 10-second example (illustrative)
+
+> **Prompt:** *"We're a 3-person team with a healthy monolith. Should we split into microservices on Kubernetes for future scale?"*
+
+| Typical LLM (Before) | With Tech-Me (After) |
+| :--- | :--- |
+| Jumps straight into a microservices + Kubernetes blueprint (API gateway, service mesh, Kafka, separate DBs) with speculative scale assumptions. | **Challenges the premise first:** recommends staying on a modular monolith unless a measured bottleneck exists, asks **1 focused question** (e.g., what actual incident or deploy coupling triggered this?), lists migration tax + rollback risk, and attaches an observable **revisit trigger**. |
 
 ## What it does
 
@@ -47,7 +55,7 @@ For local development (from the repository root):
 npx skills add ./skills/tech-me
 ```
 
-For Claude Code (plugin marketplace, **not yet verified with `claude plugin validate`**):
+For Claude Code (evaluated on Antigravity; plugin manifest follows the official spec and awaits [community verification](https://github.com/L4ncelotz/tech-me-skills/issues/21)):
 
 ```text
 /plugin marketplace add L4ncelotz/tech-me-skills
@@ -165,9 +173,9 @@ tech-me/
 │   ├── scenarios.json           # Scenario-based evaluation fixtures
 │   ├── RUBRIC.md                # Human scoring criteria
 │   ├── RUNBOOK.md               # Baseline vs skill-enabled procedure
-│   ├── RESULTS.md               # Step 6 behavioral evaluation report + v0.1.1 spot-check addendum
+│   ├── RESULTS.md               # Behavioral evaluation report (21/21 blind eval + v0.3.1 ADR regression)
 │   └── runs/                    # Recorded evaluation run outputs and metadata
-│                                # (incl. run_20261102_spotcheck.json, informal post-change check)
+│                                # (incl. 21-scenario 3-way blind runs and historical spot-checks)
 ├── scripts/
 │   ├── validate_repo.py         # Stdlib-only structural checks
 │   ├── pack_release.py          # Release packaging from committed Git tree
@@ -197,10 +205,9 @@ tech-me/
 Validation is organized into two distinct layers:
 
 1. **Structural Validation (`scripts/validate_repo.py`, `tests/`)**: Offline, zero-dependency deterministic checks verifying YAML frontmatter, relative reference integrity, plugin manifest parity, and evaluation scenario schema conformity (not a substitute for the upstream `skills-ref` specification validator).
-2. **Behavioral Evaluation Suite (`evals/`)**: Scenario-based qualitative evaluations comparing baseline and skill-enabled model behavior against [evals/RUBRIC.md](evals/RUBRIC.md) and [evals/RUNBOOK.md](evals/RUNBOOK.md).
-   - **Initial run (`evals/runs/run_20261029_step6.json`):** 3 sampled scenarios under `google-antigravity/gemini-3.8-flash` on 2026-10-29 (see [Evaluation Results](evals/RESULTS.md)).
-   - **Informal spot-check (`evals/runs/run_20261102_spotcheck.json`):** `deepseek-v4.1-flash-free`, `n = 1` per condition, non-blind on 2026-11-02 to regression-test v0.1.1 edits — **not comparable** to the main report and must never be read as a score trend.
-   - **Scope:** Findings describe specific prompt behaviors under fixed parameters and do **not** imply cross-agent certification across arbitrary client runtimes (e.g., Cursor, Claude Code, Cline), for which multi-agent empirical testing is ongoing prior to v1.0.
+2. **Behavioral Evaluation Suite (`evals/`)**: Scenario-based evaluations comparing `baseline`, a ~110-token `short-prompt`, and `tech-me` against [evals/RUBRIC.md](evals/RUBRIC.md) and [evals/RUNBOOK.md](evals/RUNBOOK.md).
+   - **Latest 21/21 3-way blinded run (2026-11-20, Antigravity harness, `n = 3` per condition):** `tech-me` achieved **97.3%** macro mean (`6/21` outright wins, `11` ties) vs. `baseline` **92.6%** (`2` critical failures) and `short-prompt` **91.8%** (`0` critical failures), using `flash` generator + `flash` blind judge (`pro` judge calibration on 6 stratified trials: `1.4 pp` mean abs difference, `6/6` rank agreement). The sole `tech-me` critical failure (`mode-adr-from-decision`) was fixed in `v0.3.1` and verified via `n = 3` 3-way blind regression (**16.00/16**, `0` critical failures). See [Evaluation Results](evals/RESULTS.md) for full breakdowns and historical runs (`run_20261029_step6.json`, `run_20261102_spotcheck.json`).
+   - **Caveats & Scope:** Executed on a **single agent harness (Antigravity)** and scored by an **LLM blind judge** (not independent human blind reviewers). Findings describe specific prompt behaviors under fixed parameters and do **not** imply cross-agent certification across arbitrary client runtimes (e.g., Claude Code, Cursor, Codex), for which cross-agent verification and human spot-checks remain required prior to `v1.0.0`.
 
 <details>
 <summary>Maintainer commands (requires Python 3.10+ for validation only, not for running the skill)</summary>

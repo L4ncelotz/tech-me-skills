@@ -64,7 +64,7 @@ This document is a planning guide, not a binding commitment. Task sizes are roug
 - [ ] **Full regression check on `v0.3.1+`:** Re-run the 21-scenario suite after the ADR fix to confirm zero regressions across non-ADR scenarios.
 - [ ] **Global trigger precision (Negative tests):** Add 5–10 routine non-architecture scenarios (bug fixes, syntax questions, local refactoring) to verify low false-positive activation when installed as a global user skill.
 - [ ] **Cross-agent smoke tests:** Verify installation, reference loading, read-only `review` safety, and all 5 modes (`default`, `quick`, `review`, `migrate`, `adr`) on **Claude Code** and **Cursor** (or **OpenAI Codex**).
-- [ ] **Publish `docs/COMPATIBILITY.md`:** Record verified pass/fail status per agent (mark nothing as `Supported` until tested).
+- [x] **Publish `docs/COMPATIBILITY.md`:** Record verified pass/fail status per agent (mark nothing as `Supported` until tested). OpenCode v2.3.2 is **Verified** for the three smoke checks; Claude Code and claude.ai remain **Awaiting verification**; Cline/Roo Code were not tested.
 
 ### 3.3 Multilingual Quality, Feedback Loop & Discovery (`v0.4.0` → `v0.5.0` · `S–M`)
 - [x] **Issue templates:** Added `.github/ISSUE_TEMPLATE/` for bug reports and feature requests *(refine fields if needed to capture mode, agent/model, and sanitized transcript)*.

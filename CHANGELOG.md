@@ -4,6 +4,10 @@ All notable changes to this project should be documented here.
 
 ## [Unreleased]
 
+### Added
+
+- `docs/COMPATIBILITY.md`: published the first cross-agent verification record. OpenCode v2.3.2 with `opencode/deepseek-v4.1-flash-free` is **Verified** for activation/reference loading, read-only `review`, and negative-trigger behavior; Claude Code and claude.ai remain **Awaiting verification**, and Cline/Roo Code were not tested.
+
 ## [0.3.2] - 2026-12-02
 
 ### Added

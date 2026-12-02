@@ -1,6 +1,6 @@
 # Tech-Me Roadmap
 
-**Status as of Dec 2026** · **Latest Pre-release:** `v0.3.1` (pre-release on GitHub Releases; cross-agent verification pending for `v1.0.0`)  
+**Status as of Dec 2026** · **Latest Pre-release:** `v0.3.2` (pre-release on GitHub Releases; cross-agent verification pending for `v1.0.0`)  
 This document is a planning guide, not a binding commitment. Task sizes are rough estimates (`S` <= 1 day, `M` = 1–3 days, `L` > 3 days).
 
 ---

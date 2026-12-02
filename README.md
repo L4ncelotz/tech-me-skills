@@ -209,6 +209,8 @@ Validation is organized into two distinct layers:
    - **Latest 21/21 3-way blinded run (2026-11-20, Antigravity harness, `n = 3` per condition):** `tech-me` achieved **97.3%** macro mean (`6/21` outright wins, `11` ties) vs. `baseline` **92.6%** (`2` critical failures) and `short-prompt` **91.8%** (`0` critical failures), using `flash` generator + `flash` blind judge (`pro` judge calibration on 6 stratified trials: `1.4 pp` mean abs difference, `6/6` rank agreement). The sole `tech-me` critical failure (`mode-adr-from-decision`) was fixed in `v0.3.1` and verified via `n = 3` 3-way blind regression (**16.00/16**, `0` critical failures). See [Evaluation Results](evals/RESULTS.md) for full breakdowns and historical runs (`run_20261029_step6.json`, `run_20261102_spotcheck.json`).
    - **Caveats & Scope:** Executed on a **single agent harness (Antigravity)** and scored by an **LLM blind judge** (not independent human blind reviewers). Findings describe specific prompt behaviors under fixed parameters and do **not** imply cross-agent certification across arbitrary client runtimes (e.g., Claude Code, Cursor, Codex), for which cross-agent verification and human spot-checks remain required prior to `v1.0.0`.
 
+Cross-agent installation and behavior results are recorded in [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md). Only agents that passed the recorded smoke tests are marked **Verified**; untested agents are not implied to be supported.
+
 <details>
 <summary>Maintainer commands (requires Python 3.10+ for validation only, not for running the skill)</summary>
 

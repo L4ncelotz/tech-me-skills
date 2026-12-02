@@ -1,5 +1,7 @@
 # Hosting & Compute Playbook
 
+> **last_verified:** 2026-12-02
+
 Load only when choosing where and how to deploy, scale, or operate workloads. Verify current hosting limits and pricing against primary docs if tools permit; never invent current tiers.
 
 ## Questions that split options

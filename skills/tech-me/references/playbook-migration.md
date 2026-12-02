@@ -1,5 +1,7 @@
 # Boundary & Migration Playbook
 
+> **last_verified:** 2026-12-02
+
 Load only when evaluating monolith vs modular monolith vs microservices, or migrating an existing system (`X -> Y`). Never propose a rewrite without observed constraint/bottleneck evidence.
 
 ## Questions that split options

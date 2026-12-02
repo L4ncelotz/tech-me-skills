@@ -1,5 +1,7 @@
 # Database & Storage Playbook
 
+> **last_verified:** 2026-12-02
+
 Load only when comparing databases, storage engines, caching, or persistence trade-offs. Do not invent prices, quotas, or benchmark numbers.
 
 ## Questions that split options

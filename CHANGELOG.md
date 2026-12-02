@@ -4,6 +4,12 @@ All notable changes to this project should be documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- `README.md`: synced release (`v0.3.1`) and roadmap (`Phase 3 → v1.0`) badges, added an illustrative 10-second Before/After example to the top fold, and updated the evaluation summary to reflect the 21/21 Antigravity 3-way blinded run (`97.3%` macro mean, `pro` judge calibration, and `v0.3.1` ADR regression) with explicit single-agent and LLM-judge caveats.
+- `skills/tech-me/references/playbook-{database,hosting,migration}.md`: added `last_verified: 2026-12-02` freshness metadata.
+- `ROADMAP.md`: fixed `v0.3.1` GitHub Releases status drift and checked off completed Section 3.1 documentation hygiene items.
+
 ## [0.3.1] - 2026-11-20
 
 ### Added

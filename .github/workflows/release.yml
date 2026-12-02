@@ -1,0 +1,69 @@
+name: Release Tech-Me
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Validate repository
+        run: python scripts/validate_repo.py
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Build release archives and checksums
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          VERSION="${TAG#v}"
+          python scripts/pack_release.py --version "${VERSION}"
+          python scripts/pack_release.py --version "${VERSION}" --skill-zip
+          (cd dist && sha256sum *.zip > SHA256SUMS.txt)
+          cat dist/SHA256SUMS.txt
+
+      - name: Extract UTF-8 release notes
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          VERSION="${TAG#v}"
+          python scripts/make_release_notes.py --version "${VERSION}"
+
+      - name: Create draft GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          VERSION="${TAG#v}"
+          ARGS=(
+            release create "${TAG}"
+            "dist/tech-me-${VERSION}.zip"
+            "dist/tech-me-skill-${VERSION}.zip"
+            "dist/SHA256SUMS.txt"
+            --draft
+            --title "${TAG}"
+            --notes-file "dist/release-notes-${VERSION}.md"
+          )
+          if [[ "${VERSION}" == 0.* || "${VERSION}" == *-* ]]; then
+            ARGS+=(--prerelease)
+          fi
+          gh "${ARGS[@]}"

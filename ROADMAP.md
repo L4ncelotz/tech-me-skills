@@ -57,7 +57,7 @@ This document is a planning guide, not a binding commitment. Task sizes are roug
 - [x] **Sync all docs to `v0.3.1+`:** Align `README.md`, `CHANGELOG.md`, and `ROADMAP.md` (eliminate remaining version drift).
 - [x] **Upgrade `README.md` top fold:** Feature one high-signal 10-second Before/After example (e.g., a 3-person team requesting microservices) and update the evaluation summary to reflect the latest 21-scenario blind eval (stating single-agent and LLM-judge caveats clearly).
 - [x] **Add playbook freshness metadata:** Add `last_verified` dates to `references/playbook-*.md`.
-- [ ] **Automate release artifacts:** Add `.github/workflows/release.yml` to build full ZIP, standalone `--skill-zip`, and SHA-256 checksums automatically on version tags.
+- [x] **Automate release artifacts:** Add `.github/workflows/release.yml` to build full ZIP, standalone `--skill-zip`, and SHA-256 checksums automatically on version tags.
 
 ### 3.2 Installation, Global Safety & Cross-Agent Verification (`v0.4.0` · `M`)
 - [ ] **Verify official packaging & plugin install:** Run `claude plugin validate .`, add `skills-ref validate` to CI, test `/plugin marketplace add L4ncelotz/tech-me-skills` (confirming `/tech-me:tech-me*` commands), and verify `tech-me-skill-<ver>.zip` upload on `claude.ai`. Remove unverified install warnings in `README.md` once passing.

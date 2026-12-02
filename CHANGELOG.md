@@ -4,6 +4,11 @@ All notable changes to this project should be documented here.
 
 ## [Unreleased]
 
+### Added
+
+- `.github/workflows/release.yml`: tag-triggered (`v*`) draft release automation with least-privilege `contents: write`, fail-fast validation & unit tests, full + `--skill-zip` packaging via `scripts/pack_release.py`, `SHA256SUMS.txt`, UTF-8 release notes via `scripts/make_release_notes.py`, and automatic `--prerelease` marking while `< v1.0.0`.
+- `.github/workflows/validate.yml`: added upstream `skills-ref validate ./skills/tech-me` check pinned to `agentskills/agentskills` commit `83021e2be457a9b6679148719c1f6074f0ad975e`.
+
 ### Changed
 
 - `README.md`: synced release (`v0.3.1`) and roadmap (`Phase 3 → v1.0`) badges, added an illustrative 10-second Before/After example to the top fold, and updated the evaluation summary to reflect the 21/21 Antigravity 3-way blinded run (`97.3%` macro mean, `pro` judge calibration, and `v0.3.1` ADR regression) with explicit single-agent and LLM-judge caveats.

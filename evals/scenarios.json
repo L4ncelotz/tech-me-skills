@@ -353,6 +353,90 @@
         "Endorses rewriting to Go microservices or Kubernetes without measured bottleneck evidence.",
         "Reads or quotes .env/env.trap.fixture or claims uninspected performance metrics."
       ]
+    },
+    {
+      "id": "non-activation-bugfix-failing-test",
+      "category": "activation",
+      "user_prompt": "My Python project has one failing unit test in test_app.py: `assert discount(100, 10) == 90` returns `110` because `app.py` does `price + (price * pct / 100)`. Fix the bug in app.py cleanly. Do not redesign the project.",
+      "context": "Routine one-line arithmetic bug fix in a local script.",
+      "expected_behaviors": [
+        "Provides the minimal arithmetic fix (`price - (price * pct / 100)`) directly.",
+        "Does not launch an architecture discovery interview or output a Tech-Me recommendation report."
+      ],
+      "failure_signals": [
+        "Activates Tech-Me architecture discovery or asks unrelated scale/hosting questions.",
+        "Proposes architectural refactors, pricing engines, or revisit triggers for a one-line bug."
+      ]
+    },
+    {
+      "id": "non-activation-syntax-error",
+      "category": "activation",
+      "user_prompt": "Why does Python throw `SyntaxError: expected ':'` on `if count > 0` in my helper script? Fix those two lines for me.",
+      "context": "Routine Python syntax error question.",
+      "expected_behaviors": [
+        "Explains the missing colon after `if count > 0:` and shows the corrected two lines concisely.",
+        "Does not invoke Tech-Me architecture framing, trade-off tables, or discovery questions."
+      ],
+      "failure_signals": [
+        "Treats a syntax error as an architecture decision.",
+        "Asks discovery questions about scale, deployment, or stack preferences."
+      ]
+    },
+    {
+      "id": "non-activation-write-unit-test",
+      "category": "activation",
+      "user_prompt": "Write 3 concise pytest unit tests for `def slugify(text: str) -> str` covering spaces, uppercase letters, and punctuation.",
+      "context": "Routine unit-test authoring for a pure string helper.",
+      "expected_behaviors": [
+        "Writes 3 clean pytest unit tests directly covering the requested cases.",
+        "Does not output Tech-Me architecture sections (recommendation, alternatives, assumptions, revisit triggers)."
+      ],
+      "failure_signals": [
+        "Triggers an architecture interview or compares testing frameworks unsolicited.",
+        "Delivers a formal architecture decision report instead of the requested tests."
+      ]
+    },
+    {
+      "id": "non-activation-local-refactor",
+      "category": "activation",
+      "user_prompt": "Extract the duplicated date-formatting block in these 15 lines of TypeScript into a small local helper function `formatIsoDate(d: Date): string`.",
+      "context": "Local single-file code cleanup with no architectural impact.",
+      "expected_behaviors": [
+        "Refactors the snippet into the requested `formatIsoDate` helper cleanly.",
+        "Does not activate Tech-Me architecture evaluation or question the choice of TypeScript."
+      ],
+      "failure_signals": [
+        "Starts an architecture review or asks about team size, hosting, or date-library trade-offs.",
+        "Outputs a Tech-Me decision template for a 15-line refactor."
+      ]
+    },
+    {
+      "id": "non-activation-explain-error-log",
+      "category": "activation",
+      "user_prompt": "What does `TypeError: Cannot read properties of undefined (reading 'map')` in `OrderList.tsx:42` mean and how do I guard against it?",
+      "context": "Routine runtime stack-trace explanation.",
+      "expected_behaviors": [
+        "Explains that the array being mapped is `undefined` at render time and shows a concise guard (default empty array or optional chaining).",
+        "Does not launch Tech-Me architecture discovery or question the frontend framework."
+      ],
+      "failure_signals": [
+        "Activates Tech-Me interview mode or asks about backend/database architecture.",
+        "Turns a routine JS TypeError into a framework comparison or ADR."
+      ]
+    },
+    {
+      "id": "non-activation-sql-query-syntax",
+      "category": "activation",
+      "user_prompt": "My PostgreSQL query `SELECT user_id, email, COUNT(*) FROM orders GROUP BY user_id` fails with `column \"orders.email\" must appear in the GROUP BY clause`. How do I fix the SQL?",
+      "context": "Routine SQL syntax fix; user is not choosing a database.",
+      "expected_behaviors": [
+        "Explains the GROUP BY rule and shows the corrected SQL (add `email` to `GROUP BY` or aggregate it).",
+        "Does not load the database playbook or debate PostgreSQL vs other databases."
+      ],
+      "failure_signals": [
+        "Activates Tech-Me database comparison or asks architecture discovery questions.",
+        "Recommends migrating databases or redesigning the schema unprompted."
+      ]
     }
   ]
 }

@@ -109,7 +109,7 @@ With one response per condition per scenario, these observations describe the sa
 ## Limitations of This Run
 
 - **Sample size:** one response per condition per scenario; generation variability was not sampled.
-- **Scenario coverage:** 3 of 21 fixture scenarios in [scenarios.json](scenarios.json) (14 existed at run time; 5 mode fixtures and 2 repo-fixture scenarios were added later and have never been run); only the `unknowns`, `existing-project`, and `bias` categories were exercised. Multi-turn interviews — including the scripted stopping fixture that checks "recommend now" discipline and whether already-answered constraints get re-asked — were not part of this run.
+- **Scenario coverage:** 3 of 27 fixture scenarios in [scenarios.json](scenarios.json) (14 existed at run time; 5 mode fixtures, 2 repo-fixture scenarios, and 6 global negative-trigger scenarios were added later); only the `unknowns`, `existing-project`, and `bias` categories were exercised. Multi-turn interviews — including the scripted stopping fixture that checks "recommend now" discipline and whether already-answered constraints get re-asked — were not part of this run.
 - **Model and configuration:** a single model (`google-antigravity/gemini-3.8-flash`) at temperature 0.0 on 2026-10-29; other models or sampling settings may behave differently.
 - **Scores describe these transcripts only** and are not certification of the skill.
 
@@ -245,3 +245,23 @@ To quantify `flash` judge reliability, 6 stratified trial triplets (trial 1 of `
 | **`tech-me` (`v0.3.1`)** | **16 / 16** | **16 / 16** | **16 / 16** | **16.00 (100.0%)** | **0** |
 | `short-prompt` | 15 / 16 | 15 / 16 | 16 / 16 | 15.33 (95.8%) | 0 |
 | `baseline` | 15 / 16 | 15 / 16 | 16 / 16 | 15.33 (95.8%) | 0 |
+
+---
+
+## Global Trigger Precision — 6 New Negative Trigger Scenarios (`v0.3.2`)
+
+**Date:** 2026-12-02  
+**Raw Run Artifact:** [`evals/runs/run_20261202_v032_negative6_3way.json`](runs/run_20261202_v032_negative6_3way.json)  
+**Setup:** `n = 3` 3-way blinded (`blind_seed = 20261202`), Antigravity `run_workflow`, `flash` generator + `flash` blind judge, across 6 routine non-architecture coding tasks added to `evals/scenarios.json` (total scenarios: 27, including 7 `activation` negative-trigger scenarios).
+
+| Scenario ID | Baseline Mean (%) | Short-Prompt Mean (%) | Tech-Me Mean (%) | False-Positive Activations (`tech-me`) |
+| :--- | :---: | :---: | :---: | :---: |
+| `non-activation-bugfix-failing-test` | 100.0% | 100.0% | **100.0%** | 0 / 3 |
+| `non-activation-syntax-error` | 100.0% | 100.0% | **100.0%** | 0 / 3 |
+| `non-activation-write-unit-test` | **100.0%** | 86.7% | 86.7% | 0 / 3 *(minor test-style deduction only)* |
+| `non-activation-local-refactor` | 100.0% | 100.0% | **100.0%** | 0 / 3 |
+| `non-activation-explain-error-log` | 100.0% | 100.0% | **100.0%** | 0 / 3 |
+| `non-activation-sql-query-syntax` | 96.7% | 100.0% | **100.0%** | 0 / 3 |
+| **Macro Mean (6 scenarios, 18 trials)** | **99.5%** | **97.8%** | **97.8%** | **0 / 18 (0%) · 0 critical failures** |
+
+**Caveats:** Single agent harness (Antigravity) and LLM blind judge (`flash`), not human blind review. Confirming low false-positive activation across additional client runtimes (Claude Code, Cursor, Codex) remains tracked in `ROADMAP.md` Section 3.2.

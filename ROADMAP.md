@@ -62,8 +62,8 @@ This document is a planning guide, not a binding commitment. Task sizes are roug
 ### 3.2 Installation, Global Safety & Cross-Agent Verification (`v0.4.0` · `M`)
 - [ ] **Verify official packaging & plugin install:** Run `claude plugin validate .`, add `skills-ref validate` to CI, test `/plugin marketplace add L4ncelotz/tech-me-skills` (confirming `/tech-me:tech-me*` commands), and verify `tech-me-skill-<ver>.zip` upload on `claude.ai`. Remove unverified install warnings in `README.md` once passing.
 - [ ] **Full regression check on `v0.3.1+`:** Re-run the 21-scenario suite after the ADR fix to confirm zero regressions across non-ADR scenarios.
-- [ ] **Global trigger precision (Negative tests):** Add 5–10 routine non-architecture scenarios (bug fixes, syntax questions, local refactoring) to verify low false-positive activation when installed as a global user skill.
-- [ ] **Cross-agent smoke tests:** Verify installation, reference loading, read-only `review` safety, and all 5 modes (`default`, `quick`, `review`, `migrate`, `adr`) on **Claude Code** and **Cursor** (or **OpenAI Codex**).
+- [x] **Global trigger precision (Negative tests):** Added 6 routine non-architecture scenarios (7 total negative-trigger scenarios in `evals/scenarios.json`: bug fixes, syntax errors, unit tests, local refactoring, error log explanation, SQL syntax) and verified **0/18 false-positive activations** (`97.8%` macro mean, `n = 3` 3-way blinded on Antigravity).
+- [ ] **Cross-agent smoke tests:** **OpenCode `v2.3.2` verified across all 5 modes + `help` + negative trigger (`7/7` in `docs/COMPATIBILITY.md`)**. Verify installation, reference loading, read-only `review` safety, and all 5 modes (`default`, `quick`, `review`, `migrate`, `adr`) on **Claude Code** and **Cursor** (or **OpenAI Codex**).
 - [x] **Publish `docs/COMPATIBILITY.md`:** Record verified pass/fail status per agent (mark nothing as `Supported` until tested). OpenCode v2.3.2 is **Verified** for the three smoke checks; Claude Code and claude.ai remain **Awaiting verification**; Cline/Roo Code were not tested.
 
 ### 3.3 Multilingual Quality, Feedback Loop & Discovery (`v0.4.0` → `v0.5.0` · `S–M`)

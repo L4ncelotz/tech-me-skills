@@ -6,7 +6,8 @@ All notable changes to this project should be documented here.
 
 ### Added
 
-- `docs/COMPATIBILITY.md`: published the first cross-agent verification record. OpenCode v2.3.2 with `opencode/deepseek-v4.1-flash-free` is **Verified** for activation/reference loading, read-only `review`, and negative-trigger behavior; Claude Code and claude.ai remain **Awaiting verification**, and Cline/Roo Code were not tested.
+- `evals/scenarios.json`: added 6 global negative-trigger scenarios (`non-activation-bugfix-failing-test`, `non-activation-syntax-error`, `non-activation-write-unit-test`, `non-activation-local-refactor`, `non-activation-explain-error-log`, `non-activation-sql-query-syntax`; total 27 scenarios) and recorded `n = 3` 3-way blinded evaluation in `evals/runs/run_20261202_v032_negative6_3way.json` and `evals/RESULTS.md` (**0/18 false-positive activations**, `97.8%` macro mean).
+- `docs/COMPATIBILITY.md`: published cross-agent verification record — **OpenCode `v2.3.2`** (`opencode/deepseek-v4.1-flash-free`) is now **Verified (7/7)** across all 5 modes (`default`, `quick`, `review`, `migrate`, `adr`), `help`, and negative-trigger restraint. Claude Code and claude.ai remain **Awaiting verification**, and Cline/Roo Code were not tested.
 
 ## [0.3.2] - 2026-12-02
 

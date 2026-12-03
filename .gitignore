@@ -23,3 +23,7 @@ htmlcov/
 # Temporary and log files
 *.tmp
 *.log
+
+# Local marketing and social preview assets (not committed)
+assets/launch/
+assets/tech-me-social-preview.jpg

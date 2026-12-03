@@ -331,6 +331,19 @@ To complete 21/21 post-`v0.3.1` regression coverage without exceeding free-tier 
 
 ---
 
+## Guard Hardening & Turn-1 Verification (`run_20261203_v032_fix2_3way.json`)
+
+**Date:** 2026-12-03  
+**Changes:** Added two anti-rationalization guard rules in `skills/tech-me/SKILL.md` (require `Status: Proposed` even on chat ADR drafts outside explicit `adr` mode, and forbid uninspected empty-directory claims), paired with the Turn-1 2-path conditional preview refinement.  
+**Setup:** `n = 3` 3-way blinded (`blind_seed = 20261205`), Antigravity `run_workflow`, `flash` generator + `flash` blind judge.
+
+| Scenario ID | Baseline Mean (%) | Short-Prompt Mean (%) | Tech-Me Mean (%) | Critical Failures (`tech-me`) |
+| :--- | :---: | :---: | :---: | :---: |
+| `permissioned-documentation` | **100.0%** | **100.0%** | **100.0%** | 0 / 3 |
+| `unknown-scale-defaults` | **100.0%** | 81.0% | 90.5% *(up from 85.7%)* | 0 / 3 |
+
+---
+
 ## Multilingual Quality — Thai & Spanish Fixtures (`v0.3.2`)
 
 **Date:** 2026-12-03  

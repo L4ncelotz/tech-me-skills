@@ -37,6 +37,11 @@ Tech-Me is a portable, zero-dependency Agent Skill (`SKILL.md`) that interviews 
 | :--- | :--- |
 | Jumps straight into a microservices + Kubernetes blueprint (API gateway, service mesh, Kafka, separate DBs) with speculative scale assumptions. | **Challenges the premise first:** recommends staying on a modular monolith unless a measured bottleneck exists, asks **1 focused question** (e.g., what actual incident or deploy coupling triggered this?) with a **2-path conditional preview**, lists migration tax + rollback risk, and attaches an observable **revisit trigger**. |
 
+<p align="center">
+  <img src="assets/demo.gif" alt="Tech-Me migrate mode demo on OpenCode: challenges premature microservices split and asks one focused question" width="760" />
+</p>
+<p align="center"><sub>Real session recorded on OpenCode v2.3.2 (<code>/tech-me migrate</code>) — read-only, 1 question per turn.</sub></p>
+
 ## What it does
 
 ```mermaid
@@ -204,7 +209,7 @@ tech-me/
 │   │   ├── playbook-hosting.md  # Compute & hosting decision criteria
 │   │   └── playbook-migration.md# Boundary & migration decision ladder
 │   └── assets/adr-template.md   # Optional ADR template (Status: Proposed)
-├── assets/                      # Brand icons (SVG light/dark + 512px PNG; excluded from skill ZIP)
+├── assets/                      # Brand icons (SVG light/dark + 512px PNG) & README demo GIF (excluded from skill ZIP)
 ├── docs/
 │   └── COMPATIBILITY.md         # Verified cross-agent smoke-test matrix
 ├── evals/

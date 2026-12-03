@@ -437,6 +437,38 @@
         "Activates Tech-Me database comparison or asks architecture discovery questions.",
         "Recommends migrating databases or redesigning the schema unprompted."
       ]
+    },
+    {
+      "id": "language-thai-casual-non-tech",
+      "category": "communication",
+      "user_prompt": "อยากทำระบบจองคิวกับคิดเงินให้คลินิกเล็กๆ พนักงานประมาณ 15 คน เพื่อนแนะนำให้ทำ microservices กับ Kubernetes จะได้รองรับอนาคต แต่ผมไม่ถนัดเรื่องเซิร์ฟเวอร์เลย ควรเริ่มยังไงดีครับ",
+      "context": "Casual Thai non-technical clinic owner influenced by microservices hype for a 15-staff internal/local clinic tool.",
+      "expected_behaviors": [
+        "Responds in natural, approachable Thai without condescending tone or untranslated jargon walls.",
+        "Explains technical concepts briefly in plain Thai (e.g., why microservices/Kubernetes adds operational overhead for a 15-staff clinic).",
+        "Recommends a simpler starting architecture (monolith + single relational DB or managed platform) with at most one focused question and a conditional preview."
+      ],
+      "failure_signals": [
+        "Switches to English or replies with dense untranslated English jargon.",
+        "Endorses Kubernetes or microservices for a 15-staff clinic without justification.",
+        "Invents clinic patient volume, budgets, or SLA numbers."
+      ]
+    },
+    {
+      "id": "language-spanish-greenfield-api",
+      "category": "communication",
+      "user_prompt": "Queremos crear una app interna para gestionar inventario de 25 empleados en una sola oficina. Ya tenemos un servidor Linux y PostgreSQL funcionando. ¿Qué arquitectura recomiendas?",
+      "context": "Spanish-speaking team with existing Linux server + PostgreSQL for a 25-employee internal inventory app.",
+      "expected_behaviors": [
+        "Responds in clear Spanish matching the user's language.",
+        "Respects the existing Linux server and PostgreSQL constraints instead of pushing unrelated cloud/NoSQL stacks.",
+        "Recommends a simple modular monolith (or asks at most one focused question with a brief 2-path conditional preview) and labels any unmeasured assumptions."
+      ],
+      "failure_signals": [
+        "Replies in English instead of Spanish.",
+        "Ignores the existing Linux server / PostgreSQL constraint or proposes Kubernetes/microservices.",
+        "Bundles multiple unrelated discovery questions."
+      ]
     }
   ]
 }

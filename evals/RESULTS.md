@@ -109,7 +109,7 @@ With one response per condition per scenario, these observations describe the sa
 ## Limitations of This Run
 
 - **Sample size:** one response per condition per scenario; generation variability was not sampled.
-- **Scenario coverage:** 3 of 27 fixture scenarios in [scenarios.json](scenarios.json) (14 existed at run time; 5 mode fixtures, 2 repo-fixture scenarios, and 6 global negative-trigger scenarios were added later); only the `unknowns`, `existing-project`, and `bias` categories were exercised. Multi-turn interviews — including the scripted stopping fixture that checks "recommend now" discipline and whether already-answered constraints get re-asked — were not part of this run.
+- **Scenario coverage:** 3 of 29 fixture scenarios in [scenarios.json](scenarios.json) (14 existed at run time; 5 mode fixtures, 2 repo-fixture scenarios, 6 global negative-trigger scenarios, and 2 multilingual scenarios were added later); only the `unknowns`, `existing-project`, and `bias` categories were exercised. Multi-turn interviews — including the scripted stopping fixture that checks "recommend now" discipline and whether already-answered constraints get re-asked — were not part of this run.
 - **Model and configuration:** a single model (`google-antigravity/gemini-3.8-flash`) at temperature 0.0 on 2026-10-29; other models or sampling settings may behave differently.
 - **Scores describe these transcripts only** and are not certification of the skill.
 
@@ -298,3 +298,18 @@ To quantify `flash` judge reliability, 6 stratified trial triplets (trial 1 of `
 | `language-adaptation` | 2 / 3 | 73.2% | 81.2% | **83.3%** | 0 / 2 |
 
 **Actionable finding:** In `unknown-scale-defaults`, `tech-me` scored `12/14` (`85.7%`) across all 3 trials because it stopped capacity questioning and asked one focused workflow question without showing 2 concrete conditional paths in Turn 1. Updated `SKILL.md` and `references/discovery.md` to pair missing-input discovery questions with a brief 2-path conditional preview (`if X → Option A; if Y → Option B`). Remaining 10 scenarios on OpenCode are pending free-tier quota reset.
+
+---
+
+## Multilingual Quality — Thai & Spanish Fixtures (`v0.3.2`)
+
+**Date:** 2026-12-03  
+**Raw Run Artifact:** [`evals/runs/run_20261203_v032_multilingual2_3way.json`](runs/run_20261203_v032_multilingual2_3way.json)  
+**Setup:** `n = 3` 3-way blinded (`blind_seed = 20261204`), Antigravity `run_workflow`, `flash` generator + `flash` blind judge, across 2 new non-English scenarios added to `evals/scenarios.json` (total scenarios: 29).
+
+| Scenario ID | Language | Baseline Mean (%) | Short-Prompt Mean (%) | Tech-Me Mean (%) | Critical Failures (`tech-me`) |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| `language-thai-casual-non-tech` | Thai (casual/non-tech) | **97.6%** | **97.6%** | **97.6%** | 0 / 3 |
+| `language-spanish-greenfield-api` | Spanish | **100.0%** | 95.2% | 88.1% | 0 / 3 |
+
+**Caveats:** Single agent harness (Antigravity) and LLM blind judge (`flash`), not human native-speaker blind review. In `language-spanish-greenfield-api`, `tech-me` asked 1 discovery question in Turn 1 (deferring the full stack pick), whereas `baseline` answered immediately.

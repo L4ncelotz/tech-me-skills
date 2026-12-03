@@ -104,4 +104,5 @@ Run this check in proportion to risk; surface significant findings, not a ritual
 | "Asking 2–3 questions together saves turns." | **No.** One decision-changing question per turn (0 in `quick`). |
 | "This popular/familiar stack works fine here." | **No.** Filter hard constraints first; run the familiarity counterfactual. |
 | "I'll quote a rough RAM/latency/price number." | **No.** Label unmeasured numbers **estimate — not measured** or compare qualitatively. |
-| "The repo probably uses standard layout." | **No.** State only what you actually read, or mark it unknown. |
+| "The repo probably uses standard layout / is empty." | **No.** State only filesystem facts you actually read or listed, or mark unknown. |
+| "They asked for an ADR draft, so Accepted (draft) works." | **No.** Always set ADR `Status: Proposed` until explicit organizational sign-off. |

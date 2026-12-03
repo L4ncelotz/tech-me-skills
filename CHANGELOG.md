@@ -6,6 +6,15 @@ All notable changes to this project should be documented here.
 
 ### Added
 
+- `evals/runs/run_20261203_v032_fix2_3way.json` and `evals/RESULTS.md`: verified `permissioned-documentation` (**100.0%**, `0/3` critical failures) and `unknown-scale-defaults` (**90.5%**, up from `85.7%`, `0/3` critical failures) via `n = 3` 3-way blinded evaluation on Antigravity.
+
+### Changed
+
+- `skills/tech-me/SKILL.md`: added two anti-rationalization guard rows enforcing `Status: Proposed` on any ADR draft (even outside explicit `adr` mode) and prohibiting uninspected filesystem/empty-directory claims.
+- `ROADMAP.md`: marked `Enable GitHub Discussions` complete in Section 3.3.
+
+### Added
+
 - `evals/runs/run_20261203_v032_regression_complete_3way.json` and `evals/RESULTS.md`: completed 21/21 post-`v0.3.1` regression coverage across OpenCode `v2.3.2` (`6` scenarios `n = 3`) and Antigravity (`8` remaining scenarios `n = 1`, **100.0%** and **0 critical failures** across all 8, including `mode-adr-from-decision` and `multi-turn-honor-stop-trigger`).
 
 - `evals/scenarios.json`: added 2 multilingual scenarios (`language-thai-casual-non-tech`, `language-spanish-greenfield-api`; total 29 scenarios) and recorded `n = 3` 3-way blinded evaluation in `evals/runs/run_20261203_v032_multilingual2_3way.json` and `evals/RESULTS.md` (**0/6 critical failures**, `97.6%` Thai / `88.1%` Spanish).

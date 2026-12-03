@@ -69,7 +69,7 @@ This document is a planning guide, not a binding commitment. Task sizes are roug
 ### 3.3 Multilingual Quality, Feedback Loop & Discovery (`v0.4.0` → `v0.5.0` · `S–M`)
 - [x] **Issue templates:** Added `.github/ISSUE_TEMPLATE/` for bug reports and feature requests *(refine fields if needed to capture mode, agent/model, and sanitized transcript)*.
 - [x] **Multilingual fixtures:** Added Thai (`language-thai-casual-non-tech`) and Spanish (`language-spanish-greenfield-api`) scenarios alongside `language-adaptation` (`evals/scenarios.json`, 29 total) and verified **0/6 critical failures** (`97.6%` Thai, `88.1%` Spanish, `n = 3` 3-way blinded on Antigravity).
-- [ ] **Enable GitHub Discussions:** Open categories for Q&A, real-world architecture examples, and failure reports.
+- [x] **Enable GitHub Discussions:** Enabled GitHub Discussions on `L4ncelotz/tech-me-skills` for Q&A, architecture examples, and failure reports.
 - [ ] **Global distribution:** Verify indexing and install flow on `skills.sh`, submit PRs to curated agent-skill awesome-lists, and share reproducible case studies (with full caveats) on developer channels (Show HN, `r/ClaudeAI`, `r/ExperiencedDevs`).
 
 **Exit Criteria:** Clean English docs, passing `claude plugin validate` and `skills-ref`, verified global trigger precision, `docs/COMPATIBILITY.md` published, and at least one round of external user feedback incorporated.

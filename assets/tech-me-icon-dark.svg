@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Tech-Me logo</title>
+  <g id="symbol">
+    <!-- Primary architectural T-lintel with 45-degree decision chamfer and central column -->
+    <path fill="#F8FAFC" d="M32 40 H192 L224 72 V84 H150 V216 H106 V84 H32 Z"/>
+    <!-- Left counterweight block (confirmed constraints) -->
+    <path fill="#F8FAFC" d="M32 112 H78 V216 H32 Z"/>
+    <!-- Right decision prism block (evidence-based trade-off accent) -->
+    <path fill="#2DD4BF" d="M178 112 H224 V184 L192 216 H178 Z"/>
+  </g>
+</svg>

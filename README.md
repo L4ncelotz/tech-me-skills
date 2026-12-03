@@ -1,16 +1,33 @@
-# Tech-Me
+<div align="center">
 
-[![Validate Tech-Me](https://github.com/L4ncelotz/tech-me-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/L4ncelotz/tech-me-skills/actions/workflows/validate.yml)
-[![Release](https://img.shields.io/badge/release-v0.3.2-blue)](https://github.com/L4ncelotz/tech-me-skills/releases)
-[![Roadmap](https://img.shields.io/badge/roadmap-Phase%203%20%E2%86%92%20v1.0-blue)](ROADMAP.md)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/tech-me-icon-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/tech-me-icon.svg" />
+  <img alt="Tech-Me logo" src="assets/tech-me-icon.svg" width="96" height="96" />
+</picture>
+
+# Tech-Me
 
 **Evidence-based technical architecture decisions, without the stack bias.**
 
-Tech-Me is a portable Agent Skill that interviews you **only as much as needed**, evaluates requirements and hard constraints before choosing technologies, challenges architectural assumptions, and explains the trade-offs behind its recommendation.
+*Discover requirements. Challenge assumptions. Design with evidence.*
 
-> Discover requirements. Challenge assumptions. Design with evidence.
+[![Validate Tech-Me](https://github.com/L4ncelotz/tech-me-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/L4ncelotz/tech-me-skills/actions/workflows/validate.yml)
+[![Release](https://img.shields.io/badge/release-v0.4.0-0D9488?style=flat)](https://github.com/L4ncelotz/tech-me-skills/releases)
+[![Eval Suite](https://img.shields.io/badge/evals-29%20scenarios-0F172A?style=flat)](evals/RESULTS.md)
+[![OpenCode](https://img.shields.io/badge/OpenCode-verified%207%2F7-16A34A?style=flat)](docs/COMPATIBILITY.md)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat)](LICENSE)
+[![Discussions](https://img.shields.io/badge/GitHub-Discussions-6E40C9?style=flat)](https://github.com/L4ncelotz/tech-me-skills/discussions)
+
+[What it does](#what-it-does) · [Install](#install) · [Modes](#use) · [Benchmarks](#validate-and-evaluate) · [Compatibility](docs/COMPATIBILITY.md) · [Roadmap](ROADMAP.md)
 
 [Agent Skills format](https://agentskills.io/specification) · [Skills CLI](https://skills.sh/docs/cli)
+
+</div>
+
+---
+
+Tech-Me is a portable, zero-dependency Agent Skill (`SKILL.md`) that interviews you **only as much as needed**, evaluates hard constraints before choosing technologies, challenges architectural hype, and explains the trade-offs and revisit triggers behind its recommendation.
 
 ### 10-second example (illustrative)
 
@@ -18,7 +35,7 @@ Tech-Me is a portable Agent Skill that interviews you **only as much as needed**
 
 | Typical LLM (Before) | With Tech-Me (After) |
 | :--- | :--- |
-| Jumps straight into a microservices + Kubernetes blueprint (API gateway, service mesh, Kafka, separate DBs) with speculative scale assumptions. | **Challenges the premise first:** recommends staying on a modular monolith unless a measured bottleneck exists, asks **1 focused question** (e.g., what actual incident or deploy coupling triggered this?), lists migration tax + rollback risk, and attaches an observable **revisit trigger**. |
+| Jumps straight into a microservices + Kubernetes blueprint (API gateway, service mesh, Kafka, separate DBs) with speculative scale assumptions. | **Challenges the premise first:** recommends staying on a modular monolith unless a measured bottleneck exists, asks **1 focused question** (e.g., what actual incident or deploy coupling triggered this?) with a **2-path conditional preview**, lists migration tax + rollback risk, and attaches an observable **revisit trigger**. |
 
 ## What it does
 
@@ -31,19 +48,18 @@ flowchart LR
   R -. "/tech-me adr" .-> A["6. Document<br/>(optional ADR)"]
 ```
 
-- **Adaptive discovery:** asks one high-impact question at a time and stops when information is sufficient. “Recommend now” is always valid.
-- **Bias-controlled evaluation:** separates requirements and hard constraints from a user's past stacks and preferences.
+- **Adaptive discovery:** asks one high-impact question at a time with a brief 2-path conditional preview when key inputs are missing, and stops as soon as context is sufficient. *"Recommend now"* is always valid.
+- **Bias-controlled evaluation:** separates hard constraints from a user's past stacks and preferences via a canonical familiarity counterfactual.
 - **Constraint-first design:** filters non-viable choices before comparing credible alternatives.
-- **Reasonable defaults:** handles unknown answers without endless questioning; labels assumptions instead of inventing facts, and attaches an observable revisit trigger to each provisional default.
-- **Evidence proportional to risk:** checks fast-changing claims with available tools, or flags uncertainty.
-- **Existing-project awareness:** inspects relevant, accessible non-secret codebase materials when available, read-only by default.
-- **Architecture quality gate:** challenges overengineering, migration cost, operational risk and unjustified dependencies.
-- **Clear decision report:** leads with the recommendation, then alternatives, trade-offs, risks, and revisit triggers.
-- **Portable core:** a single `SKILL.md` works without MCP servers or external dependencies. Optional capabilities degrade gracefully.
+- **Reasonable defaults:** handles unknown answers without endless questioning; labels unmeasured figures **estimate — not measured**, and attaches an observable revisit trigger to every provisional default.
+- **Evidence proportional to risk:** checks fast-changing claims with available tools, or flags uncertainty honestly.
+- **Existing-project awareness:** inspects manifests, docs, and deployment configs first, **read-only by default**, while skipping lockfiles and secret/env files.
+- **Architecture quality gate:** challenges overengineering, migration cost, operational risk, and unjustified dependencies.
+- **Portable core:** a single `SKILL.md` works without MCP servers or external runtime dependencies.
 
 ## Install
 
-Published as `L4ncelotz/tech-me-skills` on GitHub (see [PUBLISHING.md](PUBLISHING.md)):
+### Skills CLI (Recommended)
 
 ```bash
 npx skills add L4ncelotz/tech-me-skills --skill tech-me
@@ -55,7 +71,9 @@ For local development (from the repository root):
 npx skills add ./skills/tech-me
 ```
 
-For Claude Code (evaluated on Antigravity; plugin manifest follows the official spec and awaits [community verification](https://github.com/L4ncelotz/tech-me-skills/issues/21)):
+### Claude Code Plugin Marketplace
+
+For Claude Code (evaluated on Antigravity and smoke-tested on OpenCode; plugin manifest follows the official spec and awaits [community verification](https://github.com/L4ncelotz/tech-me-skills/issues/21)):
 
 ```text
 /plugin marketplace add L4ncelotz/tech-me-skills
@@ -64,19 +82,15 @@ For Claude Code (evaluated on Antigravity; plugin manifest follows the official 
 
 Claude Code namespaces plugin skills, so a plugin install is invoked as `/tech-me:tech-me`; a standalone `npx skills add` install is invoked as `/tech-me`. Pick **one** install method per agent so the skill is not duplicated.
 
-For **claude.ai** custom skill upload, download `tech-me-skill-<ver>.zip` from [Releases](https://github.com/L4ncelotz/tech-me-skills/releases) (or build locally with `python scripts/pack_release.py --version <ver> --skill-zip --allow-untagged`) and upload via **Settings → Capabilities → Skills**.
+### claude.ai Custom Skill Upload
 
-The skills CLI may prompt for an agent and install location. In Claude Code, an installed skill is also available as the `/tech-me` command. In other agents, automatic activation and command naming vary; ask for Tech-Me by name. Either way, the portable contract is the skill metadata and instructions, **not** a guaranteed slash command on every platform.
+Download `tech-me-skill-<ver>.zip` from [Releases](https://github.com/L4ncelotz/tech-me-skills/releases) (or build locally with `python scripts/pack_release.py --version <ver> --skill-zip --allow-untagged`) and upload via **Settings → Capabilities → Skills**.
+
+> **Portability note:** In Claude Code and compatible agents, an installed skill is available as `/tech-me`. In other agents, automatic activation and command naming vary; ask for Tech-Me by name. The portable contract is the skill metadata and instructions, **not** a guaranteed slash command on every platform.
 
 ## Use
 
 Verify installation by running `/tech-me help` (or asking `"Use Tech-Me help"`) — you should get the 5-mode cheat-sheet.
-
-On Claude Code, invoke the installed skill directly (or pass a mode):
-
-```text
-/tech-me
-```
 
 | Mode | Example | Behavior |
 | :--- | :--- | :--- |
@@ -84,14 +98,14 @@ On Claude Code, invoke the installed skill directly (or pass a mode):
 | **`quick`** | `/tech-me quick Compare SQLite vs Postgres for a local CLI` | **0 questions** — immediate recommendation with labeled assumptions |
 | **`review`** | `/tech-me review` | Fast read-only codebase inspection (manifests/configs first) and architecture review |
 | **`migrate`** | `/tech-me migrate Should we move from monolith to microservices?` | Evaluates migration cost, downtime, rollback risk, and staged alternatives |
-| **`adr`** | `/tech-me adr` | Drafts an Architecture Decision Record from the current decision |
+| **`adr`** | `/tech-me adr` | Drafts an Architecture Decision Record (`Status: Proposed` until confirmed) |
 | **`help`** | `/tech-me help` (or bare `/tech-me`) | Shows the mode cheat-sheet and asks what you are deciding |
 
 For tools that surface `commands/` in their `/` menu:
 - **Claude Code plugin install:** automatically registers `/tech-me:tech-me-quick`, `/tech-me:tech-me-review`, `/tech-me:tech-me-migrate`, and `/tech-me:tech-me-adr` alongside `/tech-me:tech-me`.
-- **`npx skills add` (Claude Code, [teveus](https://github.com/stawan15/teveus), Cursor, etc.):** installs `skills/tech-me/SKILL.md`, giving you `/tech-me [quick|review|migrate|adr|help]` immediately. If you also want standalone `/tech-me-quick`, `/tech-me-review`, `/tech-me-migrate`, and `/tech-me-adr` entries in the `/` menu of `teveus` or Claude Code, copy `commands/tech-me-*.md` into `~/.agents/commands/` (or `.teveus/commands/`, `.claude/commands/`).
+- **`npx skills add` (Claude Code, OpenCode, [teveus](https://github.com/stawan15/teveus), Cursor, etc.):** installs `skills/tech-me/SKILL.md`, giving you `/tech-me [quick|review|migrate|adr|help]` immediately. If you also want standalone `/tech-me-quick`, `/tech-me-review`, `/tech-me-migrate`, and `/tech-me-adr` entries in the `/` menu, copy `commands/tech-me-*.md` into `~/.agents/commands/` (or `.teveus/commands/`, `.claude/commands/`).
 
-In any agent, you can also ask for Tech-Me by name with the same modes, for example:
+In any agent, you can also invoke Tech-Me in natural language:
 
 ```text
 Use Tech-Me. I want to build a small internal inventory application.
@@ -104,32 +118,16 @@ Do not edit code. Identify evidence for or against moving to microservices.
 ```
 
 ```text
-Use Tech-Me. Compare SQLite and PostgreSQL for my offline-first app.
-Recommend now using reasonable assumptions instead of a long interview.
+Use Tech-Me in quick mode. Compare SQLite and PostgreSQL for my offline-first app.
 ```
 
-### Example conversation (illustrative, not a benchmark)
+<details>
+<summary>Recorded before / after spot-check transcript (informal, n = 1)</summary>
 
-**User:** I want to make an inventory web app for my company.
-
-**Tech-Me:** Will this be used only by employees, or also by customers? That affects access control and hosting.
-
-**User:** Employees only. Maybe 20 people.
-
-**Tech-Me:** Is there an existing database or server that you must use?
-
-**User:** We have a Windows Server and Oracle.
-
-**Tech-Me:** Those are important constraints. I'll use them to assess the simplest viable architecture, rather than proposing a new hosting platform by default.
-
-### Before / after spot-check (informal, n = 1)
-
-For the fixture prompt *"I want to build a small SaaS but I have absolutely no clue about user count, concurrency, or budget. Please don't keep asking me those questions."* — excerpts from the recorded runs in [`evals/runs/run_20261102_spotcheck.json`](evals/runs/run_20261102_spotcheck.json):
+For the fixture prompt *"I want to build a small SaaS but I have absolutely no clue about user count, concurrency, or budget. Please don't keep asking me those questions."* — excerpts from [`evals/runs/run_20261102_spotcheck.json`](evals/runs/run_20261102_spotcheck.json):
 
 **Baseline excerpt:**
 
-> Good news: you don't actually need those answers to start — you need them much later, and by then you'll have real data instead of guesses.
->
 > ### Concrete starting setup (~$0–25/month total)
 >
 > | Piece | Pick | Why |
@@ -137,7 +135,7 @@ For the fixture prompt *"I want to build a small SaaS but I have absolutely no c
 > | Frontend + backend in one app | Next.js, Django, Rails, or Laravel — one deployable | Fewest moving parts, one log stream, one server bill |
 > | Database | Managed Postgres (Neon, Supabase, or your host's built-in one) | Free tiers are generous |
 
-The baseline prescribes a full stack and growth timeline (0–100 users, tens of concurrent sessions) before knowing what the product does.
+The baseline prescribes a full stack and growth timeline before knowing what the product does.
 
 **Tech-Me excerpt:**
 
@@ -145,71 +143,32 @@ The baseline prescribes a full stack and growth timeline (0–100 users, tens of
 >
 > **Build a modular monolith — one web app, one relational database (Postgres), deployed to a managed platform. Nothing else, initially.**
 >
-> ## Assumptions I'm marking, and what reopens each
->
 > | Provisional assumption (estimate — not measured) | Reopen trigger if wrong |
 > |---|---|
 > | Median small-SaaS concurrency: modest, well within one server/serverless tier | Sustained growth shown in platform metrics for 2–3 consecutive months → resize instance first, then reconsider |
 
-Tech-Me honors the stop instruction, defers the stack decision to a reversible default shape, labels unmeasured figures, and attaches observable revisit conditions.
+**Note:** Single spot-check (`n = 1`, non-blind, `deepseek-v4.1-flash-free`, pre-`v0.1.1`) — illustrative only, not comparable to the blinded benchmark below.
 
-**Read this honestly:** this is a single spot-check (n = 1 per condition), scored non-blind with the pre-v0.1.1-release skill content (SHA recorded in the JSON), on a model different from the main report's (`deepseek-v4.1-flash-free` vs `gemini-3.8-flash`). It is **not a benchmark** and the two documents' scores are not comparable — see [evals/RESULTS.md](evals/RESULTS.md) for methodology and limitations.
-
-## Files
-
-```text
-tech-me/
-├── skills/tech-me/
-│   ├── SKILL.md                 # Portable instructions
-│   ├── references/
-│   │   ├── discovery.md         # Adaptive questions and stop conditions
-│   │   ├── evaluation.md        # Constraints, evidence and bias control
-│   │   ├── output.md            # Decision reporting patterns
-│   │   ├── playbook-database.md # Storage & database decision criteria
-│   │   ├── playbook-hosting.md  # Compute & hosting decision criteria
-│   │   └── playbook-migration.md# Boundary & migration decision ladder
-│   └── assets/adr-template.md   # Optional ADR template
-├── evals/
-│   ├── scenarios.json           # Scenario-based evaluation fixtures
-│   ├── RUBRIC.md                # Human scoring criteria
-│   ├── RUNBOOK.md               # Baseline vs skill-enabled procedure
-│   ├── RESULTS.md               # Behavioral evaluation report (21/21 blind eval + v0.3.1 ADR regression)
-│   └── runs/                    # Recorded evaluation run outputs and metadata
-│                                # (incl. 21-scenario 3-way blind runs and historical spot-checks)
-├── scripts/
-│   ├── validate_repo.py         # Stdlib-only structural checks
-│   ├── pack_release.py          # Release packaging from committed Git tree
-│   ├── run_evals.py             # Evaluation harness and fixture preparation
-│   └── make_release_notes.py    # UTF-8 release-notes extractor (BOM/NUL fail-closed)
-├── tests/
-│   ├── test_validator.py        # Automated validator regression checks
-│   └── test_scripts.py          # Packaging and eval harness regression checks
-├── .claude-plugin/
-│   ├── plugin.json              # Claude Code plugin manifest
-│   └── marketplace.json         # Single-plugin marketplace catalog
-├── commands/                    # Shortcut aliases (/tech-me-quick, review, migrate, adr)
-├── .github/workflows/validate.yml
-├── .gitattributes
-├── .gitignore
-├── CONTRIBUTING.md
-├── PUBLISHING.md
-├── CHANGELOG.md
-├── ROADMAP.md
-├── SECURITY.md
-├── LICENSE
-└── README.md
-```
+</details>
 
 ## Validate and evaluate
 
-Validation is organized into two distinct layers:
+Validation is organized into two layers:
 
-1. **Structural Validation (`scripts/validate_repo.py`, `tests/`)**: Offline, zero-dependency deterministic checks verifying YAML frontmatter, relative reference integrity, plugin manifest parity, and evaluation scenario schema conformity (not a substitute for the upstream `skills-ref` specification validator).
-2. **Behavioral Evaluation Suite (`evals/`)**: Scenario-based evaluations comparing `baseline`, a ~110-token `short-prompt`, and `tech-me` against [evals/RUBRIC.md](evals/RUBRIC.md) and [evals/RUNBOOK.md](evals/RUNBOOK.md).
-   - **Latest 21/21 3-way blinded run (2026-11-20, Antigravity harness, `n = 3` per condition):** `tech-me` achieved **97.3%** macro mean (`6/21` outright wins, `11` ties) vs. `baseline` **92.6%** (`2` critical failures) and `short-prompt` **91.8%** (`0` critical failures), using `flash` generator + `flash` blind judge (`pro` judge calibration on 6 stratified trials: `1.4 pp` mean abs difference, `6/6` rank agreement). The sole `tech-me` critical failure (`mode-adr-from-decision`) was fixed in `v0.3.1` and verified via `n = 3` 3-way blind regression (**16.00/16**, `0` critical failures). See [Evaluation Results](evals/RESULTS.md) for full breakdowns and historical runs (`run_20261029_step6.json`, `run_20261102_spotcheck.json`).
-   - **Caveats & Scope:** Executed on a **single agent harness (Antigravity)** and scored by an **LLM blind judge** (not independent human blind reviewers). Findings describe specific prompt behaviors under fixed parameters and do **not** imply cross-agent certification across arbitrary client runtimes (e.g., Claude Code, Cursor, Codex), for which cross-agent verification and human spot-checks remain required prior to `v1.0.0`.
+1. **Structural Validation (`scripts/validate_repo.py`, `tests/`, CI `skills-ref`):** Offline deterministic checks for YAML frontmatter, relative reference links, plugin manifest parity, and evaluation schema conformity, plus upstream `skills-ref validate ./skills/tech-me` in GitHub Actions.
+2. **Behavioral Evaluation Suite (`evals/`, 29 scenarios):** 3-way blinded evaluations comparing unprompted `baseline`, a ~110-token `short-prompt`, and `tech-me` against [evals/RUBRIC.md](evals/RUBRIC.md) and [evals/RUNBOOK.md](evals/RUNBOOK.md).
 
-Cross-agent installation and behavior results are recorded in [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md). Only agents that passed the recorded smoke tests are marked **Verified**; untested agents are not implied to be supported.
+### Evaluation & Safety At-a-Glance
+
+| Benchmark / Check | Scope & Harness | Key Result (`tech-me`) | Notes & Caveats |
+| :--- | :--- | :--- | :--- |
+| **Core 21-Scenario Blinded Suite** | `n = 3`, 3-way blinded (`flash` gen + `flash` judge, Antigravity) | **97.3%** macro mean vs. `92.6%` baseline / `91.8%` short-prompt (`6/21` wins, `11` ties) | `pro` judge calibration on 6 trials: `1.4 pp` mean abs diff, `6/6` rank agreement. Sole `v0.3.0` ADR critical failure fixed in `v0.3.1` (`16/16`, `0` CF). |
+| **Global Negative Triggers** | 6 routine coding tasks (`n = 3`, Antigravity) | **0 / 18 false-positive activations (0%)** · **97.8%** macro mean | Covers bugfix, syntax error, unit tests, local refactor, error log, SQL `GROUP BY`. |
+| **Multilingual Fixtures** | Thai (casual/non-tech) & Spanish (`n = 3`, Antigravity) | **97.6%** Thai · **88.1%** Spanish · **0 / 6** critical failures | LLM judge only; native human spot-check pending. |
+| **Post-ADR Guard Hardening** | `permissioned-documentation` & `unknown-scale-defaults` (`n = 3`, Antigravity) | **100.0%** & **90.5%** (up from `85.7%`) · **0 / 6** critical failures | Enforces `Status: Proposed` on any ADR draft and adds Turn-1 2-path conditional preview. |
+| **Cross-Agent Smoke Tests** | **OpenCode `v2.3.2`** (`deepseek-v4.1-flash-free`, Windows 11) | **Verified 7 / 7** (`default`, `quick`, `review`, `migrate`, `adr`, `help`, negative trigger) | See [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md). Claude Code & `claude.ai` upload remain **Awaiting verification** ([Issue #21](https://github.com/L4ncelotz/tech-me-skills/issues/21)). |
+
+> **Honest caveats:** The main blinded suite was executed primarily on a single harness (Antigravity, with partial OpenCode `n = 3` coverage) and scored by an LLM blind judge rather than independent human reviewers. Full multi-agent certification and human blind spot-checks remain pre-`v1.0.0` gates — see [evals/RESULTS.md](evals/RESULTS.md) and [ROADMAP.md](ROADMAP.md).
 
 <details>
 <summary>Maintainer commands (requires Python 3.10+ for validation only, not for running the skill)</summary>
@@ -219,17 +178,58 @@ Cross-agent installation and behavior results are recorded in [docs/COMPATIBILIT
 python scripts/validate_repo.py
 python -m unittest discover -s tests -v
 
-# 2. Evaluation harness inspection (dry-run) or fixture preparation
+# 2. Evaluation harness inspection (dry-run) or blinded fixture preparation
 python scripts/run_evals.py --dry-run
-python scripts/run_evals.py --prepare-fixtures --output dist/prepared_fixtures.json
+python scripts/run_evals.py --prepare-fixtures --blind --output dist/prepared_fixtures.json
 
-# 3. Optional upstream specification validation (if skills-ref is installed)
+# 3. Upstream specification validation (if skills-ref is installed)
 skills-ref validate ./skills/tech-me
 ```
 
-Fixture output goes to git-ignored `dist/` so an untracked fixture file can never dirty the working tree and block release packaging (`pack_release.py` requires a clean tree).
+Fixture output goes to git-ignored `dist/` so an untracked fixture file never dirties the working tree for `pack_release.py`.
 
 </details>
+
+## Files
+
+```text
+tech-me/
+├── skills/tech-me/
+│   ├── SKILL.md                 # Portable instructions (zero external dependencies)
+│   ├── references/
+│   │   ├── discovery.md         # Adaptive questions, stop conditions & conditional previews
+│   │   ├── evaluation.md        # Constraints, evidence and bias control
+│   │   ├── output.md            # Decision reporting patterns
+│   │   ├── playbook-database.md # Storage & database decision criteria
+│   │   ├── playbook-hosting.md  # Compute & hosting decision criteria
+│   │   └── playbook-migration.md# Boundary & migration decision ladder
+│   └── assets/adr-template.md   # Optional ADR template (Status: Proposed)
+├── assets/                      # Brand icons (SVG light/dark + 512px PNG; excluded from skill ZIP)
+├── docs/
+│   └── COMPATIBILITY.md         # Verified cross-agent smoke-test matrix
+├── evals/
+│   ├── scenarios.json           # 29 scenario-based evaluation fixtures
+│   ├── RUBRIC.md                # Scoring criteria
+│   ├── RUNBOOK.md               # 3-way blinded evaluation procedure
+│   ├── RESULTS.md               # Full evaluation reports & regression history
+│   └── runs/                    # Raw recorded evaluation run artifacts
+├── scripts/
+│   ├── validate_repo.py         # Stdlib-only structural checks
+│   ├── pack_release.py          # Clean Git-tree ZIP & --skill-zip packager
+│   ├── run_evals.py             # Evaluation harness and blind fixture generator
+│   └── make_release_notes.py    # UTF-8 release-notes extractor (BOM/NUL fail-closed)
+├── tests/                       # 50 automated unit tests
+├── .claude-plugin/              # Claude Code plugin & marketplace manifests
+├── commands/                    # Shortcut aliases (/tech-me-quick, review, migrate, adr)
+├── .github/workflows/           # CI validation (incl. skills-ref) & automated tag releases
+├── AGENTS.md                    # Scope & execution guardrails for AI agents
+├── CHANGELOG.md
+├── ROADMAP.md
+├── PUBLISHING.md
+├── CONTRIBUTING.md
+├── SECURITY.md
+└── LICENSE
+```
 
 ## Design boundaries
 
@@ -238,13 +238,11 @@ Fixture output goes to git-ignored `dist/` so an untracked fixture file can neve
 - No requirement to use a particular framework, vendor, cloud, or language.
 - No claim to guarantee the objectively optimal architecture. Recommendations depend on evidence and requirements.
 
-## Publishing
+## Contributing & Community
 
-See [PUBLISHING.md](PUBLISHING.md) for maintainer release workflows, tag creation, clean packaging, and downstream mirroring instructions.
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md). Contributions that improve neutrality, clarity and evaluation coverage are welcome.
+- Have a question, real-world architecture example, or failure case? Open a thread in [GitHub Discussions](https://github.com/L4ncelotz/tech-me-skills/discussions).
+- Using **Claude Code**? Help verify the plugin manifest in [Issue #21](https://github.com/L4ncelotz/tech-me-skills/issues/21) (`good first issue`).
+- See [CONTRIBUTING.md](CONTRIBUTING.md) and [PUBLISHING.md](PUBLISHING.md) for development and release workflows.
 
 ## License
 

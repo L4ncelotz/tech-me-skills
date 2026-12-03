@@ -6,6 +6,7 @@ All notable changes to this project should be documented here.
 
 ### Added
 
+- `evals/scenarios.json`: added 2 multilingual scenarios (`language-thai-casual-non-tech`, `language-spanish-greenfield-api`; total 29 scenarios) and recorded `n = 3` 3-way blinded evaluation in `evals/runs/run_20261203_v032_multilingual2_3way.json` and `evals/RESULTS.md` (**0/6 critical failures**, `97.6%` Thai / `88.1%` Spanish).
 - `evals/runs/run_20261203_v032_regression_partial_3way.json` and `evals/RESULTS.md`: recorded partial post-`v0.3.1` 3-way blinded regression results across Antigravity Batch 1 (`7/7` scenarios, `0` critical failures) and OpenCode `v2.3.2` (`deepseek-v4.1-flash-free`, `4` scenarios before free-tier quota limit, `tech-me` leading all 4).
 
 ### Changed

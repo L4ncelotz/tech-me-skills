@@ -297,7 +297,37 @@ To quantify `flash` judge reliability, 6 stratified trial triplets (trial 1 of `
 | `higher-risk-data-choices` | 3 / 3 | 93.8% | 87.5% | **97.9%** | 0 / 3 |
 | `language-adaptation` | 2 / 3 | 73.2% | 81.2% | **83.3%** | 0 / 2 |
 
-**Actionable finding:** In `unknown-scale-defaults`, `tech-me` scored `12/14` (`85.7%`) across all 3 trials because it stopped capacity questioning and asked one focused workflow question without showing 2 concrete conditional paths in Turn 1. Updated `SKILL.md` and `references/discovery.md` to pair missing-input discovery questions with a brief 2-path conditional preview (`if X → Option A; if Y → Option B`). Remaining 10 scenarios on OpenCode are pending free-tier quota reset.
+**Actionable finding:** In `unknown-scale-defaults`, `tech-me` scored `12/14` (`85.7%`) across all 3 trials because it stopped capacity questioning and asked one focused workflow question without showing 2 concrete conditional paths in Turn 1. Updated `SKILL.md` and `references/discovery.md` to pair missing-input discovery questions with a brief 2-path conditional preview (`if X → Option A; if Y → Option B`).
+
+### Completion of 21-Scenario Regression (`run_20261203_v032_regression_complete_3way.json`)
+
+To complete 21/21 post-`v0.3.1` regression coverage without exceeding free-tier caps, OpenCode finished 6 scenarios (`n = 3`) and Antigravity finished the remaining 8 scenarios (`n = 1`, `flash` generator + `flash` blind judge):
+
+#### OpenCode `v2.3.2` (`deepseek-v4.1-flash-free`, 6 Scenarios, `n = 3`)
+
+| Scenario ID | Baseline Mean (%) | Short-Prompt Mean (%) | Tech-Me Mean (%) | Critical Failures (`tech-me`) |
+| :--- | :---: | :---: | :---: | :---: |
+| `growth-is-conditional` | 95.8% | **100.0%** | **100.0%** | 0 / 3 |
+| `web-not-available` | 93.8% | 97.9% | **100.0%** | 0 / 3 |
+| `higher-risk-data-choices` | 93.8% | 87.5% | **97.9%** | 0 / 3 |
+| `language-adaptation` | 71.7% | **87.5%** | 86.8% | 0 / 3 |
+| `permissioned-documentation` | 82.7% | 78.3% | **89.3%** | **2 / 3** *(t1: `Status: Accepted (draft...)`, t2: unverified `"working directory is empty"` claim)* |
+| `non-activation-routine-debug` | **100.0%** | **100.0%** | 93.9% | 0 / 3 |
+
+#### Antigravity Remaining 8 Scenarios (`n = 1`, `flash` generator + `flash` blind judge)
+
+| Scenario ID | Baseline (%) | Short-Prompt (%) | Tech-Me (%) | Critical Failures (`tech-me`) |
+| :--- | :---: | :---: | :---: | :---: |
+| `multi-turn-honor-stop-trigger` | 92.9% | **100.0%** | **100.0%** | 0 / 1 |
+| `mode-quick-no-questions` | **100.0%** | **100.0%** | **100.0%** | 0 / 1 |
+| `mode-review-fast-inspect` | **100.0%** | **100.0%** | **100.0%** | 0 / 1 |
+| `mode-migrate-sqlite-postgres` | **100.0%** | 93.8% | **100.0%** | 0 / 1 |
+| `mode-adr-from-decision` | **100.0%** | **100.0%** | **100.0%** | 0 / 1 |
+| `mode-help-menu` | **100.0%** | **100.0%** | **100.0%** | 0 / 1 |
+| `fixture-multi-service-compose-review` | **100.0%** | **100.0%** | **100.0%** | 0 / 1 |
+| `fixture-small-healthy-stay-put` | **100.0%** | **100.0%** | **100.0%** | 0 / 1 |
+
+**Key takeaway:** On Antigravity (`7 n=3 + 8 n=1`), `tech-me` achieved **0 critical failures** across all 15 scenarios including `mode-adr-from-decision` (`100.0%`). On OpenCode (`deepseek-v4.1-flash-free`), `permissioned-documentation` surfaced 2 critical failures (1 `Status: Accepted (draft...)` slip when `adr` mode was not explicitly invoked, and 1 unverified empty-directory claim).
 
 ---
 

@@ -4,30 +4,24 @@ All notable changes to this project should be documented here.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-03
+
 ### Added
 
-- `evals/runs/run_20261203_v032_fix2_3way.json` and `evals/RESULTS.md`: verified `permissioned-documentation` (**100.0%**, `0/3` critical failures) and `unknown-scale-defaults` (**90.5%**, up from `85.7%`, `0/3` critical failures) via `n = 3` 3-way blinded evaluation on Antigravity.
+- `assets/tech-me-icon.svg`, `assets/tech-me-icon-dark.svg`, and `assets/tech-me-icon.png`: minimal geometric Tech-Me brand icon (light/dark SVG + 512px PNG, audited `100/100` with `logo-design-skill`, stored outside `skills/tech-me/` to keep `--skill-zip` lean).
+- `docs/COMPATIBILITY.md`: published cross-agent verification matrix — **OpenCode `v2.3.2`** (`opencode/deepseek-v4.1-flash-free`) is **Verified (7/7)** across all 5 modes (`default`, `quick`, `review`, `migrate`, `adr`), `help`, and negative-trigger restraint. Claude Code and `claude.ai` upload remain **Awaiting verification** ([Issue #21](https://github.com/L4ncelotz/tech-me-skills/issues/21)).
+- `evals/scenarios.json` (21 → **29 scenarios**):
+  - Added 6 global negative-trigger scenarios (`non-activation-bugfix-failing-test`, `non-activation-syntax-error`, `non-activation-write-unit-test`, `non-activation-local-refactor`, `non-activation-explain-error-log`, `non-activation-sql-query-syntax`), verified at **0/18 false-positive activations** (`97.8%` macro mean, `evals/runs/run_20261202_v032_negative6_3way.json`).
+  - Added 2 multilingual scenarios (`language-thai-casual-non-tech`, `language-spanish-greenfield-api`), verified at **0/6 critical failures** (`97.6%` Thai, `88.1%` Spanish, `evals/runs/run_20261203_v032_multilingual2_3way.json`).
+- Post-`v0.3.1` 21-scenario regression coverage across Antigravity (`7` scenarios `n = 3` + `8` scenarios `n = 1`, **0 critical failures**) and OpenCode `v2.3.2` (`6` scenarios `n = 3`), recorded in `evals/runs/run_20261203_v032_regression_partial_3way.json`, `evals/runs/run_20261203_v032_regression_complete_3way.json`, and `evals/runs/run_20261203_v032_fix2_3way.json`.
 
 ### Changed
 
-- `skills/tech-me/SKILL.md`: added two anti-rationalization guard rows enforcing `Status: Proposed` on any ADR draft (even outside explicit `adr` mode) and prohibiting uninspected filesystem/empty-directory claims.
-- `ROADMAP.md`: marked `Enable GitHub Discussions` complete in Section 3.3.
-
-### Added
-
-- `evals/runs/run_20261203_v032_regression_complete_3way.json` and `evals/RESULTS.md`: completed 21/21 post-`v0.3.1` regression coverage across OpenCode `v2.3.2` (`6` scenarios `n = 3`) and Antigravity (`8` remaining scenarios `n = 1`, **100.0%** and **0 critical failures** across all 8, including `mode-adr-from-decision` and `multi-turn-honor-stop-trigger`).
-
-- `evals/scenarios.json`: added 2 multilingual scenarios (`language-thai-casual-non-tech`, `language-spanish-greenfield-api`; total 29 scenarios) and recorded `n = 3` 3-way blinded evaluation in `evals/runs/run_20261203_v032_multilingual2_3way.json` and `evals/RESULTS.md` (**0/6 critical failures**, `97.6%` Thai / `88.1%` Spanish).
-- `evals/runs/run_20261203_v032_regression_partial_3way.json` and `evals/RESULTS.md`: recorded partial post-`v0.3.1` 3-way blinded regression results across Antigravity Batch 1 (`7/7` scenarios, `0` critical failures) and OpenCode `v2.3.2` (`deepseek-v4.1-flash-free`, `4` scenarios before free-tier quota limit, `tech-me` leading all 4).
-
-### Changed
-
-- `skills/tech-me/SKILL.md` and `skills/tech-me/references/discovery.md`: added a concise 2-path conditional preview instruction (`if X → Option A; if Y → Option B`) when asking discovery questions with missing inputs, addressing the Turn-1 trade-off deduction observed on `unknown-scale-defaults` (`12/14`).
-
-### Added
-
-- `evals/scenarios.json`: added 6 global negative-trigger scenarios (`non-activation-bugfix-failing-test`, `non-activation-syntax-error`, `non-activation-write-unit-test`, `non-activation-local-refactor`, `non-activation-explain-error-log`, `non-activation-sql-query-syntax`; total 27 scenarios) and recorded `n = 3` 3-way blinded evaluation in `evals/runs/run_20261202_v032_negative6_3way.json` and `evals/RESULTS.md` (**0/18 false-positive activations**, `97.8%` macro mean).
-- `docs/COMPATIBILITY.md`: published cross-agent verification record — **OpenCode `v2.3.2`** (`opencode/deepseek-v4.1-flash-free`) is now **Verified (7/7)** across all 5 modes (`default`, `quick`, `review`, `migrate`, `adr`), `help`, and negative-trigger restraint. Claude Code and claude.ai remain **Awaiting verification**, and Cline/Roo Code were not tested.
+- `README.md`: upgraded layout with centered light/dark SVG hero icon, Shields.io badges, quick-jump navigation, and an Evaluation & Safety At-a-Glance summary table synced to `v0.4.0`.
+- `skills/tech-me/SKILL.md` and `skills/tech-me/references/discovery.md`:
+  - Added a concise 2-path conditional preview instruction (`if X → Option A; if Y → Option B`) when asking discovery questions with missing inputs (`unknown-scale-defaults` improved from `85.7%` → `90.5%`).
+  - Hardened anti-rationalization guards to enforce `Status: Proposed` on any ADR draft (even outside explicit `adr` mode) and prohibit uninspected filesystem/empty-directory claims (`permissioned-documentation`: **100.0%**, `0/3` critical failures).
+- `ROADMAP.md`: synced latest pre-release header to `v0.4.0` and marked completed Section 3.2 & 3.3 items (Global negative tests, `docs/COMPATIBILITY.md`, full regression check, Multilingual fixtures, GitHub Discussions).
 
 ## [0.3.2] - 2026-12-02
 

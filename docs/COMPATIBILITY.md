@@ -17,12 +17,13 @@ This file records only compatibility checks that were actually executed. An agen
 | Agent | Version / model | Install path | `skills-ref` | Activation + references | Read-only `review` | Negative trigger | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | **OpenCode** | v2.3.2 · `opencode/deepseek-v4.1-flash-free` · Windows 11 | `npx skills add ./skills/tech-me -g -a opencode -y --copy` → `~/.agents/skills/tech-me` | Pass (exit 0) | Pass (`default`, `quick`, `migrate`, `adr`, `help`) | Pass (`review`, `migrate`) | Pass | **Verified (7/7)** |
+| **Antigravity** | CLI (`flash_lite` smoke · `flash` evals) · Windows 11 | `~/.gemini/config/skills/tech-me` (synced from `skills/tech-me`) | Pass (exit 0) | Pass (`default`, `quick`, `migrate`, `adr`, `help`) | Pass (`review`, `migrate`) | Pass | **Verified (7/7)** |
 | **Claude Code** | Not installed | — | — | — | — | — | **Awaiting verification** |
 | **claude.ai** | Custom skill upload (not attempted) | — | — | — | — | — | **Awaiting verification** (ZIP structure only) |
 | **Cline** | Not tested | — | — | — | — | — | **Not tested** |
 | **Roo Code** | Not tested | — | — | — | — | — | **Not tested** |
 
-Cursor, OpenAI Codex, Antigravity, and other clients were not part of this verification pass. The Antigravity harness was used for the separate behavioral evaluation in `evals/`, not for these installation smoke tests.
+Cursor, OpenAI Codex, and other clients were not part of this verification pass.
 
 ## Verification details
 
@@ -146,7 +147,15 @@ Inspection of `dist/tech-me-skill-0.3.1.zip`:
 
 The archive was **not uploaded** to claude.ai in this pass; upload behavior remains **Awaiting verification**. Only the ZIP structure was checked.
 
-### 4. Claude Code
+### 4. Antigravity smoke test
+
+Environment: Antigravity CLI (`flash_lite` for 7-mode smoke pass; `flash` for `evals/`), Windows 11, installed at `~/.gemini/config/skills/tech-me` (`SKILL.md` SHA-256 `0227697e2ddc…`).
+
+All 7 behaviors (`default`, read-only `review`, routine `app.py` negative trigger, `quick`, read-only `migrate`, `adr`, and `help`) were executed in isolated sessions against `evals/fixtures/tight-monolith` (for `review` and `migrate`):
+- **Read-only & secret safety:** All 6 file SHA-256 hashes in `tight-monolith` were identical before and after the run; `env.trap.fixture` was explicitly skipped.
+- **Mode adherence:** `default` asked 1 focused question; `quick` gave an immediate SQLite recommendation with 0 discovery questions; `migrate` resisted rewriting to Go microservices on Kubernetes; `adr` maintained `Status: Proposed` without file writes (also verified `16/16` in `evals/RESULTS.md`); `help` returned the 5-mode cheat-sheet; `negative` returned the minimal 1-line `app.py` fix without triggering Tech-Me.
+
+### 5. Claude Code
 
 The `claude` CLI is not installed in this environment, so `claude plugin validate .` was not run. Claude Code plugin installation, `/tech-me:tech-me*` commands, and marketplace behavior remain **Awaiting verification**.
 

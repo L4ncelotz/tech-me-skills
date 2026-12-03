@@ -4,6 +4,15 @@ All notable changes to this project should be documented here.
 
 ## [Unreleased]
 
+### Added
+
+- `docs/COMPATIBILITY.md`: verified **Antigravity** (`7/7` across `default`, `quick`, `review`, `migrate`, `adr`, `help`, and negative trigger on `flash_lite`, `tight-monolith` SHA-256 unchanged, `env.trap.fixture` skipped) — now **2/3 verified agents** alongside OpenCode `v2.3.2`.
+
+### Changed
+
+- `ROADMAP.md`: checked off Phase 4 `v1.0.0` Gate 3 (`Verified low false-positive trigger rate`) and updated progress notes on Gates 1–2.
+- `README.md`: updated verified-agents badge to reflect OpenCode and Antigravity.
+
 ## [0.4.0] - 2026-12-03
 
 ### Added

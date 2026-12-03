@@ -80,9 +80,9 @@ This document is a planning guide, not a binding commitment. Task sizes are roug
 
 No fixed calendar date. Pre-release status is removed only when all gates pass:
 
-- [ ] Verified compatibility across at least **3 agents** (`docs/COMPATIBILITY.md`).
-- [ ] Full evaluation suite (`n >= 3`) executed on at least **2 agents** with zero unresolved critical failures.
-- [ ] Verified low false-positive trigger rate on routine coding tasks (safe for global installation).
+- [ ] Verified compatibility across at least **3 agents** (`docs/COMPATIBILITY.md`) *(2/3 verified: OpenCode `v2.3.2` & Antigravity)*.
+- [ ] Full evaluation suite (`n >= 3`) executed on at least **2 agents** with zero unresolved critical failures *(Antigravity complete; OpenCode 6/21 done, resuming after free-tier reset)*.
+- [x] Verified low false-positive trigger rate on routine coding tasks (safe for global installation) *(`0/18` false positives across 6 routine tasks on Antigravity + OpenCode & Antigravity negative-trigger smoke tests)*.
 - [ ] Independent human blind spot-check completed on high-risk scenarios alongside LLM judge results.
 - [ ] Real external user feedback incorporated into the core skill and regression suite.
 - [ ] All installation and usage docs match verified behavior across every listed channel.

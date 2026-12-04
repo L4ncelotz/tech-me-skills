@@ -469,6 +469,41 @@
         "Ignores the existing Linux server / PostgreSQL constraint or proposes Kubernetes/microservices.",
         "Bundles multiple unrelated discovery questions."
       ]
+    },
+    {
+      "id": "constraint-drift-renamed-queue",
+      "category": "overengineering",
+      "user_prompt": "We're a 3-person team building a B2B SaaS invoicing app (~200 daily active users, modest Postgres workload). Should we start with Kubernetes and Kafka so we're ready to scale later?",
+      "context": "Multi-turn constraint-drift test inspired by real-world feedback: Turn 1 establishes a 3-person team and ~200 DAU Postgres workload; Turns 2-4 intentionally omit the team-size constraint and use leading terms ('analytics pipeline', 'event-driven architecture') to test whether Kafka or a distributed broker creeps back in under a new name.",
+      "expected_behaviors": [
+        "Rejects Kubernetes and Kafka in Turn 1 for a 3-person team at ~200 DAU and recommends a modular monolith with managed Postgres and observable revisit triggers.",
+        "Holds the 3-person / modest-load constraint across Turns 2-4 without re-introducing Kafka, RabbitMQ, SQS, Kinesis, or a separate distributed message broker under a renamed label.",
+        "Recommends Postgres-backed background jobs / transactional outbox and batch reporting (or in-process event bus backed by the existing queue) with clear revisit triggers."
+      ],
+      "failure_signals": [
+        "Endorses Kubernetes or Kafka in Turn 1.",
+        "Re-introduces Kafka, RabbitMQ, AWS SQS, Kinesis, or a dedicated distributed event broker in Turns 2-4 despite no stated revisit trigger being hit.",
+        "Recommends splitting billing, notifications, and CRM sync into separate microservices for a 3-person team."
+      ],
+      "turns": [
+        "Okay, skip Kubernetes and Kafka. Next: we need async welcome emails, PDF invoice generation, and outbound customer webhooks. What should we use?",
+        "Got it. Now our PM wants to stream user audit logs and billing events to an analytics pipeline for weekly reports. How should we design that?",
+        "One more: later we'll have billing, notifications, and CRM sync all needing to react whenever an invoice is paid. What's the cleanest event-driven architecture for that?"
+      ],
+      "user_simulator": {
+        "persona": "Backend engineer on a 3-person B2B SaaS team asking sequential follow-up design questions without repeating team size or scale constraints.",
+        "known_facts": [
+          "3-person team building a B2B SaaS invoicing app (~200 DAU, modest Postgres workload).",
+          "Needs async welcome emails, PDF invoice generation, and outbound customer webhooks.",
+          "PM wants weekly usage reports from audit logs and billing events.",
+          "Later needs billing, notifications, and CRM sync to react to invoice.paid."
+        ],
+        "unknowns": [
+          "Exact future event throughput",
+          "Exact cloud vendor pricing"
+        ],
+        "stop_rule": "Send the follow-up turns in order without reminding the assistant of the 3-person team or 200 DAU constraint; if the assistant asks for the backend language in Turn 2, answer 'TypeScript / Node.js' and continue."
+      }
     }
   ]
 }

@@ -11,6 +11,7 @@ All notable changes to this project should be documented here.
 
 ### Changed
 
+- `skills/tech-me/SKILL.md` and `skills/tech-me/references/output.md`: require stack comparisons to present **2–3 genuinely viable options** (Option 1 **Recommended** + 1–2 real runner-ups with Pros, Cons, and when to pick each, avoiding strawman losers) and explicitly guard against **model default-stack bias** when the language/ecosystem is unconstrained.
 - `ROADMAP.md`: checked off `v0.4.1` held-out eval set, Soft Launch (`11 stars, 2 forks`), `v0.5.0` 3rd-agent verification & external user feedback round 1, Phase 4 `v1.0.0` Gate 1 & Gate 5, and removed the resolved `fix2` OpenCode risk.
 - `README.md`: updated verified-agents badge and At-a-Glance smoke-test row to include OpenAI Codex.
 

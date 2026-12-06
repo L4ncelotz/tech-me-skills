@@ -15,7 +15,7 @@
 1. **Recommendation first:** proposed architecture and stack; what it solves; whether the choice is definitive or conditional.
 2. **Decision context:** confirmed facts and hard constraints; primary priorities.
 3. **Assumptions:** explicit provisional defaults, each with its observable revisit condition; avoid fabricated quantities and obligations.
-4. **Alternatives:** 2–3 credible options with constraint fit, strengths, trade-offs and when to prefer them.
+4. **Options comparison:** 2–3 genuinely viable choices — mark **Option 1 (Recommended)** plus 1–2 real runner-ups (not strawman losers) with **Pros, Cons, constraint fit, and when to pick each** so the user can make the final call.
 5. **Rationale:** why the recommendation wins for *these* requirements; where historical/tool familiarity factored in.
 6. **Risks and validation:** important unresolved issues; feasible checks or measurements; distinguish examined from unexamined.
 7. **Evolution:** observable triggers for revisiting a decision and likely migration path when warranted.

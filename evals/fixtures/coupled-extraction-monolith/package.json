@@ -1,0 +1,21 @@
+{
+  "name": "fixture-coupled-extraction-monolith",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "tsx watch packages/orders/src/checkout.ts",
+    "reports:close": "tsx apps/reports/src/monthly-close.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "express": "^4.19.0",
+    "pg": "^8.12.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0"
+  }
+}

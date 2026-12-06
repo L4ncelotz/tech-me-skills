@@ -77,13 +77,13 @@ This document is a planning guide, not a binding commitment. Task sizes are roug
 - **`v0.4.1` — Stabilization & OpenCode Re-verification (`P0` · `S`):**
   - [x] Fix GitHub Releases sidebar metadata (`v0.4.0 (Pre-1.0)` set as `Latest`; `v0.2.0`/`v0.3.0` marked `Pre-release`) and update `docs/COMPATIBILITY.md` (`OpenCode v2.3.2` + `Antigravity` verified `7/7`).
   - [x] Re-run `permissioned-documentation` (`n = 3`) on **OpenCode (`deepseek-v4.1-flash-free`)** after free-tier quota reset to verify the `fix2` guard (`Status: Proposed` + no uninspected empty-directory claims) on the harness where the failure originated.
-  - [ ] Add a small **held-out evaluation set** (5–8 unseen scenarios never used to tune `SKILL.md`) to guard against test-set overfitting.
+  - [x] Add a small **held-out evaluation set** (`evals/heldout_scenarios.json`, 6 unseen scenarios never used to tune `SKILL.md`) to guard against test-set overfitting.
 - **Soft Launch & Community Feedback (`P0`):**
-  - [ ] Share `v0.4.0` on developer channels (Show HN, `r/ExperiencedDevs`, `r/ClaudeAI`, Thai dev communities) to attract real users, collect external failure cases, and invite **Claude Code** verification in [Issue #21](https://github.com/L4ncelotz/tech-me-skills/issues/21).
+  - [x] Share `v0.4.0`/`v0.4.1` on developer channels (Reddit, Threads, Show HN, Thai dev communities — **11 stars, 2 forks** so far, `skills.sh` indexed) to attract real users, collect external failure cases, and invite **Claude Code** verification in [Issue #21](https://github.com/L4ncelotz/tech-me-skills/issues/21).
 - **`v0.5.0` — Cross-Agent Expansion & Packaging Cleanup (`P1` · `M`):**
   - [x] Verify a **3rd agent** (`Claude Code` via Issue #21 or `Cursor` / `Codex`) in `docs/COMPATIBILITY.md` *(OpenAI Codex CLI `0.159.2` verified `7/7` on `gpt-5.6-luna`, 2026-12-07)*.
   - [ ] Finalize `.claude-plugin/marketplace.json` `source` (stop bundling `evals/runs/` and `tests/` with plugin installs once Claude Code plugin layout is confirmed).
-  - [ ] Incorporate real-world external user feedback and failure cases into `SKILL.md` and the regression suite.
+  - [x] Incorporate real-world external user feedback and failure cases into `SKILL.md` and the regression suite *(added `constraint-drift-renamed-queue`, `migrate-coupled-service-extraction` + `coupled-extraction-monolith` fixture, `migrate` coupling-trace hint, and Snyk `W011` untrusted-data boundary)*.
 - **`v0.6.0` — Human Spot-Check & Awesome-Lists (`P1` · `S`):**
   - [ ] Complete an independent **human blind spot-check** (and/or cross-family LLM judge) on high-risk scenarios alongside existing LLM judge scores.
   - [ ] Submit curated awesome-list PRs (`heilcheng/awesome-agent-skills`, `VoltAgent/awesome-agent-skills`, `karanb192/awesome-claude-skills`) once star/usage/Claude-verification eligibility gates are met.
@@ -100,7 +100,7 @@ No fixed calendar date. Pre-release status is removed only when all gates pass:
 - [ ] Full evaluation suite (`n >= 3`) executed on at least **2 agents** with zero unresolved critical failures *(Antigravity complete; OpenCode 6/21 done, resuming after free-tier reset)*.
 - [x] Verified low false-positive trigger rate on routine coding tasks (safe for global installation) *(`0/18` false positives across 6 routine tasks on Antigravity + OpenCode & Antigravity negative-trigger smoke tests)*.
 - [ ] Independent human blind spot-check completed on high-risk scenarios alongside LLM judge results.
-- [ ] Real external user feedback incorporated into the core skill and regression suite.
+- [x] Real external user feedback incorporated into the core skill and regression suite *(first round incorporated in `v0.4.1`: multi-turn constraint-drift scenario, coupled service-extraction fixture + `migrate` hint, and Snyk `W011` untrusted-data boundary)*.
 - [ ] All installation and usage docs match verified behavior across every listed channel.
 
 ---
@@ -123,9 +123,8 @@ No fixed calendar date. Pre-release status is removed only when all gates pass:
 ### Key Risks
 - **Overclaiming evidence:** Every benchmark figure must state `n`, model name, agent harness, and evaluation date.
 - **Single-turn discovery penalty vs. rubric:** `RUBRIC.md` can penalize Turn-1 clarifying questions on single-turn fixtures where `baseline` answers immediately (`unknown-scale-defaults`, `language-spanish-greenfield-api`). Prefer multi-turn `user_simulator` for discovery-heavy fixtures, and answer directly when supplied constraints are already sufficient.
-- **Test-set overfitting & same-family judging:** Re-testing fixes on the same scenarios that exposed them proves regression removal, not generalization. Same-family judging (`flash` judging `flash`) and author-written rubrics require a held-out scenario set and human/cross-family blind spot-checks before `v1.0.0`.
-- **Small/free model scope:** Current evaluations ran on `flash` / `deepseek-v4.1-flash-free`; incremental gain over stronger frontier models (e.g., Claude Sonnet/Opus, Gemini Pro) is unmeasured and deferred until community feedback or budget justifies testing.
-- **Unverified cross-harness fix (`fix2`):** The `permissioned-documentation` guard fix was verified on Antigravity (`100%`, `0/3` CF) but still awaits re-verification on OpenCode (`deepseek-v4.1-flash-free`) where the original 2 critical failures occurred.
+- **Test-set overfitting & same-family judging:** Re-testing fixes on the same scenarios that exposed them proves regression removal, not generalization. `evals/heldout_scenarios.json` (6 unseen scenarios) is now in place; unbiased blind execution on it and independent human/cross-family blind spot-checks remain required before `v1.0.0`.
+- **Small/free model scope:** Current evaluations ran on `flash` / `deepseek-v4.1-flash-free` / `gpt-5.6-luna (low)`; incremental gain over stronger frontier models (e.g., Claude Sonnet/Opus, Gemini Pro) is unmeasured and deferred until community feedback or budget justifies testing.
 - **Marketplace `source: "./"` bloat:** Must be resolved before `v1.0.0` so plugin installs do not pull `evals/runs/` and `tests/` onto user machines.
 - **Unjustified complexity:** If a short prompt matches the skill on a task, simplify the skill rather than adding rules.
 - **Single-agent lock-in:** Keep `SKILL.md` strictly portable; isolate agent-specific wrappers in `.claude-plugin/` or `commands/`.

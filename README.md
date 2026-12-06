@@ -214,6 +214,7 @@ tech-me/
 │   └── COMPATIBILITY.md         # Verified cross-agent smoke-test matrix
 ├── evals/
 │   ├── scenarios.json           # 31 scenario-based evaluation fixtures
+│   ├── heldout_scenarios.json   # 6 unseen held-out scenarios (never used to tune SKILL.md)
 │   ├── RUBRIC.md                # Scoring criteria
 │   ├── RUNBOOK.md               # 3-way blinded evaluation procedure
 │   ├── RESULTS.md               # Full evaluation reports & regression history

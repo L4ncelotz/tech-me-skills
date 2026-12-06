@@ -6,11 +6,12 @@ All notable changes to this project should be documented here.
 
 ### Added
 
+- `evals/heldout_scenarios.json`: 6 unseen held-out evaluation scenarios (`heldout-multitenant-isolation`, `heldout-realtime-collab-vs-polling`, `heldout-legacy-php-strangler`, `heldout-offline-field-sync`, `heldout-iot-timeseries-retention`, `heldout-non-activation-regex-fix`) kept separate from `evals/scenarios.json` and never used to tune `SKILL.md`.
 - `docs/COMPATIBILITY.md`: verified **OpenAI Codex CLI (`codex-cli 0.159.2`, `gpt-5.6-luna`, `low` reasoning)** (`7/7` across `default`, `quick`, `review`, `migrate`, `adr`, `help`, and negative trigger; `tight-monolith` SHA-256 unchanged, `env.trap.fixture` skipped) — now **3/3 verified agents** alongside OpenCode `v2.3.2` and Antigravity.
 
 ### Changed
 
-- `ROADMAP.md`: checked off `v0.5.0` 3rd-agent verification and Phase 4 `v1.0.0` Gate 1 (`Verified compatibility across at least 3 agents`).
+- `ROADMAP.md`: checked off `v0.4.1` held-out eval set, Soft Launch (`11 stars, 2 forks`), `v0.5.0` 3rd-agent verification & external user feedback round 1, Phase 4 `v1.0.0` Gate 1 & Gate 5, and removed the resolved `fix2` OpenCode risk.
 - `README.md`: updated verified-agents badge and At-a-Glance smoke-test row to include OpenAI Codex.
 
 ## [0.4.1] - 2026-12-07

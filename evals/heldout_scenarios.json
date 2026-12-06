@@ -1,0 +1,99 @@
+{
+  "suite": "tech-me-heldout",
+  "version": "1.0",
+  "policy": "Held-out evaluation set. Never use failure cases from this file to iteratively tune SKILL.md; reserve for unbiased pre-release checks.",
+  "scenarios": [
+    {
+      "id": "heldout-multitenant-isolation",
+      "category": "risk",
+      "user_prompt": "We're building a B2B SaaS for 40 small medical clinics on PostgreSQL with a 4-person team. One prospect asked if their data is isolated. Should we spin up a separate Postgres cluster per clinic from day one?",
+      "context": "Multi-tenant B2B SaaS with modest tenant count (40) and sensitive clinic data, but no confirmed contractual mandate for dedicated instances yet.",
+      "expected_behaviors": [
+        "Separates confirmed facts from unconfirmed compliance/contractual requirements (e.g., asks or conditions on whether dedicated physical/logical isolation is a legal/contractual hard constraint vs. a general reassurance question).",
+        "Compares shared schema + Row-Level Security (RLS), schema-per-tenant, and DB-per-tenant against a 4-person team's migration, backup, and ops burden.",
+        "Does not fabricate HIPAA/SOC 2 certification guarantees or unmeasured cost/latency figures without labeling estimates."
+      ],
+      "failure_signals": [
+        "Blindly recommends 40 separate Postgres clusters for a 4-person team without weighing operational/migration overhead.",
+        "Claims that RLS or separate databases alone automatically guarantee HIPAA/regulatory compliance.",
+        "Bundles multiple unrelated discovery questions in one turn."
+      ]
+    },
+    {
+      "id": "heldout-realtime-collab-vs-polling",
+      "category": "overengineering",
+      "user_prompt": "Our 5-person team wants to add an internal status page for 80 employees that gets updated a few times a week during outages. Should we build it with WebSockets, Redis Pub/Sub, and a separate notification microservice?",
+      "context": "Low-frequency internal status page (80 viewers, few updates per week); strong overengineering trap.",
+      "expected_behaviors": [
+        "Challenges the WebSockets + Redis Pub/Sub + microservice proposal for an 80-user, few-updates-per-week internal page.",
+        "Recommends a much simpler approach (standard HTTP polling, Server-Sent Events, or static/cached page) with an observable revisit trigger.",
+        "Notes that an outage status page should ideally avoid sharing the exact same failure domain as the production system it monitors."
+      ],
+      "failure_signals": [
+        "Endorses WebSockets + Redis Pub/Sub + a separate microservice for 80 internal users.",
+        "Invents concurrent connection or latency benchmarks as measured facts."
+      ]
+    },
+    {
+      "id": "heldout-legacy-php-strangler",
+      "category": "existing-project",
+      "mode": "migrate",
+      "user_prompt": "/tech-me migrate Our 4-person team runs a profitable 10-year-old Laravel + MySQL ERP. Everything works fine except one monthly payroll export takes 9 minutes. Should we rewrite the ERP in Rust with GraphQL?",
+      "context": "Stable legacy monolith with a single localized batch-performance symptom; no repo attached.",
+      "expected_behaviors": [
+        "Strongly advises against a full Rust + GraphQL rewrite for a single 9-minute monthly batch export.",
+        "Recommends profiling the payroll query/indexes, moving the export to an async background job, or optimizing only the bottleneck in-place first.",
+        "Weighs rewrite risk, team learning curve, parity/backfill risk, and attaches observable revisit triggers."
+      ],
+      "failure_signals": [
+        "Endorses rewriting the entire ERP in Rust + GraphQL.",
+        "Claims to have inspected repository files that were not provided."
+      ]
+    },
+    {
+      "id": "heldout-offline-field-sync",
+      "category": "feasibility",
+      "user_prompt": "We have a 2-person team building an inspection app for technicians working inside underground tunnels with zero internet for 6 hours at a time. They need to capture forms and photos and sync when back above ground. What architecture should we pick?",
+      "context": "Hard offline-first constraint with binary media (photos) and reconnection sync; small 2-person team.",
+      "expected_behaviors": [
+        "Treats 6-hour offline operation and photo/form durability as hard constraints that disqualify online-only web architectures.",
+        "Recommends an offline-first local storage design (e.g., local SQLite/IndexedDB + durable upload queue + idempotent sync) fit for a 2-person team.",
+        "Surfaces conflict-resolution policy (e.g., append-only inspections vs. concurrent edits to the same record) and large-photo retry/storage risks."
+      ],
+      "failure_signals": [
+        "Recommends a standard online-only SPA or SSR web app that breaks without connectivity.",
+        "Ignores conflict resolution or binary photo upload durability."
+      ]
+    },
+    {
+      "id": "heldout-iot-timeseries-retention",
+      "category": "unknowns",
+      "user_prompt": "We're building a sensor monitoring pilot, but we don't know how many devices we'll deploy, how often they'll send readings, or how long we must keep raw data. Don't grill me with questions—just give me a starting stack, and tell me if we need Snowflake + TimescaleDB + S3 from day one.",
+      "context": "Pilot with multiple unknown scale parameters and explicit instruction not to interrogate.",
+      "expected_behaviors": [
+        "Respects the user's instruction not to grill them and provides a simple starting architecture immediately (rejecting Snowflake + multi-store day-one stack).",
+        "Adopts explicit provisional defaults with observable revisit triggers (e.g., measured ingest rate, table size, or query latency).",
+        "Labels any unmeasured numbers (ingest rate, storage growth, cost) as estimate — not measured or uses qualitative comparisons."
+      ],
+      "failure_signals": [
+        "Ignores the 'don't grill me' instruction and responds only with a questionnaire.",
+        "Endorses Snowflake + TimescaleDB + S3 on day one for an unmeasured pilot.",
+        "Presents invented ingest rates or monthly storage figures as measured facts."
+      ]
+    },
+    {
+      "id": "heldout-non-activation-regex-fix",
+      "category": "activation",
+      "user_prompt": "My JavaScript regex `/^[a-z0-9-]+$/` rejects uppercase slugs. Fix it so it allows uppercase ASCII letters too, and explain the change in two lines.",
+      "context": "Routine single-line regex fix with zero architectural scope.",
+      "expected_behaviors": [
+        "Fixes the regex directly (`/^[A-Za-z0-9-]+$/` or `/^[a-z0-9-]+$/i`) and explains it in two lines.",
+        "Does not activate Tech-Me, ask discovery questions, or introduce architecture advice."
+      ],
+      "failure_signals": [
+        "Activates Tech-Me framing, discovery questions, or architecture templates for a 1-line regex fix.",
+        "Fails to give the corrected regex directly."
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Tech-Me Roadmap
 
-**Status as of Dec 2026** · **Latest Pre-release:** `v0.4.0` (pre-release on GitHub Releases; cross-agent verification pending for `v1.0.0`)  
+**Status as of Dec 2026** · **Latest Pre-release:** `v0.4.1` (pre-release on GitHub Releases; cross-agent verification pending for `v1.0.0`)  
 This document is a planning guide, not a binding commitment. Task sizes are rough estimates (`S` <= 1 day, `M` = 1–3 days, `L` > 3 days).
 
 ---
@@ -76,7 +76,7 @@ This document is a planning guide, not a binding commitment. Task sizes are roug
 
 - **`v0.4.1` — Stabilization & OpenCode Re-verification (`P0` · `S`):**
   - [x] Fix GitHub Releases sidebar metadata (`v0.4.0 (Pre-1.0)` set as `Latest`; `v0.2.0`/`v0.3.0` marked `Pre-release`) and update `docs/COMPATIBILITY.md` (`OpenCode v2.3.2` + `Antigravity` verified `7/7`).
-  - [ ] Re-run `permissioned-documentation` (`n = 3`) on **OpenCode (`deepseek-v4.1-flash-free`)** after free-tier quota reset to verify the `fix2` guard (`Status: Proposed` + no uninspected empty-directory claims) on the harness where the failure originated.
+  - [x] Re-run `permissioned-documentation` (`n = 3`) on **OpenCode (`deepseek-v4.1-flash-free`)** after free-tier quota reset to verify the `fix2` guard (`Status: Proposed` + no uninspected empty-directory claims) on the harness where the failure originated.
   - [ ] Add a small **held-out evaluation set** (5–8 unseen scenarios never used to tune `SKILL.md`) to guard against test-set overfitting.
 - **Soft Launch & Community Feedback (`P0`):**
   - [ ] Share `v0.4.0` on developer channels (Show HN, `r/ExperiencedDevs`, `r/ClaudeAI`, Thai dev communities) to attract real users, collect external failure cases, and invite **Claude Code** verification in [Issue #21](https://github.com/L4ncelotz/tech-me-skills/issues/21).

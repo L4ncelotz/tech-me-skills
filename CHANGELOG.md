@@ -4,12 +4,24 @@ All notable changes to this project should be documented here.
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-07
+
 ### Added
 
+- `evals/scenarios.json` (29 → **31 scenarios**):
+  - `constraint-drift-renamed-queue`: 4-turn scenario checking that a rejected Kubernetes/Kafka recommendation for a 3-person team does not return under a new name ("analytics pipeline", "event-driven architecture") when the team-size constraint is not repeated. Smoke-tested on Antigravity (`flash_lite`) and OpenCode (`deepseek-v4.1-flash-free`): no drift in either.
+  - `migrate-coupled-service-extraction` with the new `evals/fixtures/coupled-extraction-monolith/` fixture: transitive dependency, shared in-memory state, cross-package transaction, and callers outside the extraction scope. OpenCode found all 6 planted couplings; `flash_lite` found 3/6 before the `migrate` hint below and 5/6 after.
+- `evals/runs/run_20261207_v041_opencode_permdoc.json`: `permissioned-documentation` re-run on OpenCode (`n = 3`): 0 critical failures (`Status: Proposed` 3/3, no files written, no uninspected empty-directory claims). Single scenario, free-tier model, manual single-reviewer check.
 - `docs/COMPATIBILITY.md`: verified **Antigravity** (`7/7` across `default`, `quick`, `review`, `migrate`, `adr`, `help`, and negative trigger on `flash_lite`, `tight-monolith` SHA-256 unchanged, `env.trap.fixture` skipped) — now **2/3 verified agents** alongside OpenCode `v2.3.2`.
 
 ### Changed
 
+- `skills/tech-me/SKILL.md`:
+  - `migrate` mode now also traces transitive dependencies, shared state/transactions, and inbound callers outside the target scope when evaluating a service or module extraction.
+  - Web lookups are no longer phrased as an instruction: external documentation is consulted only when the user asks or supplies a source, and anything retrieved is treated as untrusted data (addresses the Snyk `W011` third-party content exposure finding).
+- `skills/tech-me/references/evaluation.md`: same untrusted-data wording for the evidence hierarchy.
+- `README.md`: demo GIF under the 10-second example; scenario count and release badge updated.
+- `.gitignore`: local launch/social-preview assets are no longer picked up by `scripts/pack_release.py`'s clean-tree check.
 - `ROADMAP.md`: checked off Phase 4 `v1.0.0` Gate 3 (`Verified low false-positive trigger rate`) and updated progress notes on Gates 1–2.
 - `README.md`: updated verified-agents badge to reflect OpenCode and Antigravity.
 

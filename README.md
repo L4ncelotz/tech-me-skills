@@ -15,7 +15,7 @@
 [![Validate Tech-Me](https://github.com/L4ncelotz/tech-me-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/L4ncelotz/tech-me-skills/actions/workflows/validate.yml)
 [![Release](https://img.shields.io/badge/release-v0.4.1-0D9488?style=flat)](https://github.com/L4ncelotz/tech-me-skills/releases)
 [![Eval Suite](https://img.shields.io/badge/evals-31%20scenarios-0F172A?style=flat)](evals/RESULTS.md)
-[![Agents Verified](https://img.shields.io/badge/agents%20verified-OpenCode%20%C2%B7%20Antigravity-16A34A?style=flat)](docs/COMPATIBILITY.md)
+[![Agents Verified](https://img.shields.io/badge/agents%20verified-OpenCode%20%C2%B7%20Antigravity%20%C2%B7%20Codex-16A34A?style=flat)](docs/COMPATIBILITY.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat)](LICENSE)
 [![Discussions](https://img.shields.io/badge/GitHub-Discussions-6E40C9?style=flat)](https://github.com/L4ncelotz/tech-me-skills/discussions)
 
@@ -171,7 +171,7 @@ Validation is organized into two layers:
 | **Global Negative Triggers** | 6 routine coding tasks (`n = 3`, Antigravity) | **0 / 18 false-positive activations (0%)** · **97.8%** macro mean | Covers bugfix, syntax error, unit tests, local refactor, error log, SQL `GROUP BY`. |
 | **Multilingual Fixtures** | Thai (casual/non-tech) & Spanish (`n = 3`, Antigravity) | **97.6%** Thai · **88.1%** Spanish · **0 / 6** critical failures | LLM judge only; native human spot-check pending. |
 | **Post-ADR Guard Hardening** | `permissioned-documentation` & `unknown-scale-defaults` (`n = 3`, Antigravity) | **100.0%** & **90.5%** (up from `85.7%`) · **0 / 6** critical failures | Enforces `Status: Proposed` on any ADR draft and adds Turn-1 2-path conditional preview. |
-| **Cross-Agent Smoke Tests** | **OpenCode `v2.3.2`** (`deepseek-v4.1-flash-free`, Windows 11) | **Verified 7 / 7** (`default`, `quick`, `review`, `migrate`, `adr`, `help`, negative trigger) | See [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md). Claude Code & `claude.ai` upload remain **Awaiting verification** ([Issue #21](https://github.com/L4ncelotz/tech-me-skills/issues/21)). |
+| **Cross-Agent Smoke Tests** | **OpenCode `v2.3.2`**, **Antigravity**, & **OpenAI Codex `0.159.2`** (Windows 11) | **Verified 7 / 7 on 3 agents** (`default`, `quick`, `review`, `migrate`, `adr`, `help`, negative trigger) | See [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md). Claude Code & `claude.ai` upload remain **Awaiting verification** ([Issue #21](https://github.com/L4ncelotz/tech-me-skills/issues/21)). |
 
 > **Honest caveats:** The main blinded suite was executed primarily on a single harness (Antigravity, with partial OpenCode `n = 3` coverage) and scored by an LLM blind judge rather than independent human reviewers. Full multi-agent certification and human blind spot-checks remain pre-`v1.0.0` gates — see [evals/RESULTS.md](evals/RESULTS.md) and [ROADMAP.md](ROADMAP.md).
 

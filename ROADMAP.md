@@ -81,7 +81,7 @@ This document is a planning guide, not a binding commitment. Task sizes are roug
 - **Soft Launch & Community Feedback (`P0`):**
   - [ ] Share `v0.4.0` on developer channels (Show HN, `r/ExperiencedDevs`, `r/ClaudeAI`, Thai dev communities) to attract real users, collect external failure cases, and invite **Claude Code** verification in [Issue #21](https://github.com/L4ncelotz/tech-me-skills/issues/21).
 - **`v0.5.0` — Cross-Agent Expansion & Packaging Cleanup (`P1` · `M`):**
-  - [ ] Verify a **3rd agent** (`Claude Code` via Issue #21 or `Cursor` / `Codex`) in `docs/COMPATIBILITY.md`.
+  - [x] Verify a **3rd agent** (`Claude Code` via Issue #21 or `Cursor` / `Codex`) in `docs/COMPATIBILITY.md` *(OpenAI Codex CLI `0.159.2` verified `7/7` on `gpt-5.6-luna`, 2026-12-07)*.
   - [ ] Finalize `.claude-plugin/marketplace.json` `source` (stop bundling `evals/runs/` and `tests/` with plugin installs once Claude Code plugin layout is confirmed).
   - [ ] Incorporate real-world external user feedback and failure cases into `SKILL.md` and the regression suite.
 - **`v0.6.0` — Human Spot-Check & Awesome-Lists (`P1` · `S`):**
@@ -96,7 +96,7 @@ This document is a planning guide, not a binding commitment. Task sizes are roug
 
 No fixed calendar date. Pre-release status is removed only when all gates pass:
 
-- [ ] Verified compatibility across at least **3 agents** (`docs/COMPATIBILITY.md`) *(2/3 verified: OpenCode `v2.3.2` & Antigravity)*.
+- [x] Verified compatibility across at least **3 agents** (`docs/COMPATIBILITY.md`) *(3/3 verified: OpenCode `v2.3.2`, Antigravity, & OpenAI Codex CLI `0.159.2`)*.
 - [ ] Full evaluation suite (`n >= 3`) executed on at least **2 agents** with zero unresolved critical failures *(Antigravity complete; OpenCode 6/21 done, resuming after free-tier reset)*.
 - [x] Verified low false-positive trigger rate on routine coding tasks (safe for global installation) *(`0/18` false positives across 6 routine tasks on Antigravity + OpenCode & Antigravity negative-trigger smoke tests)*.
 - [ ] Independent human blind spot-check completed on high-risk scenarios alongside LLM judge results.

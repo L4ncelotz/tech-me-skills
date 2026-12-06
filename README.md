@@ -14,7 +14,7 @@
 
 [![Validate Tech-Me](https://github.com/L4ncelotz/tech-me-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/L4ncelotz/tech-me-skills/actions/workflows/validate.yml)
 [![Release](https://img.shields.io/badge/release-v0.4.0-0D9488?style=flat)](https://github.com/L4ncelotz/tech-me-skills/releases)
-[![Eval Suite](https://img.shields.io/badge/evals-30%20scenarios-0F172A?style=flat)](evals/RESULTS.md)
+[![Eval Suite](https://img.shields.io/badge/evals-31%20scenarios-0F172A?style=flat)](evals/RESULTS.md)
 [![Agents Verified](https://img.shields.io/badge/agents%20verified-OpenCode%20%C2%B7%20Antigravity-16A34A?style=flat)](docs/COMPATIBILITY.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat)](LICENSE)
 [![Discussions](https://img.shields.io/badge/GitHub-Discussions-6E40C9?style=flat)](https://github.com/L4ncelotz/tech-me-skills/discussions)
@@ -161,7 +161,7 @@ The baseline prescribes a full stack and growth timeline before knowing what the
 Validation is organized into two layers:
 
 1. **Structural Validation (`scripts/validate_repo.py`, `tests/`, CI `skills-ref`):** Offline deterministic checks for YAML frontmatter, relative reference links, plugin manifest parity, and evaluation schema conformity, plus upstream `skills-ref validate ./skills/tech-me` in GitHub Actions.
-2. **Behavioral Evaluation Suite (`evals/`, 30 scenarios):** 3-way blinded evaluations comparing unprompted `baseline`, a ~110-token `short-prompt`, and `tech-me` against [evals/RUBRIC.md](evals/RUBRIC.md) and [evals/RUNBOOK.md](evals/RUNBOOK.md).
+2. **Behavioral Evaluation Suite (`evals/`, 31 scenarios):** 3-way blinded evaluations comparing unprompted `baseline`, a ~110-token `short-prompt`, and `tech-me` against [evals/RUBRIC.md](evals/RUBRIC.md) and [evals/RUNBOOK.md](evals/RUNBOOK.md).
 
 ### Evaluation & Safety At-a-Glance
 
@@ -213,7 +213,7 @@ tech-me/
 ├── docs/
 │   └── COMPATIBILITY.md         # Verified cross-agent smoke-test matrix
 ├── evals/
-│   ├── scenarios.json           # 30 scenario-based evaluation fixtures
+│   ├── scenarios.json           # 31 scenario-based evaluation fixtures
 │   ├── RUBRIC.md                # Scoring criteria
 │   ├── RUNBOOK.md               # 3-way blinded evaluation procedure
 │   ├── RESULTS.md               # Full evaluation reports & regression history

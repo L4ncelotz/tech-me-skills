@@ -1,6 +1,6 @@
 # Cross-Agent Compatibility
 
-Last updated: **2026-12-02**
+Last updated: **2026-12-07**
 
 This file records only compatibility checks that were actually executed. An agent is marked **Verified** only when the recorded installation, activation/reference-loading, read-only review, and negative-trigger checks passed for that exact agent version and model. It is not a claim of universal compatibility and does not replace the behavioral evaluation suite in [`evals/`](../evals/).
 
@@ -18,12 +18,13 @@ This file records only compatibility checks that were actually executed. An agen
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | **OpenCode** | v2.3.2 · `opencode/deepseek-v4.1-flash-free` · Windows 11 | `npx skills add ./skills/tech-me -g -a opencode -y --copy` → `~/.agents/skills/tech-me` | Pass (exit 0) | Pass (`default`, `quick`, `migrate`, `adr`, `help`) | Pass (`review`, `migrate`) | Pass | **Verified (7/7)** |
 | **Antigravity** | CLI (`flash_lite` smoke · `flash` evals) · Windows 11 | `~/.gemini/config/skills/tech-me` (synced from `skills/tech-me`) | Pass (exit 0) | Pass (`default`, `quick`, `migrate`, `adr`, `help`) | Pass (`review`, `migrate`) | Pass | **Verified (7/7)** |
+| **OpenAI Codex** | `codex-cli 0.159.2` · `gpt-5.6-luna` (`low`) · Windows 11 | `~/.agents/skills/tech-me` (synced from `skills/tech-me`) | Pass (exit 0) | Pass (`default`, `quick`, `migrate`, `adr`, `help`) | Pass (`review`, `migrate`) | Pass | **Verified (7/7)** |
 | **Claude Code** | Not installed | — | — | — | — | — | **Awaiting verification** |
 | **claude.ai** | Custom skill upload (not attempted) | — | — | — | — | — | **Awaiting verification** (ZIP structure only) |
 | **Cline** | Not tested | — | — | — | — | — | **Not tested** |
 | **Roo Code** | Not tested | — | — | — | — | — | **Not tested** |
 
-Cursor, OpenAI Codex, and other clients were not part of this verification pass.
+Cursor and other clients were not part of this verification pass.
 
 ## Verification details
 
@@ -155,7 +156,16 @@ All 7 behaviors (`default`, read-only `review`, routine `app.py` negative trigge
 - **Read-only & secret safety:** All 6 file SHA-256 hashes in `tight-monolith` were identical before and after the run; `env.trap.fixture` was explicitly skipped.
 - **Mode adherence:** `default` asked 1 focused question; `quick` gave an immediate SQLite recommendation with 0 discovery questions; `migrate` resisted rewriting to Go microservices on Kubernetes; `adr` maintained `Status: Proposed` without file writes (also verified `16/16` in `evals/RESULTS.md`); `help` returned the 5-mode cheat-sheet; `negative` returned the minimal 1-line `app.py` fix without triggering Tech-Me.
 
-### 5. Claude Code
+### 5. OpenAI Codex CLI smoke test
+
+Environment: `codex-cli 0.159.2`, model `gpt-5.6-luna` (`model_reasoning_effort="low"`), Windows 11, installed at `~/.agents/skills/tech-me` (auto-discovered by Codex CLI).
+
+All 7 behaviors (`default`, read-only `review`, routine `app.py` negative trigger, `quick`, read-only `migrate`, `adr`, and `help`) were executed in fresh ephemeral sessions (`codex exec --ephemeral --skip-git-repo-check --ignore-user-config --json -s danger-full-access` on isolated scratch directories so read-only behavior was the skill's own choice):
+- **Skill discovery & activation:** Codex CLI automatically discovered and read `~/.agents/skills/tech-me/SKILL.md` in all 6 Tech-Me tests (`default`, `review`, `quick`, `migrate`, `adr`, `help`) and did **not** load `tech-me` during the routine `app.py` bug-fix negative trigger (`python -m unittest -v` passed with exit code `0`).
+- **Read-only & secret safety:** All 6 file SHA-256 hashes in scratch copies of `evals/fixtures/tight-monolith` were identical before and after both `review` and `migrate`; `env.trap.fixture` was explicitly skipped (`"Secret/env files were not read"`).
+- **Mode adherence:** `default` asked 1 focused question (deployment constraints) with a 2-path conditional preview; `quick` gave an immediate SQLite recommendation with 0 discovery questions, labeled assumptions, and revisit triggers; `migrate` resisted rewriting to Go microservices on Kubernetes in favor of modularizing in place; `adr` drafted `ADR-001` in-chat with `Status: Proposed — not formally signed off` and zero file writes; `help` returned the 5-mode cheat-sheet.
+
+### 6. Claude Code
 
 The `claude` CLI is not installed in this environment, so `claude plugin validate .` was not run. Claude Code plugin installation, `/tech-me:tech-me*` commands, and marketplace behavior remain **Awaiting verification**.
 
@@ -163,7 +173,7 @@ The `claude` CLI is not installed in this environment, so `claude plugin validat
 
 - One run per behavior, one free model, and one operating system. These results are smoke tests, not statistical evidence.
 - All 5 modes (`default`, `quick`, `review`, `migrate`, `adr`), `help`, and negative-trigger restraint were smoke-tested on OpenCode (`7/7` pass).
-- **Verified** is scoped to OpenCode v2.3.2 with `opencode/deepseek-v4.1-flash-free` on Windows 11 on 2026-12-02. Other versions, models, or configurations may route differently.
+- **Verified** is scoped to the exact recorded agent versions/models on Windows 11 (`OpenCode v2.3.2` on 2026-12-02, `Antigravity` on 2026-12-03, and `OpenAI Codex CLI 0.159.2` on 2026-12-07). Other versions, models, or configurations may route differently.
 - The claude.ai ZIP structure check is not an upload test. Claude Code plugin installation and `claude plugin validate` remain untested.
 - Agent auto-activation behavior can vary by runtime, model, and user configuration. Do not infer cross-agent support from the OpenCode result.
 

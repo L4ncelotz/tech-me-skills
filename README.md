@@ -13,7 +13,7 @@
 *Discover requirements. Challenge assumptions. Design with evidence.*
 
 [![Validate Tech-Me](https://github.com/L4ncelotz/tech-me-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/L4ncelotz/tech-me-skills/actions/workflows/validate.yml)
-[![Release](https://img.shields.io/badge/release-v0.4.0-0D9488?style=flat)](https://github.com/L4ncelotz/tech-me-skills/releases)
+[![Release](https://img.shields.io/badge/release-v0.4.1-0D9488?style=flat)](https://github.com/L4ncelotz/tech-me-skills/releases)
 [![Eval Suite](https://img.shields.io/badge/evals-31%20scenarios-0F172A?style=flat)](evals/RESULTS.md)
 [![Agents Verified](https://img.shields.io/badge/agents%20verified-OpenCode%20%C2%B7%20Antigravity-16A34A?style=flat)](docs/COMPATIBILITY.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat)](LICENSE)

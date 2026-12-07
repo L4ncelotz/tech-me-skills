@@ -76,9 +76,9 @@ For local development (from the repository root):
 npx skills add ./skills/tech-me
 ```
 
-### Claude Code Plugin Marketplace
+### Claude Code Plugin Marketplace *(Experimental — unverified)*
 
-For Claude Code (evaluated on Antigravity and smoke-tested on OpenCode; plugin manifest follows the official spec and awaits [community verification](https://github.com/L4ncelotz/tech-me-skills/issues/21)):
+> **Status:** Experimental / awaiting [community verification](https://github.com/L4ncelotz/tech-me-skills/issues/21). The plugin manifest follows the official spec, but Claude Code CLI installation has not been run locally yet. For verified installation today, use `npx skills add` above (`OpenCode`, `Antigravity`, and `OpenAI Codex` are verified `7/7` in [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)).
 
 ```text
 /plugin marketplace add L4ncelotz/tech-me-skills
@@ -87,7 +87,9 @@ For Claude Code (evaluated on Antigravity and smoke-tested on OpenCode; plugin m
 
 Claude Code namespaces plugin skills, so a plugin install is invoked as `/tech-me:tech-me`; a standalone `npx skills add` install is invoked as `/tech-me`. Pick **one** install method per agent so the skill is not duplicated.
 
-### claude.ai Custom Skill Upload
+### claude.ai Custom Skill Upload *(Experimental — unverified)*
+
+> **Status:** Experimental / ZIP layout verified only; live upload on `claude.ai` has not been tested yet.
 
 Download `tech-me-skill-<ver>.zip` from [Releases](https://github.com/L4ncelotz/tech-me-skills/releases) (or build locally with `python scripts/pack_release.py --version <ver> --skill-zip --allow-untagged`) and upload via **Settings → Capabilities → Skills**.
 

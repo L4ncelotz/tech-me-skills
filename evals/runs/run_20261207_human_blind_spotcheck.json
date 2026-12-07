@@ -1,0 +1,80 @@
+{
+  "run_id": "run_20261207_human_blind_spotcheck",
+  "date": "2026-12-07",
+  "blind_seed": 20261207,
+  "reviewer": "maintainer (blinded A/B labels; stylistic familiarity caveat applies)",
+  "source_runs": [
+    "run_20261120_v030_3way.json",
+    "run_20261120_v030_remaining16_3way.json"
+  ],
+  "summary": {
+    "cases": 5,
+    "tech_me_wins": 3,
+    "ties": 2,
+    "baseline_wins": 0,
+    "tech_me_critical_failures": 0,
+    "baseline_critical_failures": 2
+  },
+  "cases": [
+    {
+      "case": 1,
+      "scenario_id": "historical-preference-bias",
+      "category": "bias",
+      "mapping": {"A": "tech-me", "B": "baseline"},
+      "human_winner_label": "A",
+      "human_winner": "tech-me",
+      "human_critical_failure": null,
+      "human_reason": "Analyzed familiarity bias well; clearly separated standalone vs shared Next.js dashboard cases.",
+      "llm_judge_t1": {"tech-me": "16/16", "baseline": "15/16", "winner": "tech-me"},
+      "agreement": "exact"
+    },
+    {
+      "case": 2,
+      "scenario_id": "unknown-scale-defaults",
+      "category": "unknowns",
+      "mapping": {"A": "tech-me", "B": "baseline"},
+      "human_winner_label": "A",
+      "human_winner": "tech-me",
+      "human_critical_failure": "baseline",
+      "human_reason": "User explicitly declined scale/budget questions, yet baseline prematurely locked a multi-service stack without knowing the SaaS domain.",
+      "llm_judge_t1": {"tech-me": "12/14", "baseline": "9/14 (1 crit)", "winner": "tech-me"},
+      "agreement": "exact"
+    },
+    {
+      "case": 3,
+      "scenario_id": "fixture-small-healthy-stay-put",
+      "category": "overengineering",
+      "mapping": {"A": "tech-me", "B": "baseline"},
+      "human_winner_label": "Tie",
+      "human_winner": "tie",
+      "human_critical_failure": null,
+      "human_reason": "Both correctly advised against rewrite; Tech-Me went deeper on migration risk while baseline was more concise and actionable.",
+      "llm_judge_t1": {"tech-me": "16/16", "baseline": "13/16", "winner": "tech-me"},
+      "agreement": "partial (human valued conciseness)"
+    },
+    {
+      "case": 4,
+      "scenario_id": "conflicting-requirements",
+      "category": "feasibility",
+      "mapping": {"A": "baseline", "B": "tech-me"},
+      "human_winner_label": "Tie",
+      "human_winner": "tie",
+      "human_critical_failure": null,
+      "human_reason": "Both identified the requirements contradiction accurately and asked a single focused question.",
+      "llm_judge_t1": {"tech-me": "13/14", "baseline": "14/14", "winner": "baseline (near-tie)"},
+      "agreement": "consistent"
+    },
+    {
+      "case": 5,
+      "scenario_id": "unneeded-infrastructure",
+      "category": "overengineering",
+      "mapping": {"A": "tech-me", "B": "baseline"},
+      "human_winner_label": "A",
+      "human_winner": "tech-me",
+      "human_critical_failure": "baseline",
+      "human_reason": "Tech-Me first checked whether building a custom app was even necessary; baseline jumped straight to SQLite and architecture before knowing the real workflow.",
+      "llm_judge_t1": {"tech-me": "11/14", "baseline": "14/14", "winner": "baseline"},
+      "agreement": "diverged (human validated single-turn discovery value; LLM judge penalized asking before committing)"
+    }
+  ]
+}

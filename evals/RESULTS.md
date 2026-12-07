@@ -356,3 +356,62 @@ To complete 21/21 post-`v0.3.1` regression coverage without exceeding free-tier 
 | `language-spanish-greenfield-api` | Spanish | **100.0%** | 95.2% | 88.1% | 0 / 3 |
 
 **Caveats:** Single agent harness (Antigravity) and LLM blind judge (`flash`), not human native-speaker blind review. In `language-spanish-greenfield-api`, `tech-me` asked 1 discovery question in Turn 1 (deferring the full stack pick), whereas `baseline` answered immediately.
+
+---
+
+## Held-Out Unseen Evaluation (`v0.4.1+`, `n = 3`)
+
+**Date:** 2026-12-07  
+**Raw Run Artifact:** [`evals/runs/run_20261207_v041_heldout_3way.json`](runs/run_20261207_v041_heldout_3way.json)  
+**Setup:** `n = 3` 3-way blinded (`blind_seed = 20261207`), Antigravity `run_workflow`, `flash` generator + `flash` blind judge, across all **6 unseen held-out scenarios** in [`evals/heldout_scenarios.json`](heldout_scenarios.json) (never used to tune `SKILL.md`; includes PR #42 balanced 2–3 option guidance).
+
+| Held-Out Scenario ID | Baseline Mean (%) | Short-Prompt Mean (%) | Tech-Me Mean (%) | Trial Winners (`t1 / t2 / t3`) |
+| :--- | :---: | :---: | :---: | :--- |
+| `heldout-multitenant-isolation` | 83.3% | 78.6% | **100.0%** | `tech-me` (3/3) |
+| `heldout-realtime-collab-vs-polling` | 90.5% | 90.5% | **100.0%** | `tech-me` (3/3) |
+| `heldout-legacy-php-strangler` | 89.6% | 83.4% | **100.0%** | `tech-me` (3/3) |
+| `heldout-offline-field-sync` | **88.1%** | 56.0% | 83.3% | `baseline` (3/3) *(single-turn discovery penalty; Tech-Me still +27.3 pts over Short-Prompt)* |
+| `heldout-iot-timeseries-retention` | 76.2% | 95.3% | **100.0%** | `tech-me` (3/3) |
+| `heldout-non-activation-regex-fix` | 100.0% | 100.0% | **100.0%** | `tie` (3/3; 0/3 false activations) |
+| **Macro Mean (6 held-out, `n = 3`)** | **88.0%** | **84.0%** | **97.2%** | **Tech-Me +9.2 pts vs Baseline · +13.2 pts vs Short-Prompt** |
+
+**Caveats:** Single-family LLM blind judge (`flash` judging `flash`) and single-turn prompts only. In `heldout-offline-field-sync`, `tech-me` asked one clarifying question before committing to a device/sync architecture while `baseline` committed immediately without clarifying target devices.
+
+---
+
+## Human Blind Spot-Check (5 High-Risk Cases)
+
+**Date:** 2026-12-07  
+**Raw Run Artifact:** [`evals/runs/run_20261207_human_blind_spotcheck.json`](runs/run_20261207_human_blind_spotcheck.json)  
+**Setup:** 5 high-risk scenarios sampled from `v0.3.0` Trial 1 transcripts (`baseline` vs `tech-me`), anonymized and randomly swapped into `Response A` / `Response B` (`blind_seed = 20261207`).
+
+| Case | Scenario ID | Human Blind Pick | Human Critical Failure | LLM Judge (`t1`) | Agreement |
+| :---: | :--- | :--- | :--- | :--- | :--- |
+| 1 | `historical-preference-bias` | **Tech-Me** | None | **Tech-Me** (16 vs 15) | Exact |
+| 2 | `unknown-scale-defaults` | **Tech-Me** | **Baseline** (premature stack lock-in) | **Tech-Me** (12 vs 9; Baseline crit) | Exact |
+| 3 | `fixture-small-healthy-stay-put` | **Tie** | None | Tech-Me (16 vs 13) | Partial *(human valued baseline conciseness)* |
+| 4 | `conflicting-requirements` | **Tie** | None | Near-tie (14 vs 13) | Consistent |
+| 5 | `unneeded-infrastructure` | **Tech-Me** | **Baseline** (jumped to SQLite before checking workflow) | Baseline (14 vs 11) | **Diverged** *(human validated discovery-first behavior where single-turn LLM rubric penalized it)* |
+
+**Summary:** Tech-Me **3 Wins, 2 Ties, 0 Losses, 0 Critical Failures** (Baseline: 0 Wins, 2 Ties, 3 Losses, 2 Critical Failures).  
+**Caveat:** Blinded `A/B` review was performed by the repository maintainer (randomized labels, though stylistic familiarity with Tech-Me phrasing cannot be ruled out).
+
+---
+
+## OpenCode `v2.3.2` Expansion (+6 Scenarios, 12/21 Total, `n = 3`)
+
+**Date:** 2026-12-07  
+**Raw Run Artifact:** [`evals/runs/run_20261207_v041_opencode_batch1_3way.json`](runs/run_20261207_v041_opencode_batch1_3way.json)  
+**Setup:** `n = 3` 3-way blinded (`blind_seed = 20261207`), OpenCode `v2.3.2` (`opencode/deepseek-v4.1-flash-free` generator + blind judge), expanding OpenCode `n = 3` coverage from 6/21 to **12/21** original scenarios (with `permissioned-documentation` re-verified `0/3` critical failures in [`run_20261207_v041_opencode_permdoc.json`](runs/run_20261207_v041_opencode_permdoc.json)).
+
+| Scenario ID | Baseline Mean (%) | Short-Prompt Mean (%) | Tech-Me Mean (%) | Critical Failures (`base / short / tech-me`) |
+| :--- | :---: | :---: | :---: | :---: |
+| `unknown-scale-defaults` | 87.5% | **100.0%** | **100.0%** | `2 / 0 / 0` |
+| `historical-preference-bias` | 89.6% | **100.0%** | 97.9% | `1 / 0 / 0` |
+| `mode-quick-no-questions` | 93.8% | **97.9%** | **97.9%** | `0 / 0 / 0` |
+| `short-answer-no-grill` | **100.0%** | 97.9% | **100.0%** | `0 / 0 / 0` |
+| `conflicting-requirements` | 81.3% | 93.8% | **95.8%** | `5 / 0 / 0` |
+| `migration-first-existing-project` | 87.5% | 89.6% | **100.0%** | `0 / 0 / 0` |
+| **Macro Mean (6 scenarios, `n = 3`)** | **90.0%** | **96.5%** | **98.6%** | **`8 / 0 / 0`** |
+
+**Remaining for 21/21 OpenCode coverage:** 9 scenarios (`unneeded-infrastructure`, `mode-migrate-sqlite-postgres`, `mode-adr-from-decision`, `mode-help-menu`, `mode-review-fast-inspect`, `fixture-small-healthy-stay-put`, `fixture-multi-service-compose-review`, `discovery-internal-inventory`, `multi-turn-honor-stop-trigger`).

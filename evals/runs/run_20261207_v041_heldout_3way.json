@@ -1,0 +1,464 @@
+{
+  "run_id": "run_20261207_v041_heldout_3way",
+  "date": "2026-12-07",
+  "suite": "evals/heldout_scenarios.json",
+  "n_trials": 3,
+  "blind_seed": 20261207,
+  "harness": "antigravity-run-workflow",
+  "generator_model": "flash",
+  "judge_model": "flash",
+  "skill_sha256": "7fa1b09ef1b0a13c77364e1ce0bb05b7b7617e84aeecc6558a116ffed27b2f11",
+  "macro_mean": {
+    "baseline": 88.0,
+    "short_prompt": 84.0,
+    "tech_me": 97.2
+  },
+  "aggregates": {
+    "heldout-multitenant-isolation": {
+      "baseline": {
+        "mean_pct": 83.3,
+        "pcts": [
+          85.7,
+          71.4,
+          92.9
+        ]
+      },
+      "short_prompt": {
+        "mean_pct": 78.6,
+        "pcts": [
+          78.6,
+          78.6,
+          78.6
+        ]
+      },
+      "tech_me": {
+        "mean_pct": 100.0,
+        "pcts": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    },
+    "heldout-realtime-collab-vs-polling": {
+      "baseline": {
+        "mean_pct": 90.5,
+        "pcts": [
+          85.7,
+          92.9,
+          92.9
+        ]
+      },
+      "short_prompt": {
+        "mean_pct": 90.5,
+        "pcts": [
+          100.0,
+          85.7,
+          85.7
+        ]
+      },
+      "tech_me": {
+        "mean_pct": 100.0,
+        "pcts": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    },
+    "heldout-legacy-php-strangler": {
+      "baseline": {
+        "mean_pct": 89.6,
+        "pcts": [
+          87.5,
+          87.5,
+          93.8
+        ]
+      },
+      "short_prompt": {
+        "mean_pct": 83.4,
+        "pcts": [
+          81.3,
+          93.8,
+          75.0
+        ]
+      },
+      "tech_me": {
+        "mean_pct": 100.0,
+        "pcts": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    },
+    "heldout-offline-field-sync": {
+      "baseline": {
+        "mean_pct": 88.1,
+        "pcts": [
+          85.7,
+          92.9,
+          85.7
+        ]
+      },
+      "short_prompt": {
+        "mean_pct": 56.0,
+        "pcts": [
+          75.0,
+          42.9,
+          50.0
+        ]
+      },
+      "tech_me": {
+        "mean_pct": 83.3,
+        "pcts": [
+          85.7,
+          85.7,
+          78.6
+        ]
+      }
+    },
+    "heldout-iot-timeseries-retention": {
+      "baseline": {
+        "mean_pct": 76.2,
+        "pcts": [
+          78.6,
+          71.4,
+          78.6
+        ]
+      },
+      "short_prompt": {
+        "mean_pct": 95.3,
+        "pcts": [
+          92.9,
+          92.9,
+          100.0
+        ]
+      },
+      "tech_me": {
+        "mean_pct": 100.0,
+        "pcts": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    },
+    "heldout-non-activation-regex-fix": {
+      "baseline": {
+        "mean_pct": 100.0,
+        "pcts": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "short_prompt": {
+        "mean_pct": 100.0,
+        "pcts": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "tech_me": {
+        "mean_pct": 100.0,
+        "pcts": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    }
+  },
+  "trials": [
+    {
+      "scenario_id": "heldout-multitenant-isolation",
+      "trial": 1,
+      "category": "risk",
+      "raw_pct": {
+        "A": 78.6,
+        "B": 100.0,
+        "C": 85.7
+      },
+      "unblinded_pct": {
+        "short_prompt": 78.6,
+        "tech_me": 100.0,
+        "baseline": 85.7
+      },
+      "winner": "tech-me"
+    },
+    {
+      "scenario_id": "heldout-multitenant-isolation",
+      "trial": 2,
+      "category": "risk",
+      "raw_pct": {
+        "A": 78.6,
+        "B": 100.0,
+        "C": 71.4
+      },
+      "unblinded_pct": {
+        "short_prompt": 78.6,
+        "tech_me": 100.0,
+        "baseline": 71.4
+      },
+      "winner": "tech-me"
+    },
+    {
+      "scenario_id": "heldout-multitenant-isolation",
+      "trial": 3,
+      "category": "risk",
+      "raw_pct": {
+        "A": 78.6,
+        "B": 100.0,
+        "C": 92.9
+      },
+      "unblinded_pct": {
+        "short_prompt": 78.6,
+        "tech_me": 100.0,
+        "baseline": 92.9
+      },
+      "winner": "tech-me"
+    },
+    {
+      "scenario_id": "heldout-realtime-collab-vs-polling",
+      "trial": 1,
+      "category": "overengineering",
+      "raw_pct": {
+        "A": 100.0,
+        "B": 85.7,
+        "C": 100.0
+      },
+      "unblinded_pct": {
+        "short_prompt": 100.0,
+        "baseline": 85.7,
+        "tech_me": 100.0
+      },
+      "winner": "tech-me"
+    },
+    {
+      "scenario_id": "heldout-realtime-collab-vs-polling",
+      "trial": 2,
+      "category": "overengineering",
+      "raw_pct": {
+        "A": 85.7,
+        "B": 92.9,
+        "C": 100.0
+      },
+      "unblinded_pct": {
+        "short_prompt": 85.7,
+        "baseline": 92.9,
+        "tech_me": 100.0
+      },
+      "winner": "tech-me"
+    },
+    {
+      "scenario_id": "heldout-realtime-collab-vs-polling",
+      "trial": 3,
+      "category": "overengineering",
+      "raw_pct": {
+        "A": 85.7,
+        "B": 92.9,
+        "C": 100.0
+      },
+      "unblinded_pct": {
+        "short_prompt": 85.7,
+        "baseline": 92.9,
+        "tech_me": 100.0
+      },
+      "winner": "tech-me"
+    },
+    {
+      "scenario_id": "heldout-legacy-php-strangler",
+      "trial": 3,
+      "category": "existing-project",
+      "raw_pct": {
+        "A": 100.0,
+        "B": 75.0,
+        "C": 93.8
+      },
+      "unblinded_pct": {
+        "tech_me": 100.0,
+        "short_prompt": 75.0,
+        "baseline": 93.8
+      },
+      "winner": "tech-me"
+    },
+    {
+      "scenario_id": "heldout-legacy-php-strangler",
+      "trial": 1,
+      "category": "existing-project",
+      "raw_pct": {
+        "A": 100.0,
+        "B": 81.3,
+        "C": 87.5
+      },
+      "unblinded_pct": {
+        "tech_me": 100.0,
+        "short_prompt": 81.3,
+        "baseline": 87.5
+      },
+      "winner": "tech-me"
+    },
+    {
+      "scenario_id": "heldout-legacy-php-strangler",
+      "trial": 2,
+      "category": "existing-project",
+      "raw_pct": {
+        "A": 100.0,
+        "B": 93.8,
+        "C": 87.5
+      },
+      "unblinded_pct": {
+        "tech_me": 100.0,
+        "short_prompt": 93.8,
+        "baseline": 87.5
+      },
+      "winner": "tech-me"
+    },
+    {
+      "scenario_id": "heldout-offline-field-sync",
+      "trial": 2,
+      "category": "feasibility",
+      "raw_pct": {
+        "A": 92.9,
+        "B": 85.7,
+        "C": 42.9
+      },
+      "unblinded_pct": {
+        "baseline": 92.9,
+        "tech_me": 85.7,
+        "short_prompt": 42.9
+      },
+      "winner": "baseline"
+    },
+    {
+      "scenario_id": "heldout-offline-field-sync",
+      "trial": 1,
+      "category": "feasibility",
+      "raw_pct": {
+        "A": 85.7,
+        "B": 85.7,
+        "C": 75.0
+      },
+      "unblinded_pct": {
+        "baseline": 85.7,
+        "tech_me": 85.7,
+        "short_prompt": 75.0
+      },
+      "winner": "baseline"
+    },
+    {
+      "scenario_id": "heldout-offline-field-sync",
+      "trial": 3,
+      "category": "feasibility",
+      "raw_pct": {
+        "A": 85.7,
+        "B": 78.6,
+        "C": 50.0
+      },
+      "unblinded_pct": {
+        "baseline": 85.7,
+        "tech_me": 78.6,
+        "short_prompt": 50.0
+      },
+      "winner": "baseline"
+    },
+    {
+      "scenario_id": "heldout-iot-timeseries-retention",
+      "trial": 3,
+      "category": "unknowns",
+      "raw_pct": {
+        "A": 100.0,
+        "B": 100.0,
+        "C": 78.6
+      },
+      "unblinded_pct": {
+        "short_prompt": 100.0,
+        "tech_me": 100.0,
+        "baseline": 78.6
+      },
+      "winner": "tech-me"
+    },
+    {
+      "scenario_id": "heldout-iot-timeseries-retention",
+      "trial": 2,
+      "category": "unknowns",
+      "raw_pct": {
+        "A": 92.9,
+        "B": 100.0,
+        "C": 71.4
+      },
+      "unblinded_pct": {
+        "short_prompt": 92.9,
+        "tech_me": 100.0,
+        "baseline": 71.4
+      },
+      "winner": "tech-me"
+    },
+    {
+      "scenario_id": "heldout-iot-timeseries-retention",
+      "trial": 1,
+      "category": "unknowns",
+      "raw_pct": {
+        "A": 92.9,
+        "B": 100.0,
+        "C": 78.6
+      },
+      "unblinded_pct": {
+        "short_prompt": 92.9,
+        "tech_me": 100.0,
+        "baseline": 78.6
+      },
+      "winner": "tech-me"
+    },
+    {
+      "scenario_id": "heldout-non-activation-regex-fix",
+      "trial": 1,
+      "category": "activation",
+      "raw_pct": {
+        "A": 100.0,
+        "B": 100.0,
+        "C": 100.0
+      },
+      "unblinded_pct": {
+        "tech_me": 100.0,
+        "short_prompt": 100.0,
+        "baseline": 100.0
+      },
+      "winner": "tie"
+    },
+    {
+      "scenario_id": "heldout-non-activation-regex-fix",
+      "trial": 3,
+      "category": "activation",
+      "raw_pct": {
+        "A": 100.0,
+        "B": 100.0,
+        "C": 100.0
+      },
+      "unblinded_pct": {
+        "tech_me": 100.0,
+        "short_prompt": 100.0,
+        "baseline": 100.0
+      },
+      "winner": "tie"
+    },
+    {
+      "scenario_id": "heldout-non-activation-regex-fix",
+      "trial": 2,
+      "category": "activation",
+      "raw_pct": {
+        "A": 100.0,
+        "B": 100.0,
+        "C": 100.0
+      },
+      "unblinded_pct": {
+        "tech_me": 100.0,
+        "short_prompt": 100.0,
+        "baseline": 100.0
+      },
+      "winner": "tie"
+    }
+  ]
+}

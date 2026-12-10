@@ -13,7 +13,7 @@
 *Discover requirements. Challenge assumptions. Design with evidence.*
 
 [![Validate Tech-Me](https://github.com/L4ncelotz/tech-me-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/L4ncelotz/tech-me-skills/actions/workflows/validate.yml)
-[![Release](https://img.shields.io/badge/release-v0.4.1-0D9488?style=flat)](https://github.com/L4ncelotz/tech-me-skills/releases)
+[![Release](https://img.shields.io/badge/release-v1.0.0-0D9488?style=flat)](https://github.com/L4ncelotz/tech-me-skills/releases)
 [![Eval Suite](https://img.shields.io/badge/evals-31%20scenarios-0F172A?style=flat)](evals/RESULTS.md)
 [![Agents Verified](https://img.shields.io/badge/agents%20verified-OpenCode%20%C2%B7%20Antigravity%20%C2%B7%20Codex-16A34A?style=flat)](docs/COMPATIBILITY.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat)](LICENSE)
@@ -169,13 +169,16 @@ Validation is organized into two layers:
 
 | Benchmark / Check | Scope & Harness | Key Result (`tech-me`) | Notes & Caveats |
 | :--- | :--- | :--- | :--- |
-| **Core 21-Scenario Blinded Suite** | `n = 3`, 3-way blinded (`flash` gen + `flash` judge, Antigravity) | **97.3%** macro mean vs. `92.6%` baseline / `91.8%` short-prompt (`6/21` wins, `11` ties) | `pro` judge calibration on 6 trials: `1.4 pp` mean abs diff, `6/6` rank agreement. Sole `v0.3.0` ADR critical failure fixed in `v0.3.1` (`16/16`, `0` CF). |
+| **Core 21-Scenario Blinded Suite (Antigravity)** | `n = 3`, 3-way blinded (`flash` gen + `flash` judge) | **97.3%** macro mean vs. `92.6%` baseline / `91.8%` short-prompt (`6/21` wins, `11` ties) | `pro` judge calibration on 6 trials: `1.4 pp` mean abs diff, `6/6` rank agreement. Sole `v0.3.0` ADR critical failure fixed in `v0.3.1` (`16/16`, `0` CF). |
+| **Core 21-Scenario Blinded Suite (OpenCode)** | `n = 3`, 3-way blinded (`opencode/deepseek-v4.1-flash-free`, Batch 2–3 cross-family `flash` judged) | **21/21 complete · 0 unresolved critical failures** (`98.6%` Batch 1 · `96.9%` Batch 2–3) | Outperformed baseline (`90.0%` Batch 1 / `85.2%` Batch 2–3) and short-prompt (`96.5%` / `93.0%`). |
+| **Held-Out Unseen Suite** | 6 unseen scenarios (`n = 3`, `flash`, never used to tune `SKILL.md`) | **97.2%** macro mean vs. `88.0%` baseline / `84.0%` short-prompt | Tests generalization on multi-tenant DBs, realtime vs. polling, legacy strangler, offline sync, IoT retention, and regex non-activation (`0/3` false triggers). |
+| **Human Blind Spot-Check** | 5 high-risk scenarios (`baseline` vs `tech-me`, randomized `A/B`) | **3 Wins · 2 Ties · 0 Losses · 0 critical failures** | Baseline had 2 critical failures (premature stack lock-in). Maintainer-blinded caveat documented in [evals/RESULTS.md](evals/RESULTS.md). |
 | **Global Negative Triggers** | 6 routine coding tasks (`n = 3`, Antigravity) | **0 / 18 false-positive activations (0%)** · **97.8%** macro mean | Covers bugfix, syntax error, unit tests, local refactor, error log, SQL `GROUP BY`. |
 | **Multilingual Fixtures** | Thai (casual/non-tech) & Spanish (`n = 3`, Antigravity) | **97.6%** Thai · **88.1%** Spanish · **0 / 6** critical failures | LLM judge only; native human spot-check pending. |
 | **Post-ADR Guard Hardening** | `permissioned-documentation` & `unknown-scale-defaults` (`n = 3`, Antigravity) | **100.0%** & **90.5%** (up from `85.7%`) · **0 / 6** critical failures | Enforces `Status: Proposed` on any ADR draft and adds Turn-1 2-path conditional preview. |
-| **Cross-Agent Smoke Tests** | **OpenCode `v2.3.2`**, **Antigravity**, & **OpenAI Codex `0.159.2`** (Windows 11) | **Verified 7 / 7 on 3 agents** (`default`, `quick`, `review`, `migrate`, `adr`, `help`, negative trigger) | See [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md). Claude Code & `claude.ai` upload remain **Awaiting verification** ([Issue #21](https://github.com/L4ncelotz/tech-me-skills/issues/21)). |
+| **Cross-Agent Smoke Tests** | **OpenCode `v2.3.2`**, **Antigravity**, & **OpenAI Codex `0.159.2`** (Windows 11) | **Verified 7 / 7 on 3 agents** (`default`, `quick`, `review`, `migrate`, `adr`, `help`, negative trigger) | See [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md). Claude Code & `claude.ai` upload remain **Experimental (unverified)** ([Issue #21](https://github.com/L4ncelotz/tech-me-skills/issues/21)). |
 
-> **Honest caveats:** The main blinded suite was executed primarily on a single harness (Antigravity, with partial OpenCode `n = 3` coverage) and scored by an LLM blind judge rather than independent human reviewers. Full multi-agent certification and human blind spot-checks remain pre-`v1.0.0` gates — see [evals/RESULTS.md](evals/RESULTS.md) and [ROADMAP.md](ROADMAP.md).
+> **Honest caveats:** Evaluations ran on smaller/fast models (`flash`, `deepseek-v4.1-flash-free`, `gpt-5.6-luna`) rather than paid frontier reasoning models, and the 5-case blind human spot-check was scored by the maintainer — see [evals/RESULTS.md](evals/RESULTS.md) and [ROADMAP.md](ROADMAP.md) for full details.
 
 <details>
 <summary>Maintainer commands (requires Python 3.10+ for validation only, not for running the skill)</summary>

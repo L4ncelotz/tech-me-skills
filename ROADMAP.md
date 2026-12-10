@@ -1,6 +1,6 @@
 # Tech-Me Roadmap
 
-**Status as of Dec 2026** · **Latest Pre-release:** `v0.4.1` (pre-1.0)
+**Status as of Dec 2026** · **Latest Release:** `v1.0.0` (all 6 stable release gates passed)
 This document outlines product direction and release criteria, not a binding schedule. For completed release details, see [CHANGELOG.md](CHANGELOG.md); for empirical benchmarks, see [evals/RESULTS.md](evals/RESULTS.md); for agent verification status, see [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
 
 ---
@@ -33,17 +33,17 @@ See [CHANGELOG.md](CHANGELOG.md) for the full version history.
 - [ ] **Token footprint optimization (`v1.1.0`):** Reduce `skills/tech-me/SKILL.md` prompt size by removing cross-file duplication after `v1.0.0`, while verifying zero regression on held-out and critical-failure scenarios.
 
 ### `v0.6.0` — Cross-Agent Eval Depth & Independent Review
-- [ ] **Complete 2nd-agent full eval (`n >= 3`):** Finish the remaining 9 scenarios on OpenCode (currently **12/21** scenarios verified `n = 3` with 0 critical failures).
+- [x] **Complete 2nd-agent full eval (`n >= 3`):** Completed **21/21** core scenarios (`n = 3`) on OpenCode `v2.3.2` (`opencode/deepseek-v4.1-flash-free`) with **0 unresolved critical failures** (`run_20261207_v041_opencode_batch1_3way.json`, `run_20261210_v100_opencode_batch2_3_3way.json`, `run_20261207_v041_opencode_permdoc.json`).
 - [x] **Human blind spot-check:** Completed 5-case blind `A/B` spot-check on high-risk scenarios (`evals/runs/run_20261207_human_blind_spotcheck.json`: Tech-Me **3W / 2T / 0L**, 0 critical failures; maintainer-blinded caveat documented in `evals/RESULTS.md`).
 
 ---
 
 ## 4. `v1.0.0` Stable Release Gates
 
-Pre-release status is removed only when all gates pass (currently **5/6 passed**):
+All **6/6** gates passed for `v1.0.0`:
 
 - [x] Verified compatibility across at least **3 agents** ([docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)) — *OpenCode `v2.3.2`, Antigravity, and OpenAI Codex CLI `0.159.2`*.
-- [ ] Full evaluation suite (`n >= 3`) executed on at least **2 agents** with zero unresolved critical failures *(Antigravity complete; OpenCode **12/21** complete, 9 remaining)*.
+- [x] Full evaluation suite (`n >= 3`) executed on at least **2 agents** with zero unresolved critical failures *(Antigravity 21/21 complete; OpenCode 21/21 complete with 0 unresolved critical failures)*.
 - [x] Verified low false-positive trigger rate on routine coding tasks *(`0/18` false positives across 6 routine tasks on Antigravity + `0/3` on unseen held-out regex fix + negative-trigger smoke tests on OpenCode and Codex)*.
 - [x] Human blind spot-check completed on high-risk scenarios alongside LLM judge results *(`3W / 2T / 0L`, 0 critical failures; maintainer-blinded caveat documented in `evals/RESULTS.md`)*.
 - [x] Real-world user feedback incorporated into the core skill and regression suite *(multi-turn constraint-drift regression, coupled service-extraction fixture, and balanced 2–3 option comparison)*.

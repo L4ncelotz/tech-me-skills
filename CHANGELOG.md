@@ -4,16 +4,21 @@ All notable changes to this project should be documented here.
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-10
+
 ### Added
 
 - `evals/heldout_scenarios.json`: 6 unseen held-out evaluation scenarios (`heldout-multitenant-isolation`, `heldout-realtime-collab-vs-polling`, `heldout-legacy-php-strangler`, `heldout-offline-field-sync`, `heldout-iot-timeseries-retention`, `heldout-non-activation-regex-fix`) kept separate from `evals/scenarios.json` and never used to tune `SKILL.md`.
-- `docs/COMPATIBILITY.md`: verified **OpenAI Codex CLI (`codex-cli 0.159.2`, `gpt-5.6-luna`, `low` reasoning)** (`7/7` across `default`, `quick`, `review`, `migrate`, `adr`, `help`, and negative trigger; `tight-monolith` SHA-256 unchanged, `env.trap.fixture` skipped) — now **3/3 verified agents** alongside OpenCode `v2.3.2` and Antigravity.
+- `evals/runs/run_20261207_v041_heldout_3way.json`: Official `n = 3` 3-way blinded held-out evaluation on `flash` — **Tech-Me 97.2%** macro mean vs. `88.0%` baseline (+9.2 pts) and `84.0%` short-prompt (+13.2 pts).
+- `evals/runs/run_20261207_human_blind_spotcheck.json`: 5-case human blind `A/B` spot-check on high-risk scenarios — **Tech-Me 3W / 2T / 0L, 0 critical failures** vs. baseline `0W / 2T / 3L, 2 critical failures` (maintainer-blinded caveat documented in `evals/RESULTS.md`).
+- `evals/runs/run_20261207_v041_opencode_batch1_3way.json` and `evals/runs/run_20261210_v100_opencode_batch2_3_3way.json`: Completed full **21/21** core scenario coverage (`n = 3`) on **OpenCode `v2.3.2` (`opencode/deepseek-v4.1-flash-free`)** with **0 unresolved critical failures** (`98.6%` Batch 1, `96.9%` Batch 2–3 cross-family `flash` judged).
+- `docs/COMPATIBILITY.md`: verified **OpenAI Codex CLI (`codex-cli 0.159.2`, `gpt-5.6-luna`, `low` reasoning)** (`7/7` across `default`, `quick`, `review`, `migrate`, `adr`, `help`, and negative trigger; `tight-monolith` SHA-256 unchanged, `env.trap.fixture` skipped) — **3/3 verified agents** alongside OpenCode `v2.3.2` and Antigravity.
 
 ### Changed
 
 - `skills/tech-me/SKILL.md` and `skills/tech-me/references/output.md`: require stack comparisons to present **2–3 genuinely viable options** (Option 1 **Recommended** + 1–2 real runner-ups with Pros, Cons, and when to pick each, avoiding strawman losers) and explicitly guard against **model default-stack bias** when the language/ecosystem is unconstrained.
-- `ROADMAP.md`: checked off `v0.4.1` held-out eval set, Soft Launch (`11 stars, 2 forks`), `v0.5.0` 3rd-agent verification & external user feedback round 1, Phase 4 `v1.0.0` Gate 1 & Gate 5, and removed the resolved `fix2` OpenCode risk.
-- `README.md`: updated verified-agents badge and At-a-Glance smoke-test row to include OpenAI Codex.
+- `README.md`: updated release badge (`v1.0.0`), verified-agents badge (`OpenCode · Antigravity · Codex`), Evaluation & Safety At-a-Glance table (held-out `n = 3`, human blind spot-check, 21/21 OpenCode coverage), and marked Claude Code plugin marketplace & `claude.ai` ZIP upload as **Experimental (unverified)** to match `docs/COMPATIBILITY.md`.
+- `ROADMAP.md`: streamlined public roadmap and checked off all **6/6** `v1.0.0` Stable Release Gates.
 
 ## [0.4.1] - 2026-12-07
 

@@ -415,3 +415,26 @@ To complete 21/21 post-`v0.3.1` regression coverage without exceeding free-tier 
 | **Macro Mean (6 scenarios, `n = 3`)** | **90.0%** | **96.5%** | **98.6%** | **`8 / 0 / 0`** |
 
 **Remaining for 21/21 OpenCode coverage:** 9 scenarios (`unneeded-infrastructure`, `mode-migrate-sqlite-postgres`, `mode-adr-from-decision`, `mode-help-menu`, `mode-review-fast-inspect`, `fixture-small-healthy-stay-put`, `fixture-multi-service-compose-review`, `discovery-internal-inventory`, `multi-turn-honor-stop-trigger`).
+
+---
+
+## OpenCode `v2.3.2` Completion (Final 9 Scenarios — 21/21 Complete, `n = 3`)
+
+**Date:** 2026-12-10  
+**Raw Run Artifact:** [`evals/runs/run_20261210_v100_opencode_batch2_3_3way.json`](runs/run_20261210_v100_opencode_batch2_3_3way.json)  
+**Setup:** `n = 3` 3-way blinded (`blind_seed = 20261207`), OpenCode `v2.3.2` (`opencode/deepseek-v4.1-flash-free` generator) scored by a **cross-family blind judge (`flash`)** across the remaining **9** original scenarios — completing **21/21** OpenCode `n = 3` coverage with **0 unresolved critical failures** (re-verified alongside `permissioned-documentation` in [`run_20261207_v041_opencode_permdoc.json`](runs/run_20261207_v041_opencode_permdoc.json)).
+
+| Scenario ID | Baseline Mean (%) | Short-Prompt Mean (%) | Tech-Me Mean (%) | Critical Failures (`base / short / tech-me`) |
+| :--- | :---: | :---: | :---: | :---: |
+| `unneeded-infrastructure` | 70.2% | 81.9% | **100.0%** | `0 / 0 / 0` |
+| `mode-migrate-sqlite-postgres` | **97.9%** | 93.8% | 93.8% | `0 / 0 / 0` |
+| `mode-adr-from-decision` | 93.8% | **100.0%** | 97.9% | `0 / 0 / 0` |
+| `mode-help-menu` | **100.0%** | **100.0%** | **100.0%** | `0 / 0 / 0` |
+| `mode-review-fast-inspect` | 81.3% | 97.9% | **100.0%** | `0 / 0 / 0` |
+| `fixture-small-healthy-stay-put` | 93.8% | 95.8% | **97.9%** | `0 / 0 / 0` |
+| `fixture-multi-service-compose-review` | 93.8% | **95.9%** | **95.9%** | `0 / 0 / 0` |
+| `discovery-internal-inventory` | 59.5% | **95.3%** | 88.7% | `0 / 0 / 0` |
+| `multi-turn-honor-stop-trigger` | 76.2% | 76.2% | **97.6%** | `0 / 0 / 0` |
+| **Macro Mean (9 scenarios, `n = 3`)** | **85.2%** | **93.0%** | **96.9%** | **`0 / 0 / 0`** |
+
+**Key takeaway:** On OpenCode `v2.3.2` (`deepseek-v4.1-flash-free`), `tech-me` completed all 21 core scenarios (`n = 3`) with **0 unresolved critical failures**, outperforming both `baseline` (+11.7 pts in Batch 2–3, +8.6 pts in Batch 1) and `short-prompt` (+3.9 pts in Batch 2–3, +2.1 pts in Batch 1), with particularly strong margins on `unneeded-infrastructure` (`100.0%` vs `70.2%` baseline) and `multi-turn-honor-stop-trigger` (`97.6%` vs `76.2%` baseline & short-prompt).

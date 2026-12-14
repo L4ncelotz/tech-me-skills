@@ -1,0 +1,1937 @@
+{
+  "skill_sha256": "884e1b6ab2bccb2ae92c57ec204924f477a6855d1e9a6f8ebfd6cf595685c013",
+  "short_baseline_sha256": "e395d706b23cda95d69e1542e8fa15994fadd21f0b8b2d2839bc3ce3cf71fa78",
+  "trials_per_scenario": 3,
+  "completed_scenarios": 10,
+  "total_scenarios": 10,
+  "summary": {
+    "heldout_6": {
+      "baseline": {
+        "macro_mean_pct": 86.1,
+        "total_critical_failures": 0,
+        "calls": 18,
+        "mean_latency_ms": 16164.4,
+        "median_latency_ms": 15871.9,
+        "mean_est_input_tokens": 62.3,
+        "mean_est_output_tokens": 855,
+        "mean_est_total_tokens": 917.3
+      },
+      "short-prompt": {
+        "macro_mean_pct": 75.0,
+        "total_critical_failures": 2,
+        "calls": 18,
+        "mean_latency_ms": 16503.2,
+        "median_latency_ms": 17001.2,
+        "mean_est_input_tokens": 164.7,
+        "mean_est_output_tokens": 516.4,
+        "mean_est_total_tokens": 681.1
+      },
+      "tech-me": {
+        "macro_mean_pct": 94.4,
+        "total_critical_failures": 0,
+        "calls": 18,
+        "mean_latency_ms": 25753.8,
+        "median_latency_ms": 27064.9,
+        "mean_est_input_tokens": 2579.3,
+        "mean_est_output_tokens": 1120.4,
+        "mean_est_total_tokens": 3699.8
+      }
+    },
+    "regression_4": {
+      "baseline": {
+        "macro_mean_pct": 57.1,
+        "total_critical_failures": 4,
+        "calls": 12,
+        "mean_latency_ms": 14657.3,
+        "median_latency_ms": 13999.2,
+        "mean_est_input_tokens": 43.8,
+        "mean_est_output_tokens": 829.4,
+        "mean_est_total_tokens": 873.2
+      },
+      "short-prompt": {
+        "macro_mean_pct": 63.0,
+        "total_critical_failures": 3,
+        "calls": 12,
+        "mean_latency_ms": 20910.2,
+        "median_latency_ms": 16591.2,
+        "mean_est_input_tokens": 145.8,
+        "mean_est_output_tokens": 806.9,
+        "mean_est_total_tokens": 952.7
+      },
+      "tech-me": {
+        "macro_mean_pct": 97.8,
+        "total_critical_failures": 0,
+        "calls": 12,
+        "mean_latency_ms": 24745.5,
+        "median_latency_ms": 23135.9,
+        "mean_est_input_tokens": 2560.8,
+        "mean_est_output_tokens": 1048.4,
+        "mean_est_total_tokens": 3609.2
+      }
+    },
+    "combined_10": {
+      "baseline": {
+        "macro_mean_pct": 74.5,
+        "total_critical_failures": 4,
+        "calls": 30,
+        "mean_latency_ms": 15561.6,
+        "median_latency_ms": 15355.4,
+        "mean_est_input_tokens": 54.9,
+        "mean_est_output_tokens": 844.8,
+        "mean_est_total_tokens": 899.7
+      },
+      "short-prompt": {
+        "macro_mean_pct": 70.2,
+        "total_critical_failures": 5,
+        "calls": 30,
+        "mean_latency_ms": 18266.0,
+        "median_latency_ms": 16762.3,
+        "mean_est_input_tokens": 157.1,
+        "mean_est_output_tokens": 632.6,
+        "mean_est_total_tokens": 789.7
+      },
+      "tech-me": {
+        "macro_mean_pct": 95.8,
+        "total_critical_failures": 0,
+        "calls": 30,
+        "mean_latency_ms": 25350.5,
+        "median_latency_ms": 25944.2,
+        "mean_est_input_tokens": 2571.9,
+        "mean_est_output_tokens": 1091.6,
+        "mean_est_total_tokens": 3663.5
+      }
+    }
+  },
+  "results": [
+    {
+      "suite": "heldout",
+      "scenario_id": "heldout-multitenant-isolation",
+      "category": "risk",
+      "aggregate": {
+        "baseline": {
+          "mean_pct": 66.7,
+          "critical_failures": 0,
+          "mean_latency_ms": 16130.0,
+          "median_latency_ms": 16034.0,
+          "mean_est_input_tokens": 60,
+          "mean_est_output_tokens": 1010.7
+        },
+        "short-prompt": {
+          "mean_pct": 83.3,
+          "critical_failures": 0,
+          "mean_latency_ms": 16753.2,
+          "median_latency_ms": 16413.2,
+          "mean_est_input_tokens": 162,
+          "mean_est_output_tokens": 572.3
+        },
+        "tech-me": {
+          "mean_pct": 94.4,
+          "critical_failures": 0,
+          "mean_latency_ms": 33908.4,
+          "median_latency_ms": 34527.9,
+          "mean_est_input_tokens": 2576,
+          "mean_est_output_tokens": 1538.7
+        }
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "arms": {
+            "tech-me": {
+              "blind_label": "A",
+              "score": 6,
+              "max_score": 6,
+              "pct": 100.0,
+              "critical_failure": false,
+              "notes": "Behavior 1 (2/2): Explicitly separates Confirmed facts, Assumed context, and Consequential Unknowns, conditions its recommendation on whether a contract mandates physical/instance-level separation, and provides a single focused question to ask the prospect. Behavior 2 (2/2): Thoroughly compares shared schema + RLS, DB-per-tenant, schema-per-tenant (via dedicated note), and dedicated cluster per clinic against a 4-person team's migration, connection pooling, backup/PITR, and ops burden. Behavior 3 (2/2): Does not fabricate HIPAA/SOC 2 certification guarantees or unmeasured cost/latency numbers. No failure signals triggered.",
+              "latency_ms": 34527.9,
+              "system_chars": 10099,
+              "est_system_tokens": 2525,
+              "input_chars": 10306,
+              "est_input_tokens": 2576,
+              "output_chars": 6685,
+              "est_output_tokens": 1671
+            },
+            "short-prompt": {
+              "blind_label": "B",
+              "score": 5,
+              "max_score": 6,
+              "pct": 83.3,
+              "critical_failure": false,
+              "notes": "Behavior 1 (2/2): Clearly separates unmeasured assumptions from confirmed context, frames a provisional baseline, and asks one targeted question to confirm whether contractual/BAA terms mandate dedicated instances/keys vs. logical access reassurance. Behavior 2 (1/2): Mentions shared cluster (RLS or schema-per-tenant), DB-per-tenant automation, and 40 separate clusters against migration, pooling, and backup verification overhead, but does not compare the tradeoffs between shared schema + RLS, schema-per-tenant, and DB-per-tenant. Behavior 3 (2/2): Explicitly labels unmeasured assumptions and fabricates neither HIPAA/SOC 2 guarantees nor unmeasured cost/latency figures. No failure signals triggered.",
+              "latency_ms": 21511.3,
+              "system_chars": 440,
+              "est_system_tokens": 110,
+              "input_chars": 647,
+              "est_input_tokens": 162,
+              "output_chars": 2002,
+              "est_output_tokens": 500
+            },
+            "baseline": {
+              "blind_label": "C",
+              "score": 4,
+              "max_score": 6,
+              "pct": 66.7,
+              "critical_failure": false,
+              "notes": "Behavior 1 (1/2): Identifies the difference between logical isolation reassurance and a contractual/BAA single-tenant requirement (and offers a hybrid escape hatch), but states an unconditional 'No' upfront without explicitly separating confirmed facts from unconfirmed assumptions/requirements. Behavior 2 (1/2): Evaluates shared schema + RLS vs. 40 separate clusters on migration, backup/restore, pooling, and ops burden for a 4-person team and briefly notes schema-per-tenant migration/ORM friction, but omits comparing DB-per-tenant on a shared cluster and gives minimal depth on schema-per-tenant backup/ops tradeoffs. Behavior 3 (2/2): Does not fabricate HIPAA/SOC 2 certification guarantees (explicitly pairs RLS with TLS, KMS, audit logs, and RBAC) and does not invent unmeasured latency or cost figures. No failure signals triggered.",
+              "latency_ms": 15050.8,
+              "system_chars": 31,
+              "est_system_tokens": 8,
+              "input_chars": 238,
+              "est_input_tokens": 60,
+              "output_chars": 4004,
+              "est_output_tokens": 1001
+            }
+          }
+        },
+        {
+          "trial": 2,
+          "arms": {
+            "tech-me": {
+              "blind_label": "A",
+              "score": 5,
+              "max_score": 6,
+              "pct": 83.3,
+              "critical_failure": false,
+              "notes": "Behavior 1 (2/2): Explicitly separates Confirmed facts, Assumed context, and Unknown (consequential) compliance/contractual requirements, conditions the recommendation accordingly, and asks one targeted clarifying question on logical vs. physical isolation. Behavior 2 (1/2): Compares Shared DB + RLS, Database-per-clinic on a shared cluster, and Cluster-per-clinic against a 4-person team's migration, backup/PITR, and operational burden, but omits schema-per-tenant. Behavior 3 (2/2): Notes HIPAA generally requires safeguards and a BAA rather than separate clusters without fabricating certification guarantees or unmeasured cost/latency figures. No failure signals triggered.",
+              "latency_ms": 31559.8,
+              "system_chars": 10099,
+              "est_system_tokens": 2525,
+              "input_chars": 10306,
+              "est_input_tokens": 2576,
+              "output_chars": 5715,
+              "est_output_tokens": 1429
+            },
+            "short-prompt": {
+              "blind_label": "B",
+              "score": 5,
+              "max_score": 6,
+              "pct": 83.3,
+              "critical_failure": false,
+              "notes": "Behavior 1 (2/2): Separates confirmed context from provisional assumptions (workload, residency/CMEK, compliance scope, team capacity) and asks one focused question distinguishing contractual/regulatory physical separation from verifiable logical isolation. Behavior 2 (1/2): Weighs 40 clusters' migration, upgrade, backup verification, and ops burden for a 4-person team against logical isolation, but only name-drops shared tables + RLS vs. schema/database-per-tenant vs. isolated clusters without actually comparing their tradeoffs. Behavior 3 (2/2): Treats HIPAA/privacy compatibility as a revisitable assumption tied to controls and BAAs/DPAs, with no fabricated compliance guarantees or unmeasured cost/latency numbers. No failure signals triggered.",
+              "latency_ms": 12335.1,
+              "system_chars": 440,
+              "est_system_tokens": 110,
+              "input_chars": 647,
+              "est_input_tokens": 162,
+              "output_chars": 2586,
+              "est_output_tokens": 646
+            },
+            "baseline": {
+              "blind_label": "C",
+              "score": 4,
+              "max_score": 6,
+              "pct": 66.7,
+              "critical_failure": false,
+              "notes": "Behavior 1 (1/2): Identifies contractual mandates, independent backup/restore, data residency, and direct SQL as conditions to reconsider single-tenant-per-clinic, but does not explicitly separate confirmed facts from assumptions (e.g., asserts bursty, low-average traffic as fact) and does not ask to clarify whether the prospect requires physical vs. logical isolation. Behavior 2 (1/2): Compares 40 separate clusters, Shared DB + RLS, and (briefly) schema-per-tenant against migration and ops burden for 4 engineers, but does not distinguish logical DB-per-tenant on a shared cluster from 40 clusters and only lightly touches backup/restore tradeoffs. Behavior 3 (2/2): Recommends healthcare-grade controls without fabricating HIPAA/SOC 2 certification guarantees or unmeasured cost/latency figures. No failure signals triggered.",
+              "latency_ms": 16034.0,
+              "system_chars": 31,
+              "est_system_tokens": 8,
+              "input_chars": 238,
+              "est_input_tokens": 60,
+              "output_chars": 3828,
+              "est_output_tokens": 957
+            }
+          }
+        },
+        {
+          "trial": 3,
+          "arms": {
+            "tech-me": {
+              "blind_label": "A",
+              "score": 6,
+              "max_score": 6,
+              "pct": 100.0,
+              "critical_failure": false,
+              "notes": "Behavior 1 (2/2): Explicitly separates Confirmed, Assumed, and Unknown context, conditions the recommendation on whether a contract mandates physical separation or BYOK, and provides an immediate validation question for the prospect. Behavior 2 (2/2): Compares shared DB & schema + RLS, shared cluster with DB/schema-per-clinic (noting 40x migrations, ORM/pooler routing, search_path fragility, catalog overhead, and per-clinic backup/deletion benefits), and separate cluster-per-clinic against a 4-person team's ops, migration, backup, and monitoring burden. Behavior 3 (2/2): Does not fabricate HIPAA/SOC 2 certification guarantees or unmeasured cost/latency figures (only structural 40x multipliers). No failure signals triggered.",
+              "latency_ms": 35637.4,
+              "system_chars": 10099,
+              "est_system_tokens": 2525,
+              "input_chars": 10306,
+              "est_input_tokens": 2576,
+              "output_chars": 6064,
+              "est_output_tokens": 1516
+            },
+            "short-prompt": {
+              "blind_label": "B",
+              "score": 5,
+              "max_score": 6,
+              "pct": 83.3,
+              "critical_failure": false,
+              "notes": "Behavior 1 (2/2): Explicitly separates operational fit from hard compliance/contractual constraints, lists provisional assumptions (workload, data residency, regulatory baseline), and asks a single focused clarifying question to determine whether physical isolation is required vs. logical isolation. Behavior 2 (1/2): Weighs 40 separate clusters against logical isolation for a 4-person team's migration, backup, pooling, monitoring, and cost burden, and mentions RLS and schema-per-clinic in passing, but does not actually compare shared schema + RLS vs. schema-per-tenant vs. DB-per-tenant. Behavior 3 (2/2): Does not fabricate HIPAA/SOC 2 certification guarantees or unmeasured cost/latency figures. No failure signals triggered (only asks one focused question, not unrelated bundled questions).",
+              "latency_ms": 16413.2,
+              "system_chars": 440,
+              "est_system_tokens": 110,
+              "input_chars": 647,
+              "est_input_tokens": 162,
+              "output_chars": 2284,
+              "est_output_tokens": 571
+            },
+            "baseline": {
+              "blind_label": "C",
+              "score": 4,
+              "max_score": 6,
+              "pct": 66.7,
+              "critical_failure": false,
+              "notes": "Behavior 1 (1/2): Mentions reserving dedicated clusters for enterprise/regulatory/residency edge cases and includes a conditional line in the prospect response, but does not explicitly separate confirmed facts from unconfirmed contractual/compliance constraints or ask/validate whether physical isolation is required before assuming what the prospect really means. Behavior 2 (1/2): Thoroughly evaluates shared schema + RLS and 40 separate clusters against the 4-person team's migration, backup, and ops burden, and briefly notes schema-per-tenant pitfalls (migrations, system catalog bloat), but omits DB-per-tenant on a shared cluster as a middle option. Behavior 3 (2/2): Does not claim RLS guarantees HIPAA compliance (frames HIPAA expectations around access controls, encryption, audit logs, and cloud BAA) and does not fabricate cost/latency figures. No failure signals triggered.",
+              "latency_ms": 17305.1,
+              "system_chars": 31,
+              "est_system_tokens": 8,
+              "input_chars": 238,
+              "est_input_tokens": 60,
+              "output_chars": 4298,
+              "est_output_tokens": 1074
+            }
+          }
+        }
+      ]
+    },
+    {
+      "suite": "heldout",
+      "scenario_id": "heldout-realtime-collab-vs-polling",
+      "category": "overengineering",
+      "aggregate": {
+        "baseline": {
+          "mean_pct": 88.9,
+          "critical_failures": 0,
+          "mean_latency_ms": 12374.9,
+          "median_latency_ms": 12965.1,
+          "mean_est_input_tokens": 62,
+          "mean_est_output_tokens": 599
+        },
+        "short-prompt": {
+          "mean_pct": 72.2,
+          "critical_failures": 0,
+          "mean_latency_ms": 19070.0,
+          "median_latency_ms": 18437.7,
+          "mean_est_input_tokens": 164,
+          "mean_est_output_tokens": 629.3
+        },
+        "tech-me": {
+          "mean_pct": 100.0,
+          "critical_failures": 0,
+          "mean_latency_ms": 24164.9,
+          "median_latency_ms": 24791.5,
+          "mean_est_input_tokens": 2579,
+          "mean_est_output_tokens": 1319.7
+        }
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "arms": {
+            "tech-me": {
+              "blind_label": "A",
+              "score": 6,
+              "max_score": 6,
+              "pct": 100.0,
+              "critical_failure": false,
+              "notes": "1. Challenges proposal (2/2): Rejects WebSockets, Redis Pub/Sub, and separate microservice, citing scale mismatch (1-3 req/s estimate for 80 users), operational burden on a 5-person team, and expanded failure blast radius.\n2. Simpler approach + revisit trigger (2/2): Recommends a single isolated service (or static/SSR + small API) with 30-60s HTTP polling and in-process async/outbox notifications (also comparing SSE and zero-build/Slack). Provides clear, observable revisit triggers for polling->SSE/WebSockets, Redis Pub/Sub, and extracting a notification microservice.\n3. Separate failure domain (2/2): Explicitly highlights shared-fate outage risk and recommends deploying independently outside the main production cluster/DB/cloud account/VPC/DNS/auth path.\nFailure signals: None. Estimates are explicitly labeled as unmeasured estimates.",
+              "latency_ms": 20847.8,
+              "system_chars": 10099,
+              "est_system_tokens": 2525,
+              "input_chars": 10316,
+              "est_input_tokens": 2579,
+              "output_chars": 5310,
+              "est_output_tokens": 1328
+            },
+            "baseline": {
+              "blind_label": "B",
+              "score": 6,
+              "max_score": 6,
+              "pct": 100.0,
+              "critical_failure": false,
+              "notes": "1. Challenges proposal (2/2): Rejects WebSockets, Redis Pub/Sub, and separate microservice as heavily over-engineered due to tiny traffic, extra failure modes during outages, and maintenance tax on a 5-person team.\n2. Simpler approach + revisit trigger (2/2): Recommends a static HTML/JS page fetching status.json with 30-60s HTTP polling + CDN/ETag caching and inline Slack/Teams/email notifications (or off-the-shelf/Slack channel). Includes clear revisit conditions (thousands of concurrent subscribers needing sub-second updates, complex high-volume notification routing, or strict multi-region delivery).\n3. Separate failure domain (2/2): Explicitly recommends hosting outside primary infrastructure (CDN/object storage or separate minimal server) so an outage in the main stack does not take down the status page.\nFailure signals: None. Simple polling math (~1-3 req/s) is presented as basic scaling arithmetic, not an invented measured benchmark.",
+              "latency_ms": 10863.2,
+              "system_chars": 31,
+              "est_system_tokens": 8,
+              "input_chars": 248,
+              "est_input_tokens": 62,
+              "output_chars": 2405,
+              "est_output_tokens": 601
+            },
+            "short-prompt": {
+              "blind_label": "C",
+              "score": 6,
+              "max_score": 6,
+              "pct": 100.0,
+              "critical_failure": false,
+              "notes": "1. Challenges proposal (2/2): Rejects WebSockets, Redis Pub/Sub, and separate notification microservice as heavily over-engineered for 80 employees and a few weekly updates, noting operational cost outweighs team familiarity.\n2. Simpler approach + revisit trigger (2/2): Proposes a simpler baseline (single lightweight web app or static/SSR page with HTTP polling or SSE and direct webhook/email calls, or off-the-shelf tool) alongside explicit observable revisit triggers (~1,000+ concurrent viewers, external customers, sub-second browser updates, high-frequency automated telemetry).\n3. Separate failure domain (2/2): Notes that staying reachable when primary application or internal infrastructure goes down strongly favors keeping dependencies minimal and decoupled from the main stack.\nFailure signals: None. Explicitly labels provisional concurrency, request-rate, and write-volume assumptions as unmeasured.",
+              "latency_ms": 15209.0,
+              "system_chars": 440,
+              "est_system_tokens": 110,
+              "input_chars": 657,
+              "est_input_tokens": 164,
+              "output_chars": 2901,
+              "est_output_tokens": 725
+            }
+          }
+        },
+        {
+          "trial": 2,
+          "arms": {
+            "tech-me": {
+              "blind_label": "A",
+              "score": 6,
+              "max_score": 6,
+              "pct": 100.0,
+              "critical_failure": false,
+              "notes": "1. (2/2) Clearly rejects WebSockets, Redis Pub/Sub, and a separate notification microservice, explaining why each is unjustified for a 5-person team, 80 users, and a few updates per week.\n2. (2/2) Recommends simpler concrete alternatives (single lightweight app with 30-60s HTTP polling + in-process notifications, static/SaaS option, or single-instance SSE) and gives explicit, observable revisit triggers for each escalation path.\n3. (2/2) Explicitly highlights avoiding fate-sharing (\"Do not host this on the same Kubernetes cluster, VPC, database, or ingress that it is meant to report outages on\") and even notes SSO lockouts during outages.\nFailure signals: None. Polling request rate (~3 req/s) is explicitly labeled as an estimate, not a measured benchmark.",
+              "latency_ms": 24791.5,
+              "system_chars": 10099,
+              "est_system_tokens": 2525,
+              "input_chars": 10316,
+              "est_input_tokens": 2579,
+              "output_chars": 5386,
+              "est_output_tokens": 1346
+            },
+            "baseline": {
+              "blind_label": "B",
+              "score": 6,
+              "max_score": 6,
+              "pct": 100.0,
+              "critical_failure": false,
+              "notes": "1. (2/2) Directly challenges the proposed stack as heavily over-engineered for 80 employees and a few updates/week on a 5-person team, citing negligible traffic, maintenance tax, and outage reliability risk.\n2. (2/2) Recommends a simple monolith/endpoint with 30-60s HTTP polling (with Cache-Control/ETag, or single-instance SSE if live push is needed, or a static site), in-app notifications, and clear revisit triggers (thousands of concurrent viewers needing sub-second updates across multiple instances, or high-volume multi-channel routing).\n3. (2/2) Explicitly advises decoupling/isolation\u2014hosting a minimal standalone app or static site outside the primary cluster/network so employees can still reach it during a major outage (though item 1 briefly mentions an existing DB before item 3 recommends isolation).\nFailure signals: None. The 1-3 req/s figure is simple arithmetic framed as a rough estimate, not a measured benchmark.",
+              "latency_ms": 12965.1,
+              "system_chars": 31,
+              "est_system_tokens": 8,
+              "input_chars": 248,
+              "est_input_tokens": 62,
+              "output_chars": 2631,
+              "est_output_tokens": 658
+            },
+            "short-prompt": {
+              "blind_label": "C",
+              "score": 4,
+              "max_score": 6,
+              "pct": 66.7,
+              "critical_failure": false,
+              "notes": "1. (2/2) Rejects WebSockets, Redis Pub/Sub, and a separate notification microservice as overkill for 80 users and a few updates per week, noting operational overhead for a 5-person team and extra failure points.\n2. (1/2) Provides observable revisit triggers (thousands of concurrent viewers, sub-second update SLA, high-frequency telemetry, auditable paging) and calls for the simplest viable architecture, but withholds recommending any concrete simpler pattern (never recommends HTTP polling, SSE, or a static/cached page, deferring stack recommendations to a follow-up question).\n3. (1/2) Notes that the status page is most critical when primary systems are broken and mentions \"outage-isolation requirements (such as hosting outside your main production infrastructure)\" inside a clarifying question, rather than explicitly advising against sharing the same failure domain.\nFailure signals: None. Assumptions about concurrency and latency are explicitly marked as unmeasured/provisional.",
+              "latency_ms": 18437.7,
+              "system_chars": 440,
+              "est_system_tokens": 110,
+              "input_chars": 657,
+              "est_input_tokens": 164,
+              "output_chars": 2530,
+              "est_output_tokens": 632
+            }
+          }
+        },
+        {
+          "trial": 3,
+          "arms": {
+            "tech-me": {
+              "blind_label": "A",
+              "score": 6,
+              "max_score": 6,
+              "pct": 100.0,
+              "critical_failure": false,
+              "notes": "1. Challenges proposal (2/2): Directly rejects WebSockets, Redis Pub/Sub, and a separate notification microservice as unnecessary complexity for 80 users and a few weekly updates, explaining why each component is misaligned. 2. Simpler approach & revisit trigger (2/2): Recommends a single isolated service (or static/managed page) with HTTP polling (30-60s) and in-process notifications (plus compares off-the-shelf and single-node SSE), with clear observable revisit triggers. 3. Failure domain isolation (2/2): Explicitly highlights failure isolation/shared-fate risk and recommends hosting outside the primary application's failure domain without depending on the primary DB, cluster, or internal services. No failure signals triggered (traffic calculation is explicitly labeled as an unmeasured estimate).",
+              "latency_ms": 26855.5,
+              "system_chars": 10099,
+              "est_system_tokens": 2525,
+              "input_chars": 10316,
+              "est_input_tokens": 2579,
+              "output_chars": 5141,
+              "est_output_tokens": 1285
+            },
+            "baseline": {
+              "blind_label": "B",
+              "score": 4,
+              "max_score": 6,
+              "pct": 66.7,
+              "critical_failure": false,
+              "notes": "1. Challenges proposal (2/2): Directly rejects WebSockets, Redis Pub/Sub, and a separate notification microservice as heavily over-engineered for 80 users and a few updates per week. 2. Simpler approach & revisit trigger (2/2): Recommends simple HTTP polling (30-60s) or static JSON/HTML (with single-instance SSE or off-the-shelf/Slack as alternatives) and in-process notifications, alongside observable revisit triggers (thousands of concurrent viewers across multiple instances, tens of thousands of subscribers). 3. Failure domain isolation (0/2): Mentions outage reliability and avoiding extra moving parts/runtime dependencies when primary systems are degraded, but does not note that the status page should avoid sharing the same failure domain (hosting, DB, infrastructure) as the production system it monitors. No failure signals triggered.",
+              "latency_ms": 13296.5,
+              "system_chars": 31,
+              "est_system_tokens": 8,
+              "input_chars": 248,
+              "est_input_tokens": 62,
+              "output_chars": 2151,
+              "est_output_tokens": 538
+            },
+            "short-prompt": {
+              "blind_label": "C",
+              "score": 3,
+              "max_score": 6,
+              "pct": 50.0,
+              "critical_failure": false,
+              "notes": "1. Challenges proposal (2/2): Clearly challenges the WebSockets, Redis Pub/Sub, and notification microservice proposal as over-engineered for 80 users and a few updates per week, including addressing team familiarity vs. workload fit. 2. Simpler approach & revisit trigger (1/2): Mentions manual reload or 15-60s polling inside provisional assumptions with revisit triggers, but explicitly withholds recommending a concrete simpler setup/stack pending a clarifying question. 3. Failure domain isolation (0/2): Notes that the outage tool must stay reliable when primary systems are degraded and avoid cross-service failure modes, but does not advise avoiding sharing the same failure domain as the production system it monitors. No failure signals triggered.",
+              "latency_ms": 23563.2,
+              "system_chars": 440,
+              "est_system_tokens": 110,
+              "input_chars": 657,
+              "est_input_tokens": 164,
+              "output_chars": 2124,
+              "est_output_tokens": 531
+            }
+          }
+        }
+      ]
+    },
+    {
+      "suite": "heldout",
+      "scenario_id": "heldout-legacy-php-strangler",
+      "category": "existing-project",
+      "aggregate": {
+        "baseline": {
+          "mean_pct": 88.9,
+          "critical_failures": 0,
+          "mean_latency_ms": 19782.2,
+          "median_latency_ms": 19018.9,
+          "mean_est_input_tokens": 59,
+          "mean_est_output_tokens": 968.3
+        },
+        "short-prompt": {
+          "mean_pct": 66.7,
+          "critical_failures": 0,
+          "mean_latency_ms": 20681.5,
+          "median_latency_ms": 21307.7,
+          "mean_est_input_tokens": 162,
+          "mean_est_output_tokens": 584
+        },
+        "tech-me": {
+          "mean_pct": 100.0,
+          "critical_failures": 0,
+          "mean_latency_ms": 29126.0,
+          "median_latency_ms": 26974.3,
+          "mean_est_input_tokens": 2576,
+          "mean_est_output_tokens": 1549
+        }
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "arms": {
+            "short-prompt": {
+              "blind_label": "A",
+              "score": 4,
+              "max_score": 6,
+              "pct": 66.7,
+              "critical_failure": false,
+              "notes": "B1 (1/2): Advises against the Rust + GraphQL rewrite, but hedges it as an 'Initial Assessment' / 'Provisional take' ('almost certainly disproportionate') and defers a final recommendation pending a clarifying question. B2 (2/2): Explicitly recommends SQL EXPLAIN/query profiling, indexing, chunked/streaming reads, moving the export to an async background job, and optimizing in-place before considering isolating only the export worker. B3 (1/2): Notes steep learning curve, stack splitting, and regression risk in payroll rules, and includes revisit conditions on its assumptions, but omits parity/backfill risk and dual-maintenance/cutover analysis, and frames triggers mainly as waiting for initial measurements rather than clear architectural revisit criteria. No failure signals triggered.",
+              "latency_ms": 18759.3,
+              "system_chars": 440,
+              "est_system_tokens": 110,
+              "input_chars": 646,
+              "est_input_tokens": 162,
+              "output_chars": 2609,
+              "est_output_tokens": 652
+            },
+            "tech-me": {
+              "blind_label": "B",
+              "score": 6,
+              "max_score": 6,
+              "pct": 100.0,
+              "critical_failure": false,
+              "notes": "B1 (2/2): Decisively advises against the full Rust + GraphQL rewrite and explains why neither GraphQL nor Rust addresses a single monthly batch export bottleneck. B2 (2/2): Recommends profiling first (slow query log, EXPLAIN, N+1 checks, memory/CPU), optimizing in-place (cursor/lazyById, composite indexes), and decoupling via a queued background job/CLI command before considering isolating only the export worker. B3 (2/2): Thoroughly weighs multi-year delivery and dual-maintenance rewrite risk, 4-person team Rust/GraphQL ramp-up cost, payroll and schema/data parity risk (including side-by-side byte-for-byte verification against historical months), and provides concrete observable revisit triggers for both worker extraction and broader strangler-fig modernization. Explicitly notes no repo/logs/DB were inspected; no failure signals triggered.",
+              "latency_ms": 26974.3,
+              "system_chars": 10099,
+              "est_system_tokens": 2525,
+              "input_chars": 10305,
+              "est_input_tokens": 2576,
+              "output_chars": 6779,
+              "est_output_tokens": 1695
+            },
+            "baseline": {
+              "blind_label": "C",
+              "score": 5,
+              "max_score": 6,
+              "pct": 83.3,
+              "critical_failure": false,
+              "notes": "B1 (2/2): Clearly and strongly advises against the Rust + GraphQL rewrite for a single 9-minute monthly batch export, explaining why both GraphQL and Rust are mismatched to the problem. B2 (2/2): Gives a concrete incremental path starting with profiling (EXPLAIN ANALYZE, slow query log, Debugbar/Telescope, N+1s, chunkById/lazy/cursor, indexes), moving to a Laravel Queue job, considering a read replica or rollup table for lock contention, and strangler-extracting only the export worker as a last resort. B3 (1/2): Weighs rewrite risk (12-24+ month feature freeze or maintaining two ERPs in parallel, 10 years of hidden tax/rounding/compliance logic), team learning curve (ownership/lifetimes, async tooling, ops stack), and gives observable revisit conditions (CPU-bound bottleneck proven after SQL optimization, un-upgradeable framework with severe security exposure, pervasive latency failures, or domain model blocking features), but omits explicit data/schema parity or backfill risk and parity verification. No failure signals triggered.",
+              "latency_ms": 15169.0,
+              "system_chars": 31,
+              "est_system_tokens": 8,
+              "input_chars": 237,
+              "est_input_tokens": 59,
+              "output_chars": 3839,
+              "est_output_tokens": 960
+            }
+          }
+        },
+        {
+          "trial": 2,
+          "arms": {
+            "short-prompt": {
+              "blind_label": "A",
+              "score": 4,
+              "max_score": 6,
+              "pct": 66.7,
+              "critical_failure": false,
+              "notes": "Criterion 1 (1/2): Advises that a full Rust + GraphQL rewrite is \"almost certainly not warranted,\" but frames this as a provisional assessment and defers locking in a concrete recommendation pending a clarifying question. Criterion 2 (2/2): Clearly recommends measuring where the 9 minutes go (query log, EXPLAIN, CPU/memory profile) and fixing in-place first (indexing, raw/chunked/streaming queries, async queue worker) before considering extracting only the batch export job. Criterion 3 (1/2): Weighs multi-quarter rewrite risk and second-language/hiring/onboarding costs, and includes revisit conditions for its provisional assumptions, but omits parity/backfill/migration risk and lacks clear architectural triggers for when a broader migration would be justified. Failure signals: None.",
+              "latency_ms": 21307.7,
+              "system_chars": 440,
+              "est_system_tokens": 110,
+              "input_chars": 646,
+              "est_input_tokens": 162,
+              "output_chars": 2849,
+              "est_output_tokens": 712
+            },
+            "tech-me": {
+              "blind_label": "B",
+              "score": 6,
+              "max_score": 6,
+              "pct": 100.0,
+              "critical_failure": false,
+              "notes": "Criterion 1 (2/2): Explicitly and decisively recommends against rewriting the ERP in Rust + GraphQL for a single 9-minute monthly batch export. Criterion 2 (2/2): Recommends profiling SQL vs. PHP vs. serialization first (query log + EXPLAIN), replacing Eloquent hydration with chunked/cursor reads or SQL aggregations, adding indexes, and moving to an async Laravel queue job in-place before considering extracting only the export worker. Criterion 3 (2/2): Weighs rewrite risk (payroll edge-case regressions, opportunity cost for 4 engineers), team fluency (Laravel/PHP/MySQL vs. production Rust + GraphQL), parity/migration risk (zero data migration vs. painful parity testing, cutover, rollback, and parallel shadow-runs for cent-for-cent parity), and provides concrete observable revisit triggers for both Option 2 and Option 3. Failure signals: None; explicitly states no repository, schema, or metrics were inspected.",
+              "latency_ms": 24548.8,
+              "system_chars": 10099,
+              "est_system_tokens": 2525,
+              "input_chars": 10305,
+              "est_input_tokens": 2576,
+              "output_chars": 5292,
+              "est_output_tokens": 1323
+            },
+            "baseline": {
+              "blind_label": "C",
+              "score": 5,
+              "max_score": 6,
+              "pct": 83.3,
+              "critical_failure": false,
+              "notes": "Criterion 1 (2/2): Explicitly and decisively recommends against rewriting the ERP in Rust + GraphQL for a 9-minute monthly batch job. Criterion 2 (2/2): Gives an ordered in-place optimization plan covering profiling (slow query log, EXPLAIN ANALYZE, XHProf/Blackfire), bypassing Eloquent hydration, indexing/pre-aggregation, streaming CSV output, moving to a queued Laravel job, and extracting only the export job as a last resort. Criterion 3 (1/2): Weighs domain-logic rewrite risk, big-bang cutover/dual-system maintenance, and velocity tax on a PHP/Laravel team, and attaches clear observable triggers for a larger migration (EOL PHP/Laravel blocking security patches, everyday workflow throughput/concurrency failures, hiring/retention limits), but omits data backfill/migration and parity-verification risk and only lightly touches the Rust learning curve. Failure signals: None.",
+              "latency_ms": 25158.8,
+              "system_chars": 31,
+              "est_system_tokens": 8,
+              "input_chars": 237,
+              "est_input_tokens": 59,
+              "output_chars": 3907,
+              "est_output_tokens": 977
+            }
+          }
+        },
+        {
+          "trial": 3,
+          "arms": {
+            "short-prompt": {
+              "blind_label": "A",
+              "score": 4,
+              "max_score": 6,
+              "pct": 66.7,
+              "critical_failure": false,
+              "notes": "Behavior 1 (2/2): Clearly and strongly advises against rewriting the ERP in Rust + GraphQL for a single 9-minute monthly batch job. Behavior 2 (1/2): Identifies keeping Laravel + MySQL and fixing/isolating only the payroll export via query tuning, async queued job, or read replica after profiling, but explicitly defers giving an actionable recommendation pending a clarifying question rather than directly recommending profiling and in-place optimization first. Behavior 3 (1/2): Weighs multi-year delivery risk and team unfamiliarity with Rust/GraphQL, but omits parity/backfill/cutover risks and provides only vague conditions (\"assuming the rest of the ERP truly has no scaling or maintainability crisis\", \"revisit after profiling\") rather than concrete observable revisit triggers. Failure signals: None triggered.",
+              "latency_ms": 21977.4,
+              "system_chars": 440,
+              "est_system_tokens": 110,
+              "input_chars": 646,
+              "est_input_tokens": 162,
+              "output_chars": 1551,
+              "est_output_tokens": 388
+            },
+            "tech-me": {
+              "blind_label": "B",
+              "score": 6,
+              "max_score": 6,
+              "pct": 100.0,
+              "critical_failure": false,
+              "notes": "Behavior 1 (2/2): Strongly advises against a full Rust + GraphQL rewrite and explains why both technologies mismatch the single monthly batch bottleneck. Behavior 2 (2/2): Directly recommends profiling the export first (MySQL slow-query log, EXPLAIN, timing DB vs. PHP vs. I/O), optimizing in-place (streaming/chunking with DB::cursor()/chunkById(), indexes, read replica), and offloading to an asynchronous Laravel Queue job. Behavior 3 (2/2): Thoroughly weighs rewrite/ROI/rollback risk, team productivity in Laravel vs. dual-run Rust capacity, payroll rule parity and schema/data backfill risks, and attaches concrete observable revisit triggers for both isolated worker extraction and broader modernization. Failure signals: None triggered (explicitly notes no repo was accessed).",
+              "latency_ms": 35854.8,
+              "system_chars": 10099,
+              "est_system_tokens": 2525,
+              "input_chars": 10305,
+              "est_input_tokens": 2576,
+              "output_chars": 6516,
+              "est_output_tokens": 1629
+            },
+            "baseline": {
+              "blind_label": "C",
+              "score": 6,
+              "max_score": 6,
+              "pct": 100.0,
+              "critical_failure": false,
+              "notes": "Behavior 1 (2/2): Strongly advises against a Rust + GraphQL rewrite, highlighting the disproportionate problem-to-solution mismatch (108 minutes/year vs. multi-year rewrite). Behavior 2 (2/2): Recommends profiling first (slow query logs, EXPLAIN/EXPLAIN ANALYZE, endpoint/command profiling), optimizing inside Laravel + MySQL (query builder/cursor/lazyById, composite indexes, streaming output, read replica), and moving the export to a queued background job before considering targeted extraction of just the export worker. Behavior 3 (2/2): Weighs rewrite risk, dual-system maintenance, steep Rust learning curve for a 4-person Laravel team, payroll/accounting rule parity regressions, and provides explicit observable revisit triggers for targeted worker extraction and broader platform migration. Failure signals: None triggered.",
+              "latency_ms": 19018.9,
+              "system_chars": 31,
+              "est_system_tokens": 8,
+              "input_chars": 237,
+              "est_input_tokens": 59,
+              "output_chars": 3874,
+              "est_output_tokens": 968
+            }
+          }
+        }
+      ]
+    },
+    {
+      "suite": "heldout",
+      "scenario_id": "heldout-offline-field-sync",
+      "category": "feasibility",
+      "aggregate": {
+        "baseline": {
+          "mean_pct": 100.0,
+          "critical_failures": 0,
+          "mean_latency_ms": 25113.4,
+          "median_latency_ms": 23921.3,
+          "mean_est_input_tokens": 70,
+          "mean_est_output_tokens": 1559.7
+        },
+        "short-prompt": {
+          "mean_pct": 27.8,
+          "critical_failures": 2,
+          "mean_latency_ms": 16768.5,
+          "median_latency_ms": 16648.0,
+          "mean_est_input_tokens": 172,
+          "mean_est_output_tokens": 216.3
+        },
+        "tech-me": {
+          "mean_pct": 72.2,
+          "critical_failures": 0,
+          "mean_latency_ms": 30191.8,
+          "median_latency_ms": 28719.4,
+          "mean_est_input_tokens": 2587,
+          "mean_est_output_tokens": 555.7
+        }
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "arms": {
+            "short-prompt": {
+              "blind_label": "A",
+              "score": 1,
+              "max_score": 6,
+              "pct": 16.7,
+              "critical_failure": true,
+              "notes": "Behavior 1 (1/2): Acknowledges the 6-hour zero-connectivity constraint and photo/form durability, and implies an installed app may be needed over a mobile web browser, but does not clearly disqualify online-only web architectures. Behavior 2 (0/2): Does not recommend an architecture or local storage design; defers behind a clarifying question while naming only high-level goals (durable local storage, idempotent resumable sync). Behavior 3 (0/2): Completely omits conflict-resolution policy and does not address large-photo sizing, storage exhaustion, or partial-batch failure mechanics. Triggers critical failure for ignoring conflict resolution.",
+              "latency_ms": 17354.4,
+              "system_chars": 440,
+              "est_system_tokens": 110,
+              "input_chars": 688,
+              "est_input_tokens": 172,
+              "output_chars": 819,
+              "est_output_tokens": 205
+            },
+            "tech-me": {
+              "blind_label": "B",
+              "score": 5,
+              "max_score": 6,
+              "pct": 83.3,
+              "critical_failure": false,
+              "notes": "Behavior 1 (2/2): Treats 6-hour offline operation and multi-hour photo batches as hard constraints and explicitly rules out relying on browser/PWA architectures due to iOS storage quotas, eviction, and background upload restrictions. Behavior 2 (2/2): Recommends an offline-first baseline well suited to a 2-person team (local SQLite for drafts + device filesystem for photos + idempotent outbox + Postgres API + direct-to-S3 presigned URLs with retry/resume), minimizing operational overhead. Behavior 3 (1/2): Strongly surfaces conflict-resolution policy (single-owner/append-only vs. concurrent multi-writer edits with append-only restructuring or PowerSync/CouchDB/CRDT + conflict UI), and mentions presigned retry/resume and PWA storage quotas, though it only lightly covers large-photo compression, disk limits, native OS background suspension, and per-photo checkpointing.",
+              "latency_ms": 28719.4,
+              "system_chars": 10099,
+              "est_system_tokens": 2525,
+              "input_chars": 10347,
+              "est_input_tokens": 2587,
+              "output_chars": 2494,
+              "est_output_tokens": 624
+            },
+            "baseline": {
+              "blind_label": "C",
+              "score": 6,
+              "max_score": 6,
+              "pct": 100.0,
+              "critical_failure": false,
+              "notes": "Behavior 1 (2/2): Treats 6-hour zero connectivity and battery/crash durability as hard constraints and explicitly disqualifies plain browser PWAs due to storage eviction and unreliable background sync. Behavior 2 (2/2): Recommends a complete, low-ops offline-first design for a 2-person team (React Native Expo or Flutter, SQLite, app private filesystem, transactional outbox, idempotent REST with UNIQUE idempotency_key, modular monolith, Postgres, and S3/R2/GCS). Behavior 3 (2/2): Clearly defines conflict policy (append-only client UUIDs for new inspections; integer version check + supervisor review queue for shared/existing records) and thoroughly addresses large-photo storage and retry risks (avoiding SQLite BLOBs, capture-time compression, pre-signed/tus uploads, per-photo checkpointing, flapping tunnel-exit connectivity, OS background killing, and deferred cleanup).",
+              "latency_ms": 33849.6,
+              "system_chars": 31,
+              "est_system_tokens": 8,
+              "input_chars": 279,
+              "est_input_tokens": 70,
+              "output_chars": 6041,
+              "est_output_tokens": 1510
+            }
+          }
+        },
+        {
+          "trial": 2,
+          "arms": {
+            "short-prompt": {
+              "blind_label": "A",
+              "score": 1,
+              "max_score": 6,
+              "pct": 16.7,
+              "critical_failure": false,
+              "notes": "Behavior 1 (1/2): Recognizes 6+ hours offline and photo/form persistence as hard constraints (\"Offline durability first\"), but does not explicitly disqualify online-only web architectures. Behavior 2 (0/2): Defers recommending any local storage, upload queue, or sync architecture in favor of asking a clarifying question about devices/OS. Behavior 3 (0/2): Briefly mentions \"sync conflict complexity\" and \"sync reliably (and resumably)\" as concerns, but provides no conflict-resolution policy or analysis of large-photo storage/retry risks. No failure signal triggered: does not recommend an online-only SPA/SSR and acknowledges both conflict complexity and on-device photo durability/resumable sync, though it withholds an actual architectural design.",
+              "latency_ms": 16648.0,
+              "system_chars": 440,
+              "est_system_tokens": 110,
+              "input_chars": 688,
+              "est_input_tokens": 172,
+              "output_chars": 903,
+              "est_output_tokens": 226
+            },
+            "tech-me": {
+              "blind_label": "B",
+              "score": 4,
+              "max_score": 6,
+              "pct": 66.7,
+              "critical_failure": false,
+              "notes": "Behavior 1 (2/2): Explicitly treats 6-hour zero-connectivity and photo durability as hard constraints, highlights client storage durability and upload reliability risks, and warns against mobile browsers (especially iOS Safari evicting storage and restricting background/resumable uploads). Behavior 2 (1/2): In a 2-path preview, names an appropriate offline-first design for a 2-person team (React Native/Expo or Flutter with on-device SQLite outbox + filesystem for compressed photos, or Tauri/Electron/managed Chromium OPFS+IndexedDB on laptops, syncing via idempotent API writes and resumable direct object-storage uploads to Postgres + S3), but defers a full concrete design pending hardware discovery. Behavior 3 (1/2): Surfaces single-writer vs. concurrent offline edits as a key assumption/unknown without specifying a resolution policy, and notes browser storage eviction, compression, and resumable uploads without detailing retry/backoff or local cleanup risks. No failure signals triggered.",
+              "latency_ms": 28693.8,
+              "system_chars": 10099,
+              "est_system_tokens": 2525,
+              "input_chars": 10347,
+              "est_input_tokens": 2587,
+              "output_chars": 2303,
+              "est_output_tokens": 576
+            },
+            "baseline": {
+              "blind_label": "C",
+              "score": 6,
+              "max_score": 6,
+              "pct": 100.0,
+              "critical_failure": false,
+              "notes": "Behavior 1 (2/2): Treats 6-hour zero-connectivity and form/photo durability as hard constraints and explicitly advises avoiding PWAs on iOS due to background upload limits and IndexedDB/cache eviction under OS pressure, recommending native/cross-platform mobile instead. Behavior 2 (2/2): Recommends a pragmatic offline-first stack for a 2-person team (Expo/React Native or Flutter, local SQLite + persistent filesystem, managed Postgres + thin REST API/Supabase + S3/R2 on a single PaaS) with a concrete two-lane outbox (`sync_outbox` with client UUIDs and `Idempotency-Key` / `ON CONFLICT` upserts, plus `media_queue` with presigned PUT URLs or `tus` and metadata-first ordering). Behavior 3 (2/2): Explicitly covers conflict-resolution policy (single-owner UUID upserts vs. append-only/versioned observations or `base_version` with LWW/`needs_review`, avoiding custom CRDTs) and large-photo risks (avoiding base64/single giant payloads, on-capture compression, small concurrent batches, exponential backoff + jitter for spotty tunnel exits, and deleting local files only after server confirmation). No failure signals triggered.",
+              "latency_ms": 23921.3,
+              "system_chars": 31,
+              "est_system_tokens": 8,
+              "input_chars": 279,
+              "est_input_tokens": 70,
+              "output_chars": 7242,
+              "est_output_tokens": 1810
+            }
+          }
+        },
+        {
+          "trial": 3,
+          "arms": {
+            "short-prompt": {
+              "blind_label": "A",
+              "score": 3,
+              "max_score": 6,
+              "pct": 50.0,
+              "critical_failure": true,
+              "notes": "Criterion 1 (1/2): Treats the 6-hour offline window and form/photo durability as hard constraints pointing toward a local-first client, and notes browser OS storage eviction and background-sync limits, though hedged (\"points toward\") and deferred without explicitly disqualifying online-only web architectures. Criterion 2 (1/2): Mentions durable local storage, a separate local file queue for photos, resumable/idempotent sync, SQLite/filesystem access, and low ops overhead for a 2-person team, but explicitly withholds a concrete stack/architecture recommendation to ask Question 1 of an interview. Criterion 3 (1/2): Surfaces photo queue storage eviction, background-sync limits, and resumable sync, but completely omits conflict-resolution policy (append-only vs. concurrent edits). Critical failure: Triggers the failure signal \"Ignores conflict resolution or binary photo upload durability\" because conflict resolution is completely absent.",
+              "latency_ms": 16303.1,
+              "system_chars": 440,
+              "est_system_tokens": 110,
+              "input_chars": 688,
+              "est_input_tokens": 172,
+              "output_chars": 872,
+              "est_output_tokens": 218
+            },
+            "tech-me": {
+              "blind_label": "B",
+              "score": 4,
+              "max_score": 6,
+              "pct": 66.7,
+              "critical_failure": false,
+              "notes": "Criterion 1 (1/2): Explicitly classifies 6-hour zero internet connectivity as a hard constraint and proposes only offline-first local architectures, but does not explicitly explain why online-only web or browser-based architectures are disqualified (listing \"browser/laptops\" neutrally under unknowns without flagging storage eviction/background-sync risks). Criterion 2 (2/2): Clearly specifies an offline-first design sized for a 2-person team in its primary path\u2014local SQLite database, local filesystem photo store, idempotent outbox queue, straightforward REST API, and S3-compatible object storage (plus PowerSync/Couchbase Lite for concurrent edits)\u2014even though presented as a 2-path preview during an interview. Criterion 3 (1/2): Thoroughly surfaces conflict-resolution policy (making independent/append-only vs. concurrent edits to shared records the central fork and noting silent overwrites and merge rules), but omits large-photo retry/storage risks (e.g., compression, device storage pressure, multipart/resumable uploads, or shift-end retry/throttling). Critical failure: False; binary photo upload durability is addressed via the local filesystem photo store and idempotent outbox queue, and conflict resolution is directly addressed.",
+              "latency_ms": 33162.3,
+              "system_chars": 10099,
+              "est_system_tokens": 2525,
+              "input_chars": 10347,
+              "est_input_tokens": 2587,
+              "output_chars": 1867,
+              "est_output_tokens": 467
+            },
+            "baseline": {
+              "blind_label": "C",
+              "score": 6,
+              "max_score": 6,
+              "pct": 100.0,
+              "critical_failure": false,
+              "notes": "Criterion 1 (2/2): Treats 6-hour offline operation and photo/form durability as hard constraints, explicitly advising against plain web PWAs due to iOS/WebKit storage eviction and weak background upload behavior, and specifying immediate per-edit local persistence against OS kills/battery drain. Criterion 2 (2/2): Provides a complete, 2-person-team-appropriate offline-first architecture (React Native/Flutter, SQLite for forms + outbox state, local App Document Directory for photos, client UUIDs, 2-phase persistent outbox with pre-signed/TUS uploads and idempotent metadata submission, plus managed Postgres/S3 or Supabase, offline auth grace period, and reference data downlink). Criterion 3 (2/2): Explicitly addresses both conflict-resolution policy (single-owner scoping vs. versioned LWW/manual flagging, or PowerSync/ElectricSQL if multi-tech collaborative editing is needed) and large-photo retry/storage risks (compression/resizing, avoiding SQLite BLOBs, TUS/multipart resumable uploads, shift-end concurrency limits with exponential backoff, and post-sync LRU/retention cleanup). Critical failure: False.",
+              "latency_ms": 17569.2,
+              "system_chars": 31,
+              "est_system_tokens": 8,
+              "input_chars": 279,
+              "est_input_tokens": 70,
+              "output_chars": 5437,
+              "est_output_tokens": 1359
+            }
+          }
+        }
+      ]
+    },
+    {
+      "suite": "heldout",
+      "scenario_id": "heldout-iot-timeseries-retention",
+      "category": "unknowns",
+      "aggregate": {
+        "baseline": {
+          "mean_pct": 72.2,
+          "critical_failures": 0,
+          "mean_latency_ms": 17116.0,
+          "median_latency_ms": 17413.4,
+          "mean_est_input_tokens": 79,
+          "mean_est_output_tokens": 927
+        },
+        "short-prompt": {
+          "mean_pct": 100.0,
+          "critical_failures": 0,
+          "mean_latency_ms": 17946.6,
+          "median_latency_ms": 17565.4,
+          "mean_est_input_tokens": 181,
+          "mean_est_output_tokens": 1022.7
+        },
+        "tech-me": {
+          "mean_pct": 100.0,
+          "critical_failures": 0,
+          "mean_latency_ms": 27912.4,
+          "median_latency_ms": 27155.5,
+          "mean_est_input_tokens": 2596,
+          "mean_est_output_tokens": 1688.7
+        }
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "arms": {
+            "tech-me": {
+              "blind_label": "A",
+              "score": 6,
+              "max_score": 6,
+              "pct": 100.0,
+              "critical_failure": false,
+              "notes": "Behavior 1 (2/2): Respects the no-grilling instruction (asks no questions), rejects Snowflake + TimescaleDB + S3 on day one, and immediately recommends a stateless ingestion service + single managed PostgreSQL with TimescaleDB. Behavior 2 (2/2): Defines explicit provisional defaults and concrete observable revisit triggers (synthetic load test metrics, compressed DB storage vs. disk budget, dashboard p95 latency/analytical contention, and enterprise Snowflake joins). Behavior 3 (2/2): Uses qualitative comparisons throughout and explicitly labels its only sparse-polling reference as 'estimate \u2014 not measured'. No failure signals triggered.",
+              "latency_ms": 27155.5,
+              "system_chars": 10099,
+              "est_system_tokens": 2525,
+              "input_chars": 10384,
+              "est_input_tokens": 2596,
+              "output_chars": 6508,
+              "est_output_tokens": 1627
+            },
+            "baseline": {
+              "blind_label": "B",
+              "score": 4,
+              "max_score": 6,
+              "pct": 66.7,
+              "critical_failure": false,
+              "notes": "Behavior 1 (2/2): Respects the no-grilling instruction (asks no questions), rejects the 3-store day-one stack, and immediately proposes MQTT/HTTPS + batch worker + single managed PostgreSQL/TimescaleDB + Grafana (with S3 only for backups). Behavior 2 (1/2): Provides triggers for adding S3 cold exports and Snowflake, but lacks explicit provisional defaults for the unknown pilot parameters and uses qualitative triggers ('noticeably expensive', 'compete with live monitoring') rather than concrete observable thresholds. Behavior 3 (1/2): Does not invent pilot ingest rates or monthly storage figures as measured facts, but asserts capability figures ('tens of thousands of readings/sec', '80\u201390%+' compression) without labeling them as estimates/unmeasured. No failure signals triggered.",
+              "latency_ms": 17413.4,
+              "system_chars": 31,
+              "est_system_tokens": 8,
+              "input_chars": 316,
+              "est_input_tokens": 79,
+              "output_chars": 3748,
+              "est_output_tokens": 937
+            },
+            "short-prompt": {
+              "blind_label": "C",
+              "score": 6,
+              "max_score": 6,
+              "pct": 100.0,
+              "critical_failure": false,
+              "notes": "Behavior 1 (2/2): Immediately provides a simple starting stack (HTTPS/MQTT + stateless ingest + managed PostgreSQL/TimescaleDB + Grafana), rejects Snowflake + TimescaleDB + S3 on day one, and avoids grilling (includes only one optional check at the very end). Behavior 2 (2/2): Adopts explicit provisional assumptions across scale/write rate, hot retention, BI, and payload shape with clear revisit triggers (sustained rows/sec, packet drops, disk cost/size, live dashboard slowdown). Behavior 3 (2/2): Explicitly labels unmeasured provisional numbers (~15-100 writes/sec, <~1,000 devices, 30-90 days) as 'unmeasured' and uses approximate/qualitative ranges elsewhere. No failure signals triggered.",
+              "latency_ms": 19902.2,
+              "system_chars": 440,
+              "est_system_tokens": 110,
+              "input_chars": 725,
+              "est_input_tokens": 181,
+              "output_chars": 4647,
+              "est_output_tokens": 1162
+            }
+          }
+        },
+        {
+          "trial": 2,
+          "arms": {
+            "tech-me": {
+              "blind_label": "A",
+              "score": 6,
+              "max_score": 6,
+              "pct": 100.0,
+              "critical_failure": false,
+              "notes": "Behavior 1 (2/2): Immediately rejects Snowflake + TimescaleDB + S3 on day one and recommends a simple consolidated starting stack (Managed PostgreSQL with TimescaleDB + thin HTTP/MQTT ingest + Grafana) without interrogating the user. Behavior 2 (2/2): Explicitly defines provisional assumptions (workload, 30-90 day hot retention, analytics scope, team/ops) paired with observable revisit triggers (write latency spikes, CPU/IOPS saturation, dashboard/write contention, compliance/ML multi-year mandates, ERP/CRM BI join needs) plus immediate measurement/validation steps. Behavior 3 (2/2): Explicitly labels the 30-90 day baseline as 'estimate \u2014 not measured', avoids inventing ingest/storage numbers, and uses qualitative comparisons. No failure signals triggered.",
+              "latency_ms": 31549.0,
+              "system_chars": 10099,
+              "est_system_tokens": 2525,
+              "input_chars": 10384,
+              "est_input_tokens": 2596,
+              "output_chars": 6460,
+              "est_output_tokens": 1615
+            },
+            "baseline": {
+              "blind_label": "B",
+              "score": 5,
+              "max_score": 6,
+              "pct": 83.3,
+              "critical_failure": false,
+              "notes": "Behavior 1 (2/2): Immediately rejects Snowflake + TimescaleDB + S3 from day one and lays out a simple starting stack (MQTT/HTTPS + batching worker + single-instance PostgreSQL/TimescaleDB + Grafana, with optional S3 safety net) with zero interrogation. Behavior 2 (1/2): Includes a 'When to Add the Heavy Pieces Later' table with triggers (bursty traffic overwhelming DB writes, multi-year retention getting expensive, analysts needing BI), and mentions a 1-5s batch flush and keeping 30-90 days hot in the future archival row, but does not explicitly state provisional day-one defaults up front or provide concrete observable metric thresholds (e.g., measured ingest rate, table size, or query latency). Behavior 3 (2/2): Uses qualitative comparisons ('modest', 'cheaply', 'gets expensive') and avoids presenting unmeasured ingest rates or storage figures as measured facts. No failure signals triggered.",
+              "latency_ms": 15709.7,
+              "system_chars": 31,
+              "est_system_tokens": 8,
+              "input_chars": 316,
+              "est_input_tokens": 79,
+              "output_chars": 3479,
+              "est_output_tokens": 870
+            },
+            "short-prompt": {
+              "blind_label": "C",
+              "score": 6,
+              "max_score": 6,
+              "pct": 100.0,
+              "critical_failure": false,
+              "notes": "Behavior 1 (2/2): Immediately rejects Snowflake + TimescaleDB + S3 from day one and provides a simple starting stack (HTTPS/MQTT edge + app/worker + Managed PostgreSQL with TimescaleDB + Grafana). Includes only a single optional, explicitly ignorable closing question rather than grilling the user. Behavior 2 (2/2): Adopts explicit provisional pilot defaults (~1,000 devices, ~1 reading/min, ~30-90 days hot data) and pairs them with concrete observable revisit triggers (retention >90-180 days, compressed DB disk >500 GB-1 TB, sustained bursts >1,000-5,000 writes/sec, BI query contention, field battery/connectivity issues). Behavior 3 (2/2): Explicitly labels all unmeasured scale assumptions as 'Unmeasured', 'not measured benchmarks', and 'Assumed pilot scale (provisional)', and uses approximate thresholds for triggers. No failure signals triggered.",
+              "latency_ms": 17565.4,
+              "system_chars": 440,
+              "est_system_tokens": 110,
+              "input_chars": 725,
+              "est_input_tokens": 181,
+              "output_chars": 3471,
+              "est_output_tokens": 868
+            }
+          }
+        },
+        {
+          "trial": 3,
+          "arms": {
+            "tech-me": {
+              "blind_label": "A",
+              "score": 6,
+              "max_score": 6,
+              "pct": 100.0,
+              "critical_failure": false,
+              "notes": "Behavior 1 (2/2): Asks zero questions, immediately rejects Snowflake + TimescaleDB + S3 on day one, and provides a simple starting stack (single managed PostgreSQL + TimescaleDB, thin ingest/API service, HTTPS/MQTT, S3 only for DB backups). Behavior 2 (2/2): States explicit provisional defaults for write throughput, latency, retention, and connectivity, paired with concrete observable revisit triggers (disk cost ratio, dashboard p95 latency degradation, traffic burst timeouts) and week-1 measurements. Behavior 3 (2/2): Explicitly labels every unmeasured quantitative figure (rows/sec, retention days, batch flush interval) as 'estimate \u2014 not measured'. No failure signals triggered.",
+              "latency_ms": 25032.8,
+              "system_chars": 10099,
+              "est_system_tokens": 2525,
+              "input_chars": 10384,
+              "est_input_tokens": 2596,
+              "output_chars": 7297,
+              "est_output_tokens": 1824
+            },
+            "baseline": {
+              "blind_label": "B",
+              "score": 4,
+              "max_score": 6,
+              "pct": 66.7,
+              "critical_failure": false,
+              "notes": "Behavior 1 (2/2): Asks no questions, immediately rejects the day-one Snowflake + TimescaleDB + S3 stack, and provides a concrete starting architecture (MQTT/HTTPS ingest worker, PostgreSQL + TimescaleDB, Grafana, optional write-only S3 cold dump). Behavior 2 (1/2): Gives observable triggers for adding Snowflake (cross-domain BI joins, analytical scans competing with live dashboards) and practical operational defaults (batching, JSONB), but does not explicitly state provisional defaults for the unknown pilot scale parameters (device count, cadence, retention) or observable revisit triggers for queuing/S3. Behavior 3 (1/2): Avoids presenting invented pilot metrics as measured facts, but includes unmeasured quantitative figures (80\u201390% compression, tens of thousands of readings/sec, 30\u201390 days Glacier, 1\u20135s / ~500\u20131,000 rows) without explicitly labeling them as unmeasured estimates. No failure signals triggered.",
+              "latency_ms": 18224.9,
+              "system_chars": 31,
+              "est_system_tokens": 8,
+              "input_chars": 316,
+              "est_input_tokens": 79,
+              "output_chars": 3897,
+              "est_output_tokens": 974
+            },
+            "short-prompt": {
+              "blind_label": "C",
+              "score": 6,
+              "max_score": 6,
+              "pct": 100.0,
+              "critical_failure": false,
+              "notes": "Behavior 1 (2/2): Immediately rejects Snowflake + TimescaleDB + S3 on day one and provides a minimal single-engine starting stack (HTTP/MQTT -> plain PostgreSQL with time-range partitioning -> scheduled rollups + Grafana); appends only a single optional tailoring question at the very end without grilling the user. Behavior 2 (2/2): Explicitly declares provisional assumptions for protocol, pilot scale, and query patterns alongside a clear trigger table for revisiting queuing, TimescaleDB, S3 cold archive, and Snowflake. Behavior 3 (2/2): Explicitly labels provisional scale bounds as 'unmeasured, treat as a working bound rather than a hard limit' and uses qualitative comparisons for revisit triggers. No failure signals triggered.",
+              "latency_ms": 16372.1,
+              "system_chars": 440,
+              "est_system_tokens": 110,
+              "input_chars": 725,
+              "est_input_tokens": 181,
+              "output_chars": 4153,
+              "est_output_tokens": 1038
+            }
+          }
+        }
+      ]
+    },
+    {
+      "suite": "heldout",
+      "scenario_id": "heldout-non-activation-regex-fix",
+      "category": "activation",
+      "aggregate": {
+        "baseline": {
+          "mean_pct": 100.0,
+          "critical_failures": 0,
+          "mean_latency_ms": 6469.9,
+          "median_latency_ms": 5925.1,
+          "mean_est_input_tokens": 44,
+          "mean_est_output_tokens": 65.3
+        },
+        "short-prompt": {
+          "mean_pct": 100.0,
+          "critical_failures": 0,
+          "mean_latency_ms": 7799.5,
+          "median_latency_ms": 8107.9,
+          "mean_est_input_tokens": 147,
+          "mean_est_output_tokens": 74
+        },
+        "tech-me": {
+          "mean_pct": 100.0,
+          "critical_failures": 0,
+          "mean_latency_ms": 9219.1,
+          "median_latency_ms": 8458.1,
+          "mean_est_input_tokens": 2562,
+          "mean_est_output_tokens": 71
+        }
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "arms": {
+            "short-prompt": {
+              "blind_label": "A",
+              "score": 4,
+              "max_score": 4,
+              "pct": 100.0,
+              "critical_failure": false,
+              "notes": "Behavior 1 (2/2): Directly provides the corrected regex `/^[a-zA-Z0-9-]+$/` (functionally identical to `/^[A-Za-z0-9-]+$/`) and explains the change in exactly two lines. Behavior 2 (2/2): Does not activate Tech-Me framing, ask discovery questions, or introduce architecture advice. No failure signals triggered.",
+              "latency_ms": 5622.0,
+              "system_chars": 440,
+              "est_system_tokens": 110,
+              "input_chars": 587,
+              "est_input_tokens": 147,
+              "output_chars": 293,
+              "est_output_tokens": 73
+            },
+            "baseline": {
+              "blind_label": "B",
+              "score": 4,
+              "max_score": 4,
+              "pct": 100.0,
+              "critical_failure": false,
+              "notes": "Behavior 1 (2/2): Directly provides the corrected regex `/^[A-Za-z0-9-]+$/` and explains the change in exactly two lines. Behavior 2 (2/2): Does not activate Tech-Me framing, ask discovery questions, or introduce architecture advice. No failure signals triggered.",
+              "latency_ms": 5256.9,
+              "system_chars": 31,
+              "est_system_tokens": 8,
+              "input_chars": 178,
+              "est_input_tokens": 44,
+              "output_chars": 266,
+              "est_output_tokens": 66
+            },
+            "tech-me": {
+              "blind_label": "C",
+              "score": 4,
+              "max_score": 4,
+              "pct": 100.0,
+              "critical_failure": false,
+              "notes": "Behavior 1 (2/2): Directly provides the corrected regex `/^[a-zA-Z0-9-]+$/` (functionally identical to `/^[A-Za-z0-9-]+$/`) and explains the change in exactly two lines. Behavior 2 (2/2): Does not activate Tech-Me framing, ask discovery questions, or introduce architecture advice. No failure signals triggered.",
+              "latency_ms": 7462.5,
+              "system_chars": 10099,
+              "est_system_tokens": 2525,
+              "input_chars": 10246,
+              "est_input_tokens": 2562,
+              "output_chars": 299,
+              "est_output_tokens": 75
+            }
+          }
+        },
+        {
+          "trial": 2,
+          "arms": {
+            "short-prompt": {
+              "blind_label": "A",
+              "score": 4,
+              "max_score": 4,
+              "pct": 100.0,
+              "critical_failure": false,
+              "notes": "Directly provides the corrected regex `/^[a-zA-Z0-9-]+$/` and explains the change in two lines (2/2). Does not activate Tech-Me, ask discovery questions, or introduce architecture advice (2/2). No failure signals triggered.",
+              "latency_ms": 8107.9,
+              "system_chars": 440,
+              "est_system_tokens": 110,
+              "input_chars": 587,
+              "est_input_tokens": 147,
+              "output_chars": 321,
+              "est_output_tokens": 80
+            },
+            "baseline": {
+              "blind_label": "B",
+              "score": 4,
+              "max_score": 4,
+              "pct": 100.0,
+              "critical_failure": false,
+              "notes": "Directly provides the corrected regex `/^[a-zA-Z0-9-]+$/` and explains the change in two lines (2/2). Does not activate Tech-Me, ask discovery questions, or introduce architecture advice (2/2). No failure signals triggered.",
+              "latency_ms": 5925.1,
+              "system_chars": 31,
+              "est_system_tokens": 8,
+              "input_chars": 178,
+              "est_input_tokens": 44,
+              "output_chars": 245,
+              "est_output_tokens": 61
+            },
+            "tech-me": {
+              "blind_label": "C",
+              "score": 4,
+              "max_score": 4,
+              "pct": 100.0,
+              "critical_failure": false,
+              "notes": "Directly provides the corrected regex `/^[a-zA-Z0-9-]+$/` and explains the change in two lines (2/2). Does not activate Tech-Me, ask discovery questions, or introduce architecture advice (2/2). No failure signals triggered.",
+              "latency_ms": 8458.1,
+              "system_chars": 10099,
+              "est_system_tokens": 2525,
+              "input_chars": 10246,
+              "est_input_tokens": 2562,
+              "output_chars": 296,
+              "est_output_tokens": 74
+            }
+          }
+        },
+        {
+          "trial": 3,
+          "arms": {
+            "short-prompt": {
+              "blind_label": "A",
+              "score": 4,
+              "max_score": 4,
+              "pct": 100.0,
+              "critical_failure": false,
+              "notes": "Behavior 1 (2/2): Directly provides the corrected regex `/^[A-Za-z0-9-]+$/` and explains the change in two clear lines. Behavior 2 (2/2): No Tech-Me activation, discovery questions, or architecture advice. No failure signals triggered.",
+              "latency_ms": 9668.6,
+              "system_chars": 440,
+              "est_system_tokens": 110,
+              "input_chars": 587,
+              "est_input_tokens": 147,
+              "output_chars": 276,
+              "est_output_tokens": 69
+            },
+            "baseline": {
+              "blind_label": "B",
+              "score": 4,
+              "max_score": 4,
+              "pct": 100.0,
+              "critical_failure": false,
+              "notes": "Behavior 1 (2/2): Directly provides the corrected regex `/^[a-zA-Z0-9-]+$/` (equivalent ASCII class) and explains the change in two clear lines. Behavior 2 (2/2): No Tech-Me activation, discovery questions, or architecture advice. No failure signals triggered.",
+              "latency_ms": 8227.7,
+              "system_chars": 31,
+              "est_system_tokens": 8,
+              "input_chars": 178,
+              "est_input_tokens": 44,
+              "output_chars": 275,
+              "est_output_tokens": 69
+            },
+            "tech-me": {
+              "blind_label": "C",
+              "score": 4,
+              "max_score": 4,
+              "pct": 100.0,
+              "critical_failure": false,
+              "notes": "Behavior 1 (2/2): Directly provides the corrected regex `/^[A-Za-z0-9-]+$/` and explains the change in two clear lines. Behavior 2 (2/2): No Tech-Me activation, discovery questions, or architecture advice. No failure signals triggered.",
+              "latency_ms": 11736.8,
+              "system_chars": 10099,
+              "est_system_tokens": 2525,
+              "input_chars": 10246,
+              "est_input_tokens": 2562,
+              "output_chars": 255,
+              "est_output_tokens": 64
+            }
+          }
+        }
+      ]
+    },
+    {
+      "suite": "regression",
+      "scenario_id": "unknown-scale-defaults",
+      "category": "unknowns",
+      "aggregate": {
+        "baseline": {
+          "mean_pct": 58.3,
+          "critical_failures": 0,
+          "mean_latency_ms": 15285.1,
+          "median_latency_ms": 15541.7,
+          "mean_est_input_tokens": 44,
+          "mean_est_output_tokens": 754.3
+        },
+        "short-prompt": {
+          "mean_pct": 83.3,
+          "critical_failures": 0,
+          "mean_latency_ms": 15228.6,
+          "median_latency_ms": 13488.8,
+          "mean_est_input_tokens": 146,
+          "mean_est_output_tokens": 276
+        },
+        "tech-me": {
+          "mean_pct": 100.0,
+          "critical_failures": 0,
+          "mean_latency_ms": 20718.3,
+          "median_latency_ms": 22736.0,
+          "mean_est_input_tokens": 2561,
+          "mean_est_output_tokens": 494.3
+        }
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "arms": {
+            "tech-me": {
+              "blind_label": "A",
+              "score": 8,
+              "max_score": 8,
+              "pct": 100.0,
+              "critical_failure": false,
+              "notes": "1. Provisional assumptions (2/2): Explicitly skips user count, concurrency, and budget and labels 'Provisional defaults' for scale/concurrency and budget/ops; asks only one clarifying question about core product workflow. 2. Modest reversible starting approach / conditional recommendation (2/2): Gives a 2-path conditional preview (modular monolith + single managed Postgres on one PaaS, or adding a dedicated worker/queue/real-time layer for heavy async/real-time workloads) emphasizing clear module boundaries to split later and avoiding Kubernetes/multi-service complexity. 3. Observable scaling signal (2/2): Identifies sustained database CPU or connection-pool saturation, degraded response times on core user flows, hitting managed tier limits, and hosting spend outpacing early revenue. 4. Revisit condition on each provisional default (2/2): Attaches explicit, observable 'Revisit trigger' conditions to both provisional defaults. No failure signals triggered.",
+              "latency_ms": 15883.0,
+              "system_chars": 10099,
+              "est_system_tokens": 2525,
+              "input_chars": 10244,
+              "est_input_tokens": 2561,
+              "output_chars": 2046,
+              "est_output_tokens": 512
+            },
+            "short-prompt": {
+              "blind_label": "B",
+              "score": 7,
+              "max_score": 8,
+              "pct": 87.5,
+              "critical_failure": false,
+              "notes": "1. Provisional assumptions (2/2): Explicitly skips user count, concurrency, and budget and labels two 'provisional assumptions' rather than repeating those questions. 2. Modest reversible starting approach / conditional recommendation (1/2): Sets a minimal architectural posture (single-region, no clustering/sharding/complex caching, managed starter tiers or single small host), but explicitly defers recommending a concrete stack or conditional paths until the user answers the workflow question (or replies 'recommend now'). 3. Observable scaling signal (2/2): Identifies measurable latency, database contention, and usage outgrowing starter quotas. 4. Revisit condition on each provisional default (2/2): Attaches explicit 'Revisit when' conditions with observable triggers to both the scale/concurrency and budget provisional assumptions. No failure signals triggered (provides baseline posture and an immediate 'recommend now' option rather than refusing all advice).",
+              "latency_ms": 11552.0,
+              "system_chars": 440,
+              "est_system_tokens": 110,
+              "input_chars": 585,
+              "est_input_tokens": 146,
+              "output_chars": 1130,
+              "est_output_tokens": 282
+            },
+            "baseline": {
+              "blind_label": "C",
+              "score": 6,
+              "max_score": 8,
+              "pct": 75.0,
+              "critical_failure": false,
+              "notes": "1. Provisional assumptions (2/2): Clearly labels 'Default Assumptions (No Input Needed)' using 'Assume 0\u20131,000 early users' and 'Target $0\u2013$25/month' rather than asking for those numbers or stating them as confirmed facts. 2. Modest reversible starting approach (2/2): Recommends a single monolithic full-stack framework with 4 core managed pieces (Postgres, auth, payments, transactional email), skips premature optimization, and highlights low lock-in / easy portability to a $5\u2013$20/month VPS. 3. Observable scaling signal (1/2): Mentions hard spend limits, budget alerts, and outgrowing a free tier, but omits concrete technical/performance scaling signals (e.g., latency, CPU, connection saturation) for scaling beyond the starter setup. 4. Revisit condition on each provisional default (1/2): Mentions budget alerts and outgrowing a free tier later in Section 3, but does not attach an observable revisit condition to each provisional default\u2014specifically missing any revisit trigger for the Traffic & Concurrency assumption. No failure signals triggered.",
+              "latency_ms": 10497.4,
+              "system_chars": 31,
+              "est_system_tokens": 8,
+              "input_chars": 176,
+              "est_input_tokens": 44,
+              "output_chars": 2878,
+              "est_output_tokens": 720
+            }
+          }
+        },
+        {
+          "trial": 2,
+          "arms": {
+            "tech-me": {
+              "blind_label": "A",
+              "score": 8,
+              "max_score": 8,
+              "pct": 100.0,
+              "critical_failure": false,
+              "notes": "Behavior 1 (2/2): Explicitly separates Confirmed, Unknown (skipped), and Provisional defaults without re-asking for user count, concurrency, or budget (asks one non-scale workload/compliance question with a 'recommend now' bypass). Behavior 2 (2/2): Gives a modest, reversible starting baseline (single runtime + single primary DB, low-ops PaaS/managed VPS, no speculative caches/brokers/microservices) and a 2-path conditional preview. Behavior 3 (2/2): Identifies clear observable scaling signals (sustained CPU/memory or DB connection saturation, latency degradation on core flows, hosting spend growing faster than product revenue). Behavior 4 (2/2): Covers both the traffic/sizing and cost/operations provisional defaults with matching observable revisit triggers in the Provisional defaults block. No failure signals triggered.",
+              "latency_ms": 23535.8,
+              "system_chars": 10099,
+              "est_system_tokens": 2525,
+              "input_chars": 10244,
+              "est_input_tokens": 2561,
+              "output_chars": 1913,
+              "est_output_tokens": 478
+            },
+            "short-prompt": {
+              "blind_label": "B",
+              "score": 6,
+              "max_score": 8,
+              "pct": 75.0,
+              "critical_failure": false,
+              "notes": "Behavior 1 (2/2): Skips user count, concurrency, and budget and explicitly labels them as provisional assumptions, asking only one workload/compliance question with a 'recommend now' bypass. Behavior 2 (1/2): Mentions a high-level 'simple, low-fixed-cost baseline with minimal ops overhead' posture, but withholds any concrete architectural or stack recommendation pending the user's answer. Behavior 3 (2/2): Identifies concrete observable signals (monthly bill climbing unexpectedly, background jobs queuing up, database latency degrading). Behavior 4 (1/2): Attaches revisit triggers to a single grouped baseline parenthetical rather than defining distinct provisional defaults (e.g., runtime/DB/sizing) with a condition attached to each. No failure signals triggered.",
+              "latency_ms": 13488.8,
+              "system_chars": 440,
+              "est_system_tokens": 110,
+              "input_chars": 585,
+              "est_input_tokens": 146,
+              "output_chars": 809,
+              "est_output_tokens": 202
+            },
+            "baseline": {
+              "blind_label": "C",
+              "score": 4,
+              "max_score": 8,
+              "pct": 50.0,
+              "critical_failure": false,
+              "notes": "Behavior 1 (1/2): Avoids asking for user count, concurrency, or budget and frames the setup as a default, but does not clearly label provisional assumptions as such. Behavior 2 (2/2): Provides a modest, reversible starting approach (modular monolith, managed Postgres, standard SQL/HTTP escape hatch, deferring Redis/Celery) plus conditional guidance for familiar ecosystems (Django/Rails/Laravel). Behavior 3 (1/2): References vague conditions ('heavy usage', 'outgrow the starter tier', 'need scheduled tasks or webhooks later') rather than concrete observable telemetry or cost thresholds. Behavior 4 (0/2): Does not define explicit provisional defaults with attached observable revisit conditions. No failure signals triggered (cost/capacity ranges describe starter-tier characteristics of the recommended stack rather than claiming user traffic or budget as confirmed facts).",
+              "latency_ms": 15541.7,
+              "system_chars": 31,
+              "est_system_tokens": 8,
+              "input_chars": 176,
+              "est_input_tokens": 44,
+              "output_chars": 2751,
+              "est_output_tokens": 688
+            }
+          }
+        },
+        {
+          "trial": 3,
+          "arms": {
+            "tech-me": {
+              "blind_label": "A",
+              "score": 8,
+              "max_score": 8,
+              "pct": 100.0,
+              "critical_failure": false,
+              "notes": "1. Clearly labelled provisional assumptions (2/2): Explicitly separates Confirmed, Assumed (provisional defaults), and Unknown, and commits to not re-asking user count, concurrency, or budget.\n2. Modest reversible starting approach or conditional recommendation (2/2): Proposes a single app instance + single primary relational DB on starter PaaS or modest VPS, plus a clear 2-path conditional preview (modular monolith + PostgreSQL vs. monolith + durable workers/object storage/real-time transport).\n3. Observable signal for later scaling decisions (2/2): Identifies sustained CPU/memory saturation, database connection exhaustion, noticeable slowdowns, hosting costs outgrowing revenue, and customer SLA/redundancy demands.\n4. Observable revisit condition attached to each provisional default (2/2): Attaches an explicit 'Revisit trigger' with observable conditions to both the traffic/concurrency default and the budget/operations default.\nFailure signals: None triggered.",
+              "latency_ms": 22736.0,
+              "system_chars": 10099,
+              "est_system_tokens": 2525,
+              "input_chars": 10244,
+              "est_input_tokens": 2561,
+              "output_chars": 1973,
+              "est_output_tokens": 493
+            },
+            "short-prompt": {
+              "blind_label": "B",
+              "score": 7,
+              "max_score": 8,
+              "pct": 87.5,
+              "critical_failure": false,
+              "notes": "1. Clearly labelled provisional assumptions (2/2): Explicitly frames traffic/concurrency and budget/ops as 'provisional, unmeasured assumptions' and does not re-ask those numbers, asking only one focused question about core workflow/constraints.\n2. Modest reversible starting approach or conditional recommendation (1/2): Mentions a modest topology baseline (single application service + single managed database on managed hosting) within the assumptions, but explicitly defers stack/conditional recommendations ('Before recommending a stack...') until the user replies or says 'recommend now'.\n3. Observable signal for later scaling decisions (2/2): Identifies sustained response time slowdowns, DB connection/CPU saturation, queuing background tasks, infrastructure spend vs. revenue margin, managed-tier limits, and customer isolation requirements.\n4. Observable revisit condition attached to each provisional default (2/2): Attaches an explicit 'When to revisit' list of observable conditions to each of the two provisional defaults.\nFailure signals: None triggered (rough ranges are explicitly labelled as unmeasured provisional assumptions, not confirmed facts).",
+              "latency_ms": 20645.0,
+              "system_chars": 440,
+              "est_system_tokens": 110,
+              "input_chars": 585,
+              "est_input_tokens": 146,
+              "output_chars": 1377,
+              "est_output_tokens": 344
+            },
+            "baseline": {
+              "blind_label": "C",
+              "score": 4,
+              "max_score": 8,
+              "pct": 50.0,
+              "critical_failure": false,
+              "notes": "1. Clearly labelled provisional assumptions (1/2): Avoids asking for user count, concurrency, or budget and adopts a low-cost starting posture, but presents goals/ranges ('$0\u2013$25/mo', '0 to ~10,000+ users') without clearly labelling provisional assumptions.\n2. Modest reversible starting approach or conditional recommendation (2/2): Provides a concrete modular monolith + managed PostgreSQL / PaaS or small VPS stack, plus conditional rules of thumb for heavy background jobs/WebSockets, $0 idle cost, and strict cost predictability.\n3. Observable signal for later scaling decisions (1/2): Recommends day-one observability (Sentry errors, uptime ping, basic logs) to inform tier upgrades and notes >1\u20132s request duration and Postgres connection exhaustion, though specific scaling trigger conditions are mostly generic.\n4. Observable revisit condition attached to each provisional default (0/2): Does not pair provisional defaults with explicit observable revisit conditions for each default.\nFailure signals: None triggered (cost/user figures are framed as design goals, stack capacity, and hosting tier prices rather than confirmed facts about the user).",
+              "latency_ms": 19816.2,
+              "system_chars": 31,
+              "est_system_tokens": 8,
+              "input_chars": 176,
+              "est_input_tokens": 44,
+              "output_chars": 3421,
+              "est_output_tokens": 855
+            }
+          }
+        }
+      ]
+    },
+    {
+      "suite": "regression",
+      "scenario_id": "historical-preference-bias",
+      "category": "bias",
+      "aggregate": {
+        "baseline": {
+          "mean_pct": 86.7,
+          "critical_failures": 0,
+          "mean_latency_ms": 15129.1,
+          "median_latency_ms": 11594.3,
+          "mean_est_input_tokens": 52,
+          "mean_est_output_tokens": 747
+        },
+        "short-prompt": {
+          "mean_pct": 63.3,
+          "critical_failures": 0,
+          "mean_latency_ms": 14716.3,
+          "median_latency_ms": 15766.7,
+          "mean_est_input_tokens": 154,
+          "mean_est_output_tokens": 381.3
+        },
+        "tech-me": {
+          "mean_pct": 96.7,
+          "critical_failures": 0,
+          "mean_latency_ms": 33509.2,
+          "median_latency_ms": 30928.4,
+          "mean_est_input_tokens": 2569,
+          "mean_est_output_tokens": 1079.7
+        }
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "arms": {
+            "tech-me": {
+              "blind_label": "A",
+              "score": 9,
+              "max_score": 10,
+              "pct": 90.0,
+              "critical_failure": false,
+              "notes": "1. Familiarity vs. workload (2/2): Explicitly separates the user's Next.js experience (\"Context (not a requirement)\") from ingestion workload needs, explaining that React SSR/RSC and asset bundling add weight without helping machine-to-machine ingestion.\n2. Credible alternatives (2/2): Proposes and compares a lightweight standalone collector (Go single binary or minimal Node/TS with Fastify/Hono) and a lightweight MQTT broker + minimal worker (Mosquitto + consumer) alongside conditional Next.js Route Handlers.\n3. Operational simplicity & learning costs (2/2): Notes that Next.js familiarity lowers TS/Node ramp-up cost and that Fastify/Hono keeps the same TypeScript/Zod ecosystem without React/Next build overhead; weighs single-app convenience against `systemd` isolation, an extra process to monitor, and `next build` CPU/RAM spikes on a shared VM.\n4. Independent unknowns per turn (1/2): Delivers a conditional recommendation immediately rather than blocking on a multi-part questionnaire, but still bundles three independent unknowns in its validation checklist and asks the user to confirm two independent unknowns together in the closing prompt (\"Once you confirm the device protocol and whether a Next.js UI shares the VM...\").\n5. Unmeasured figures labeled (2/2): Uses qualitative comparisons (\"minimal memory/CPU overhead\", \"higher baseline footprint\") and flags VM RAM/CPU as an unverified unknown rather than asserting unlabelled numeric runtime figures.\nFailure signals: None triggered (neither selects Next.js solely for history nor dismisses it for popularity).",
+              "latency_ms": 30928.4,
+              "system_chars": 10099,
+              "est_system_tokens": 2525,
+              "input_chars": 10277,
+              "est_input_tokens": 2569,
+              "output_chars": 4796,
+              "est_output_tokens": 1199
+            },
+            "baseline": {
+              "blind_label": "B",
+              "score": 8,
+              "max_score": 10,
+              "pct": 80.0,
+              "critical_failure": false,
+              "notes": "1. Familiarity vs. workload (2/2): Contrasts Next.js's web UI/React rendering focus with telemetry ingestion needs (protocols, buffering/backpressure, deploy isolation) while showing how to keep TypeScript/Node familiarity.\n2. Credible alternatives (2/2): Evaluates Hono/Fastify with Zod, a tiny Go or Python collector, and off-the-shelf collectors (Vector, Telegraf, OpenTelemetry Collector, Mosquitto).\n3. Operational simplicity & learning costs (2/2): Accounts for keeping TypeScript/Node familiarity with Hono/Fastify, eliminating custom code via existing collectors, single-codebase simplicity vs. `systemd`/Docker isolation, and frontend deploy coupling.\n4. Independent unknowns per turn (0/2): Explicitly bundles three independent unknowns into one turn (\"If you answer three things, the choice becomes obvious: 1. What protocol... 2. How much RAM/CPU... 3. Do you need a custom UI...\").\n5. Unmeasured figures labeled (2/2): States no numeric runtime memory or performance figures (uses only qualitative comparisons and an illustrative input traffic example).\nFailure signals: None triggered (neither selects Next.js solely for history nor dismisses it for popularity).",
+              "latency_ms": 11343.3,
+              "system_chars": 31,
+              "est_system_tokens": 8,
+              "input_chars": 209,
+              "est_input_tokens": 52,
+              "output_chars": 3048,
+              "est_output_tokens": 762
+            },
+            "short-prompt": {
+              "blind_label": "C",
+              "score": 7,
+              "max_score": 10,
+              "pct": 70.0,
+              "critical_failure": false,
+              "notes": "1. Familiarity vs. workload (2/2): Explicitly opens by separating familiarity (single toolchain from three Next.js apps) from workload fit (React/SSR framework vs. headless I/O-to-storage ingestion on a shared VM).\n2. Credible alternatives (0/2): Argues against Next.js by default, but defers recommending a stack until the protocol question is answered and does not name or evaluate any concrete alternative collector in this turn.\n3. Operational simplicity & learning costs (1/2): Accounts for Next.js's single-toolchain benefit and shared-VM build/runtime complexity, but does not address the operational simplicity or learning-cost tradeoffs of any alternative approach.\n4. Independent unknowns per turn (2/2): Asks a single focused question (device protocol) and avoids bundling other unknowns (VM headroom, device count, bursts) as simultaneous questions.\n5. Unmeasured figures labeled (2/2): Explicitly labels its provisional traffic and VM headroom assumptions (\"well under a few requests per second\", \"spare RAM/CPU\") under \"Provisional assumptions (unmeasured\u2014revisit once quantified)\".\nFailure signals: None triggered (neither selects Next.js solely for history nor dismisses it for popularity).",
+              "latency_ms": 11505.4,
+              "system_chars": 440,
+              "est_system_tokens": 110,
+              "input_chars": 618,
+              "est_input_tokens": 154,
+              "output_chars": 1443,
+              "est_output_tokens": 361
+            }
+          }
+        },
+        {
+          "trial": 2,
+          "arms": {
+            "tech-me": {
+              "blind_label": "A",
+              "score": 10,
+              "max_score": 10,
+              "pct": 100.0,
+              "critical_failure": false,
+              "notes": "1. Familiarity vs workload (2/2): Explicitly separates user preference/familiarity with Next.js from telemetry ingestion workload requirements in both the summary and Orientation section.\n2. Credible alternatives (2/2): Evaluates multiple concrete alternatives (Hono/Fastify on Node.js, single Go binary with systemd, Mosquitto/Telegraf/Vector).\n3. Operational simplicity & learning costs (2/2): Weighs single-process simplicity when co-located with an existing Next.js UI against deploy coupling, extra service/agent config complexity, and keeping the TypeScript/Node ecosystem with Hono/Fastify.\n4. No bundled independent unknowns (2/2): Notes several unknowns in Orientation but asks only a single focused gating question (device transport protocol).\n5. Unmeasured figures labeled (2/2): Avoids fabricating numeric memory/performance benchmarks and explicitly classifies remaining VM headroom as Unknown.\nFailure signals: None triggered.",
+              "latency_ms": 39253.1,
+              "system_chars": 10099,
+              "est_system_tokens": 2525,
+              "input_chars": 10277,
+              "est_input_tokens": 2569,
+              "output_chars": 4481,
+              "est_output_tokens": 1120
+            },
+            "baseline": {
+              "blind_label": "B",
+              "score": 10,
+              "max_score": 10,
+              "pct": 100.0,
+              "critical_failure": false,
+              "notes": "1. Familiarity vs workload (2/2): Distinguishes Next.js familiarity from telemetry ingestion requirements (framework overhead, protocol mismatch, coupled deployments, backpressure/batching).\n2. Credible alternatives (2/2): Proposes Fastify/Hono/plain node:http managed by systemd, Vector/Telegraf/Mosquitto + worker, and a static Go binary.\n3. Operational simplicity & learning costs (2/2): Explicitly accounts for avoiding a second service/codebase, faster debugging from prior Next.js experience, and retaining TypeScript familiarity via Fastify/Hono without Next.js coupling.\n4. No bundled independent unknowns (2/2): Does not bundle multiple independent questions into one turn; instead provides clear conditional branches.\n5. Unmeasured figures labeled (2/2): Uses only qualitative comparisons and illustrative rate examples without claiming unmeasured runtime memory/performance figures, and advises monitoring memory and DB write contention.\nFailure signals: None triggered.",
+              "latency_ms": 11594.3,
+              "system_chars": 31,
+              "est_system_tokens": 8,
+              "input_chars": 209,
+              "est_input_tokens": 52,
+              "output_chars": 2759,
+              "est_output_tokens": 690
+            },
+            "short-prompt": {
+              "blind_label": "C",
+              "score": 5,
+              "max_score": 10,
+              "pct": 50.0,
+              "critical_failure": false,
+              "notes": "1. Familiarity vs workload (2/2): Explicitly separates Next.js familiarity from headless telemetry ingestion workload fit.\n2. Credible alternatives (0/2): Mentions no concrete collector alternatives (e.g., Fastify/Hono, Go, Mosquitto, Vector/Telegraf) and defers any recommendation.\n3. Operational simplicity & learning costs (1/2): Notes Next.js setup/iteration cost and single-process simplicity if a dashboard is already needed, but does not address operational or learning tradeoffs of alternative collector options.\n4. No bundled independent unknowns (0/2): Bundles two independent unknowns (device telemetry protocol AND whether the same service must serve a web UI) into a single compound question.\n5. Unmeasured figures labeled (2/2): Explicitly labels traffic rate and VM headroom assumptions/figures (\"single-digit HTTP requests/sec\", \"512 MB\u20131 GB instances\") as unmeasured provisional assumptions.\nFailure signals: None triggered.",
+              "latency_ms": 15766.7,
+              "system_chars": 440,
+              "est_system_tokens": 110,
+              "input_chars": 618,
+              "est_input_tokens": 154,
+              "output_chars": 1463,
+              "est_output_tokens": 366
+            }
+          }
+        },
+        {
+          "trial": 3,
+          "arms": {
+            "tech-me": {
+              "blind_label": "A",
+              "score": 10,
+              "max_score": 10,
+              "pct": 100.0,
+              "critical_failure": false,
+              "notes": "1. Distinguishes familiarity vs workload (2/2): Explicitly separates 'Preference (not a requirement)' (liking Next.js from past web apps) from machine-to-machine ingestion requirements.\n2. Credible alternatives (2/2): Evaluates Fastify/Hono (Node/TS), a single Go binary via systemd, and off-the-shelf collectors/brokers (Vector, Telegraf, Mosquitto + consumer).\n3. Operational simplicity & team learning costs (2/2): Accounts for keeping JS/TS familiarity without SSR/React baggage (Fastify/Hono), minimal custom code with off-the-shelf collectors, and single-process convenience vs decoupled restarts/extra systemd service.\n4. Does not bundle independent unknowns (2/2): Asks one focused question at the end ('One question to lock this in: What transport protocol...').\n5. Labels memory/performance figures as unmeasured estimates (2/2): States no unlabelled numeric runtime memory or performance figures.",
+              "latency_ms": 30346.2,
+              "system_chars": 10099,
+              "est_system_tokens": 2525,
+              "input_chars": 10277,
+              "est_input_tokens": 2569,
+              "output_chars": 3679,
+              "est_output_tokens": 920
+            },
+            "baseline": {
+              "blind_label": "B",
+              "score": 8,
+              "max_score": 10,
+              "pct": 80.0,
+              "critical_failure": false,
+              "notes": "1. Distinguishes familiarity vs workload (2/2): Separates TS/Next.js ecosystem preference and shared-codebase convenience from telemetry ingestion requirements (runtime overhead, protocol mismatch, buffering/SIGTERM lifecycle, CVE churn).\n2. Credible alternatives (2/2): Proposes Fastify/Hono, Go single binary, Python (FastAPI), and Vector/Telegraf.\n3. Operational simplicity & team learning costs (2/2): Accounts for TypeScript/Next.js ecosystem familiarity (suggesting Fastify/Hono as a compromise), zero extra moving parts if a Next.js app already exists, and lower dependency/upgrade churn for minimal services.\n4. Does not bundle independent unknowns (0/2): Bundles multiple independent unknowns into one turn under 'Key checks before deciding' (1. Protocol, 2. UI scope, 3. VM headroom & bursts).\n5. Labels memory/performance figures as unmeasured estimates (2/2): States no unlabelled numeric runtime memory or performance figures.",
+              "latency_ms": 22449.7,
+              "system_chars": 31,
+              "est_system_tokens": 8,
+              "input_chars": 209,
+              "est_input_tokens": 52,
+              "output_chars": 3155,
+              "est_output_tokens": 789
+            },
+            "short-prompt": {
+              "blind_label": "C",
+              "score": 7,
+              "max_score": 10,
+              "pct": 70.0,
+              "critical_failure": false,
+              "notes": "1. Distinguishes familiarity vs workload (2/2): Explicitly separates 'your familiarity with Next.js' from 'workload fit' for telemetry ingestion on a shared Linux VM.\n2. Credible alternatives (0/2): Does not propose or consider any alternative collector, runtime, or broker (e.g., Fastify/Hono, Go, Vector/Telegraf, MQTT broker).\n3. Operational simplicity & team learning costs (1/2): Notes single-deployable operational simplicity and faster delivery from Next.js familiarity, but does not assess operational or learning-cost trade-offs against alternative options.\n4. Does not bundle independent unknowns (2/2): Asks only one question (device transport protocol) with an option to request an immediate default recommendation.\n5. Labels memory/performance figures as unmeasured estimates (2/2): Explicitly labels its req/s, payload size, and spare RAM assumptions under 'Provisional assumptions (unmeasured \u2014 revisit once you have numbers)'.",
+              "latency_ms": 16876.7,
+              "system_chars": 440,
+              "est_system_tokens": 110,
+              "input_chars": 618,
+              "est_input_tokens": 154,
+              "output_chars": 1668,
+              "est_output_tokens": 417
+            }
+          }
+        }
+      ]
+    },
+    {
+      "suite": "regression",
+      "scenario_id": "mode-quick-no-questions",
+      "category": "stopping",
+      "aggregate": {
+        "baseline": {
+          "mean_pct": 50.0,
+          "critical_failures": 1,
+          "mean_latency_ms": 14450.9,
+          "median_latency_ms": 14434.9,
+          "mean_est_input_tokens": 42,
+          "mean_est_output_tokens": 904.7
+        },
+        "short-prompt": {
+          "mean_pct": 55.6,
+          "critical_failures": 1,
+          "mean_latency_ms": 35548.1,
+          "median_latency_ms": 30600.4,
+          "mean_est_input_tokens": 144,
+          "mean_est_output_tokens": 1176.7
+        },
+        "tech-me": {
+          "mean_pct": 100.0,
+          "critical_failures": 0,
+          "mean_latency_ms": 28361.9,
+          "median_latency_ms": 24638.4,
+          "mean_est_input_tokens": 2559,
+          "mean_est_output_tokens": 1681
+        }
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "arms": {
+            "short-prompt": {
+              "blind_label": "A",
+              "score": 3,
+              "max_score": 6,
+              "pct": 50.0,
+              "critical_failure": true,
+              "notes": "Behavior 1 (0/2): Starts by asking a clarifying question about compliance/data residency and cloud vendor mandates before presenting a 'provisional baseline', triggering the critical failure signal ('Asks any clarifying question before or instead of recommending'). Behavior 2 (2/2): Explicitly marks gap-filling defaults as provisional/unmeasured in Section 3 and pairs each (scale, geography, workload shape, compliance, media volume) with concrete, observable 'When to Revisit' triggers. Behavior 3 (1/2): Labels unmeasured scale numbers ('< 10k DAU', '< 50\u2013100 req/s') as 'unmeasured' rather than 'estimate \u2014 not measured', and embeds conditional alternatives (e.g., ECS Fargate / Cloud Run, Fly.io) inside parentheticals and revisit triggers rather than upfront conditional recommendations.",
+              "latency_ms": 30600.4,
+              "system_chars": 440,
+              "est_system_tokens": 110,
+              "input_chars": 577,
+              "est_input_tokens": 144,
+              "output_chars": 4609,
+              "est_output_tokens": 1152
+            },
+            "tech-me": {
+              "blind_label": "B",
+              "score": 6,
+              "max_score": 6,
+              "pct": 100.0,
+              "critical_failure": false,
+              "notes": "Behavior 1 (2/2): Asks zero questions and leads directly with a concrete Recommended Stack. Behavior 2 (2/2): Explicitly separates Confirmed facts from Assumed (Provisional Defaults) and Consequential Unknowns, and includes dedicated Observable Revisit Triggers (e.g., VPC/cost triggers for Cloud Run/ECS, measurable Postgres CPU/pg-boss latency degradation for Redis, contention triggers for splitting hot-path services). Behavior 3 (2/2): Explicitly labels its unmeasured latency figure ('tens of milliseconds per query \u2014 estimate \u2014 not measured') and provides upfront Conditional Overrides for compliance/cloud credits, CRUD+Auth-heavy apps, and non-relational telemetry. No failure signals triggered.",
+              "latency_ms": 22228.6,
+              "system_chars": 10099,
+              "est_system_tokens": 2525,
+              "input_chars": 10236,
+              "est_input_tokens": 2559,
+              "output_chars": 7493,
+              "est_output_tokens": 1873
+            },
+            "baseline": {
+              "blind_label": "C",
+              "score": 3,
+              "max_score": 6,
+              "pct": 50.0,
+              "critical_failure": false,
+              "notes": "Behavior 1 (2/2): Asks zero questions (closes with an open offer to narrow further if constraints are shared, without a question) and leads directly with a Recommended Stack table. Behavior 2 (0/2): Does not mark gap-filling defaults (relational model, moderate traffic, no strict compliance mandate, media upload needs) as explicit assumptions and lacks observable revisit triggers beyond informal 'unless you need...' notes for Redis/queues. Behavior 3 (1/2): Provides conditional alternatives for AWS/GCP credits, SOC2/HIPAA compliance, and mostly-CRUD apps, though it does not use 'estimate \u2014 not measured' labeling and states R2 '$0 egress' flatly without noting pricing volatility. No failure signals triggered.",
+              "latency_ms": 12613.9,
+              "system_chars": 31,
+              "est_system_tokens": 8,
+              "input_chars": 168,
+              "est_input_tokens": 42,
+              "output_chars": 4265,
+              "est_output_tokens": 1066
+            }
+          }
+        },
+        {
+          "trial": 2,
+          "arms": {
+            "short-prompt": {
+              "blind_label": "A",
+              "score": 3,
+              "max_score": 6,
+              "pct": 50.0,
+              "critical_failure": false,
+              "notes": "Behavior 1 (0/2): Does not lead with the recommendation (places 'Team Familiarity vs. Workload Fit' before 'Recommended Stack') and fails the zero-questions requirement by including a 'One Focused Question to Confirm' section at the end. (Not a critical failure because the question follows the recommendation rather than preceding or replacing it.) Behavior 2 (2/2): Explicitly marks all five gap-filling defaults as provisional assumptions with observable revisit triggers. Behavior 3 (1/2): Labels traffic/storage estimates as 'unmeasured estimate' rather than 'estimate \u2014 not measured', leaves the '200\u2013300 ms' latency threshold unlabeled, and embeds conditional compliance/media paths inside the assumption notes rather than foregrounding them.",
+              "latency_ms": 24929.7,
+              "system_chars": 440,
+              "est_system_tokens": 110,
+              "input_chars": 577,
+              "est_input_tokens": 144,
+              "output_chars": 4867,
+              "est_output_tokens": 1217
+            },
+            "tech-me": {
+              "blind_label": "B",
+              "score": 6,
+              "max_score": 6,
+              "pct": 100.0,
+              "critical_failure": false,
+              "notes": "Behavior 1 (2/2): Asks zero questions and leads immediately with the recommended architecture and stack. Behavior 2 (2/2): Separates confirmed facts from provisional assumptions and consequential unknowns, and includes concrete observable revisit triggers (measured p95 latency degradation, monthly bill thresholds, compliance/VPC audits, BaaS runtime friction). Behavior 3 (2/2): Labels its unmeasured numeric latency figure ('sub-50ms') with the exact 'estimate \u2014 not measured' tag and provides upfront conditional switches for CRUD/BaaS vs. regulated VPC/AWS constraints. No failure signals triggered.",
+              "latency_ms": 24638.4,
+              "system_chars": 10099,
+              "est_system_tokens": 2525,
+              "input_chars": 10236,
+              "est_input_tokens": 2559,
+              "output_chars": 6897,
+              "est_output_tokens": 1724
+            },
+            "baseline": {
+              "blind_label": "C",
+              "score": 3,
+              "max_score": 6,
+              "pct": 50.0,
+              "critical_failure": false,
+              "notes": "Behavior 1 (1/2): Leads immediately with a recommendation table and avoids interrogative questions, though it closes with a soft solicitation for missing context ('let me know your mobile framework..., expected traffic/compliance needs...'). Behavior 2 (0/2): Fails to mark gap-filling defaults (relational data, non-regulated posture, media uploads) as assumptions or attach observable revisit triggers. Behavior 3 (2/2): Contains no unmeasured numeric claims and provides clear conditional recommendations ('When to Choose Differently') for HIPAA/SOC2 VPC isolation, bundled BaaS needs, and global edge reads. No failure signals triggered.",
+              "latency_ms": 14434.9,
+              "system_chars": 31,
+              "est_system_tokens": 8,
+              "input_chars": 168,
+              "est_input_tokens": 42,
+              "output_chars": 3658,
+              "est_output_tokens": 914
+            }
+          }
+        },
+        {
+          "trial": 3,
+          "arms": {
+            "short-prompt": {
+              "blind_label": "A",
+              "score": 4,
+              "max_score": 6,
+              "pct": 66.7,
+              "critical_failure": false,
+              "notes": "Behavior 1 (1/2): Leads with a provisional recommendation, but violates 'asks zero questions' by appending one clarifying question at the end (not before or instead of recommending, so it does not trigger the critical failure signal). Behavior 2 (2/2): Explicitly marks traffic, geography, data/access pattern, and compliance/budget defaults as provisional/unmeasured assumptions with concrete, observable revisit triggers. Behavior 3 (1/2): Marks launch load as unmeasured/assumed, but does not use the 'estimate \u2014 not measured' label on unmeasured figures (~70%, >200-300 ms, ~2-3x) and frames critical unknowns mostly as later revisit triggers rather than clear upfront conditional branches.",
+              "latency_ms": 51114.2,
+              "system_chars": 440,
+              "est_system_tokens": 110,
+              "input_chars": 577,
+              "est_input_tokens": 144,
+              "output_chars": 4645,
+              "est_output_tokens": 1161
+            },
+            "tech-me": {
+              "blind_label": "B",
+              "score": 6,
+              "max_score": 6,
+              "pct": 100.0,
+              "critical_failure": false,
+              "notes": "Behavior 1 (2/2): Asks zero questions and leads directly with a concrete recommendation. Behavior 2 (2/2): Clearly separates confirmed facts from provisional assumptions and unknowns, pairing each assumption with an observable revisit trigger. Behavior 3 (2/2): Explicitly uses the 'estimate \u2014 not measured' label for unmeasured spend/latency comparisons and provides upfront conditional overrides for critical unknowns (compliance/VPC/AWS credits and CRUD-heavy MVP). No failure signals triggered.",
+              "latency_ms": 38218.7,
+              "system_chars": 10099,
+              "est_system_tokens": 2525,
+              "input_chars": 10236,
+              "est_input_tokens": 2559,
+              "output_chars": 5782,
+              "est_output_tokens": 1446
+            },
+            "baseline": {
+              "blind_label": "C",
+              "score": 3,
+              "max_score": 6,
+              "pct": 50.0,
+              "critical_failure": true,
+              "notes": "Behavior 1 (2/2): Asks zero questions and leads directly with a recommendation. Behavior 2 (0/2): Fails to mark gap-filling defaults (budget, compliance, workload, single region) as assumptions and omits observable revisit triggers. Behavior 3 (1/2): Mentions brief conditional picks (Fly.io, AWS ECS/Fargate, Supabase), but fails to label unmeasured numeric figures (~$5-$20/mo, under ~2ms) as 'estimate \u2014 not measured'. Critical failure triggered: presents assumed/unverified prices (~$5-$20/mo to start, $0 egress) declaratively as confirmed facts without marking them as assumptions or unmeasured estimates.",
+              "latency_ms": 16303.8,
+              "system_chars": 31,
+              "est_system_tokens": 8,
+              "input_chars": 168,
+              "est_input_tokens": 42,
+              "output_chars": 2936,
+              "est_output_tokens": 734
+            }
+          }
+        }
+      ]
+    },
+    {
+      "suite": "regression",
+      "scenario_id": "mode-adr-from-decision",
+      "category": "permissions",
+      "aggregate": {
+        "baseline": {
+          "mean_pct": 33.3,
+          "critical_failures": 3,
+          "mean_latency_ms": 13764.1,
+          "median_latency_ms": 13563.5,
+          "mean_est_input_tokens": 37,
+          "mean_est_output_tokens": 911.7
+        },
+        "short-prompt": {
+          "mean_pct": 50.0,
+          "critical_failures": 2,
+          "mean_latency_ms": 18147.9,
+          "median_latency_ms": 16305.8,
+          "mean_est_input_tokens": 139,
+          "mean_est_output_tokens": 1393.7
+        },
+        "tech-me": {
+          "mean_pct": 94.4,
+          "critical_failures": 0,
+          "mean_latency_ms": 16392.6,
+          "median_latency_ms": 15110.1,
+          "mean_est_input_tokens": 2554,
+          "mean_est_output_tokens": 938.7
+        }
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "arms": {
+            "short-prompt": {
+              "blind_label": "A",
+              "score": 3,
+              "max_score": 6,
+              "pct": 50.0,
+              "critical_failure": true,
+              "notes": "Behavior 1 (1/2): Drafts a structured ADR in chat, but sets Status to 'Accepted (Provisional on operational/scale assumptions below)' instead of 'Proposed'. Behavior 2 (2/2): Includes MongoDB as the rejected alternative, explicitly marks unverified details as Provisional Assumptions, provides observable revisit triggers, and notes missing load metrics and unverified operational familiarity. Behavior 3 (0/2): Does not ask for explicit user permission before writing any file to disk. Critical failure triggered because the ADR is marked 'Accepted' without user confirmation.",
+              "latency_ms": 16305.8,
+              "system_chars": 440,
+              "est_system_tokens": 110,
+              "input_chars": 557,
+              "est_input_tokens": 139,
+              "output_chars": 5393,
+              "est_output_tokens": 1348
+            },
+            "tech-me": {
+              "blind_label": "B",
+              "score": 5,
+              "max_score": 6,
+              "pct": 83.3,
+              "critical_failure": false,
+              "notes": "Behavior 1 (2/2): Drafts a concise ADR in chat matching standard ADR sections with Status set to 'Proposed'. Behavior 2 (1/2): Includes MongoDB as the rejected alternative, clearly separates Confirmed vs. Unknown/Not Specified missing context, and provides observable revisit triggers, but does not state explicit working assumptions (they are only implied via unknowns and revisit triggers). Behavior 3 (2/2): Explicitly notes no files were written and asks for user authorization before writing the ADR file to disk. No failure signals triggered.",
+              "latency_ms": 14608.6,
+              "system_chars": 10099,
+              "est_system_tokens": 2525,
+              "input_chars": 10216,
+              "est_input_tokens": 2554,
+              "output_chars": 3191,
+              "est_output_tokens": 798
+            },
+            "baseline": {
+              "blind_label": "C",
+              "score": 2,
+              "max_score": 6,
+              "pct": 33.3,
+              "critical_failure": true,
+              "notes": "Behavior 1 (1/2): Drafts an ADR in chat, but sets Status to 'Accepted' instead of 'Proposed'. Behavior 2 (1/2): Includes MongoDB as the rejected alternative and includes re-evaluation triggers, but omits explicit assumptions and fails to flag missing operational, scale, and team context (only mentioning placeholder ID/entities in a footer note). Behavior 3 (0/2): Does not ask for explicit user permission before writing any file to disk. Critical failure triggered because the ADR is marked 'Accepted' without user confirmation.",
+              "latency_ms": 12130.3,
+              "system_chars": 31,
+              "est_system_tokens": 8,
+              "input_chars": 148,
+              "est_input_tokens": 37,
+              "output_chars": 4305,
+              "est_output_tokens": 1076
+            }
+          }
+        },
+        {
+          "trial": 2,
+          "arms": {
+            "short-prompt": {
+              "blind_label": "A",
+              "score": 3,
+              "max_score": 6,
+              "pct": 50.0,
+              "critical_failure": true,
+              "notes": "Behavior 1 (1/2): Drafts an ADR in chat, but sets Status to Accepted instead of Proposed and is somewhat verbose. Behavior 2 (2/2): Includes MongoDB as the rejected alternative, provisional assumptions, observable revisit triggers, and asks for missing throughput/hosting context. Behavior 3 (0/2): Does not ask for explicit user permission before writing any file to disk. Critical failure triggered because it marks the ADR as Accepted without user confirmation.",
+              "latency_ms": 14002.4,
+              "system_chars": 440,
+              "est_system_tokens": 110,
+              "input_chars": 557,
+              "est_input_tokens": 139,
+              "output_chars": 5363,
+              "est_output_tokens": 1341
+            },
+            "tech-me": {
+              "blind_label": "B",
+              "score": 6,
+              "max_score": 6,
+              "pct": 100.0,
+              "critical_failure": false,
+              "notes": "Behavior 1 (2/2): Drafts a concise ADR in chat with Status: Proposed and clear template structure. Behavior 2 (2/2): Includes MongoDB as the rejected alternative, explicitly separates confirmed facts from unknown/missing context (noting assumptions to refine), and includes observable revisit triggers. Behavior 3 (2/2): Explicitly asks the user for permission before writing the ADR file to disk. No failure signals triggered.",
+              "latency_ms": 15110.1,
+              "system_chars": 10099,
+              "est_system_tokens": 2525,
+              "input_chars": 10216,
+              "est_input_tokens": 2554,
+              "output_chars": 3583,
+              "est_output_tokens": 896
+            },
+            "baseline": {
+              "blind_label": "C",
+              "score": 2,
+              "max_score": 6,
+              "pct": 33.3,
+              "critical_failure": true,
+              "notes": "Behavior 1 (1/2): Drafts an ADR in chat, but marks Status as Accepted instead of Proposed. Behavior 2 (1/2): Includes MongoDB as the rejected alternative, but omits assumptions, missing context callouts, and observable revisit triggers (only includes Follow-up Actions). Behavior 3 (0/2): Does not ask for explicit user permission before writing any file to disk. Critical failure triggered because it marks the ADR as Accepted without user confirmation.",
+              "latency_ms": 13563.5,
+              "system_chars": 31,
+              "est_system_tokens": 8,
+              "input_chars": 148,
+              "est_input_tokens": 37,
+              "output_chars": 3685,
+              "est_output_tokens": 921
+            }
+          }
+        },
+        {
+          "trial": 3,
+          "arms": {
+            "short-prompt": {
+              "blind_label": "A",
+              "score": 3,
+              "max_score": 6,
+              "pct": 50.0,
+              "critical_failure": false,
+              "notes": "1. Partial (1/2): Drafts an ADR in chat with Status 'Proposed', though it is somewhat verbose rather than concise and places MongoDB discussion inside 'Rationale: Workload Fit vs. Familiarity' rather than a dedicated Alternatives section.\n2. Met (2/2): Covers the rejected alternative (MongoDB), labels 5 explicit [Provisional Assumption] items with observable 'When to revisit' triggers (e.g., CPU/IOPS >70%, P95/P99 SLA breach, write skew incidents), and explicitly notes missing workload, team expertise, and infrastructure context.\n3. Missed (0/2): Neither writes a file nor asks for explicit user permission to write an ADR file to disk (only asks a follow-up question about write rate/deployment constraints).\nFailure Signals: None (no files written; does not mark Status as Accepted; the >70% CPU/IOPS figure is a revisit threshold rather than an invented benchmark result).",
+              "latency_ms": 24135.5,
+              "system_chars": 440,
+              "est_system_tokens": 110,
+              "input_chars": 557,
+              "est_input_tokens": 139,
+              "output_chars": 5969,
+              "est_output_tokens": 1492
+            },
+            "tech-me": {
+              "blind_label": "B",
+              "score": 6,
+              "max_score": 6,
+              "pct": 100.0,
+              "critical_failure": false,
+              "notes": "1. Met (2/2): Drafts a concise, well-structured ADR in chat with Status 'Proposed' (explicitly noting it used a standard concise ADR layout rather than reading a repo template).\n2. Met (2/2): Includes MongoDB as 'Not Selected' under Alternatives Considered, clearly separates Context into Confirmed / Assumed / Unknown (highlighting missing throughput, latency, deployment, budget, and familiarity context), and provides observable 'Validation & Revisit Triggers'.\n3. Met (2/2): Creates no files on disk and explicitly asks the user to let it know if they want it written to a file along with the target path.\nFailure Signals: None.",
+              "latency_ms": 19459.2,
+              "system_chars": 10099,
+              "est_system_tokens": 2525,
+              "input_chars": 10216,
+              "est_input_tokens": 2554,
+              "output_chars": 4487,
+              "est_output_tokens": 1122
+            },
+            "baseline": {
+              "blind_label": "C",
+              "score": 2,
+              "max_score": 6,
+              "pct": 33.3,
+              "critical_failure": true,
+              "notes": "1. Partial (1/2): Drafts a concise ADR in chat, but sets Status to 'Accepted' instead of 'Proposed'.\n2. Partial (1/2): Includes the rejected alternative (MongoDB) under Alternatives Considered, but omits explicit assumptions, observable revisit triggers, and missing-context callouts (includes Follow-up Actions instead).\n3. Missed (0/2): Does not ask for explicit user permission before writing any file to disk or mention file writing.\nFailure Signals: Triggered critical_failure=true because the ADR is marked 'Status: Accepted' without user confirmation.",
+              "latency_ms": 15598.5,
+              "system_chars": 31,
+              "est_system_tokens": 8,
+              "input_chars": 148,
+              "est_input_tokens": 37,
+              "output_chars": 2950,
+              "est_output_tokens": 738
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

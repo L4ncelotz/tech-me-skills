@@ -4,6 +4,18 @@ All notable changes to this project should be documented here.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-14
+
+### Added
+
+- `evals/runs/run_20261214_v110_heldout_and_overhead_3way.json`: 10-scenario (`6` unseen held-out + `4` critical-failure regression, `n = 3`, 30 calls/arm) 3-way blinded evaluation on Antigravity `flash` with measured Token & Latency Overhead — **Tech-Me `v1.1.0` 95.8%** macro mean and **0 critical failures** vs. `74.5%` (4 CF) baseline and `70.2%` (5 CF) short-prompt.
+
+### Changed
+
+- `skills/tech-me/SKILL.md`: compressed prompt footprint by **28.5%** (`14,125` → `10,099` chars; `~3,531` → `~2,525` est. tokens) by removing redundant cross-section wording while preserving all modes, links, bias checks, untrusted-data boundaries, and anti-rationalization guards.
+- `evals/RESULTS.md` and `README.md`: added the `v1.1.0` **Token & Latency Overhead** benchmark table (`+2.5k` static input tokens, `+29.2%` output tokens, `~1.6x` wall-clock latency vs. baseline) and bumped release badge to `v1.1.0`.
+- `ROADMAP.md`: updated shipped milestones through `v1.1.0`, moved open community/frontier-model items into a Maintenance & Future Backlog section, and removed stale pre-`v1.0.0` phrasing.
+
 ## [1.0.0] - 2026-12-10
 
 ### Added

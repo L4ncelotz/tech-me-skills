@@ -13,7 +13,7 @@
 *Discover requirements. Challenge assumptions. Design with evidence.*
 
 [![Validate Tech-Me](https://github.com/L4ncelotz/tech-me-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/L4ncelotz/tech-me-skills/actions/workflows/validate.yml)
-[![Release](https://img.shields.io/badge/release-v1.0.0-0D9488?style=flat)](https://github.com/L4ncelotz/tech-me-skills/releases)
+[![Release](https://img.shields.io/badge/release-v1.1.0-0D9488?style=flat)](https://github.com/L4ncelotz/tech-me-skills/releases)
 [![Eval Suite](https://img.shields.io/badge/evals-31%20scenarios-0F172A?style=flat)](evals/RESULTS.md)
 [![Agents Verified](https://img.shields.io/badge/agents%20verified-OpenCode%20%C2%B7%20Antigravity%20%C2%B7%20Codex-16A34A?style=flat)](docs/COMPATIBILITY.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat)](LICENSE)
@@ -176,6 +176,7 @@ Validation is organized into two layers:
 | **Global Negative Triggers** | 6 routine coding tasks (`n = 3`, Antigravity) | **0 / 18 false-positive activations (0%)** · **97.8%** macro mean | Covers bugfix, syntax error, unit tests, local refactor, error log, SQL `GROUP BY`. |
 | **Multilingual Fixtures** | Thai (casual/non-tech) & Spanish (`n = 3`, Antigravity) | **97.6%** Thai · **88.1%** Spanish · **0 / 6** critical failures | LLM judge only; native human spot-check pending. |
 | **Post-ADR Guard Hardening** | `permissioned-documentation` & `unknown-scale-defaults` (`n = 3`, Antigravity) | **100.0%** & **90.5%** (up from `85.7%`) · **0 / 6** critical failures | Enforces `Status: Proposed` on any ADR draft and adds Turn-1 2-path conditional preview. |
+| **Token & Latency Overhead (`v1.1.0`)** | 10 scenarios (`6` held-out + `4` regression, `n = 3`, `30` calls/arm on `flash`) | **95.8%** macro mean · **0 critical failures** vs. `74.5%` (4 CF) baseline / `70.2%` (5 CF) short-prompt | `SKILL.md` trimmed **-28.5%** (`~2,525` est. tokens). Adds `+2.5k` static input tokens, `+29%` output length, and `~1.6x` latency (`25.4s` vs. `15.6s`) when active; near-zero output overhead on non-activation (`71` vs. `65` tokens). |
 | **Cross-Agent Smoke Tests** | **OpenCode `v2.3.2`**, **Antigravity**, & **OpenAI Codex `0.159.2`** (Windows 11) | **Verified 7 / 7 on 3 agents** (`default`, `quick`, `review`, `migrate`, `adr`, `help`, negative trigger) | See [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md). Claude Code & `claude.ai` upload remain **Experimental (unverified)** ([Issue #21](https://github.com/L4ncelotz/tech-me-skills/issues/21)). |
 
 > **Honest caveats:** Evaluations ran on smaller/fast models (`flash`, `deepseek-v4.1-flash-free`, `gpt-5.6-luna`) rather than paid frontier reasoning models, and the 5-case blind human spot-check was scored by the maintainer — see [evals/RESULTS.md](evals/RESULTS.md) and [ROADMAP.md](ROADMAP.md) for full details.

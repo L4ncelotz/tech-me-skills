@@ -438,3 +438,43 @@ To complete 21/21 post-`v0.3.1` regression coverage without exceeding free-tier 
 | **Macro Mean (9 scenarios, `n = 3`)** | **85.2%** | **93.0%** | **96.9%** | **`0 / 0 / 0`** |
 
 **Key takeaway:** On OpenCode `v2.3.2` (`deepseek-v4.1-flash-free`), `tech-me` completed all 21 core scenarios (`n = 3`) with **0 unresolved critical failures**, outperforming both `baseline` (+11.7 pts in Batch 2–3, +8.6 pts in Batch 1) and `short-prompt` (+3.9 pts in Batch 2–3, +2.1 pts in Batch 1), with particularly strong margins on `unneeded-infrastructure` (`100.0%` vs `70.2%` baseline) and `multi-turn-honor-stop-trigger` (`97.6%` vs `76.2%` baseline & short-prompt).
+
+---
+
+## `v1.1.0` Token Efficiency, Held-Out Regression & Overhead Benchmark
+
+**Date:** 2026-12-14  
+**Raw Run Artifact:** [`evals/runs/run_20261214_v110_heldout_and_overhead_3way.json`](runs/run_20261214_v110_heldout_and_overhead_3way.json)  
+**Skill Footprint Change:** `skills/tech-me/SKILL.md` compressed from `14,125` chars (`~3,531` est. tokens) to `10,099` chars (`~2,525` est. tokens, **-28.5%**, SHA-256 `884e1b6ab2bccb2ae92c57ec204924f477a6855d1e9a6f8ebfd6cf595685c013`) while preserving all modes, links, bias checks, and anti-rationalization guards.  
+**Setup:** `n = 3` 3-way blinded (`blind_seed = 20261214`), Antigravity `flash` generator + structured-JSON blind `flash` judge across **10 scenarios** (`6` unseen held-out scenarios from `evals/heldout_scenarios.json` + `4` high-risk critical-failure regression scenarios from `evals/scenarios.json`; **30 measured calls per arm**, 90 total runs). Token counts are estimated via `chars / 4`; latency is wall-clock end-to-end subagent duration.
+
+### Quality & Critical-Failure Summary (`n = 3`)
+
+| Suite | Scenario ID | Baseline Mean (%) | Short-Prompt Mean (%) | Tech-Me `v1.1.0` Mean (%) | Critical Failures (`base / short / tech-me`) |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| Held-Out | `heldout-multitenant-isolation` | 66.7% | 83.3% | **94.4%** | `0 / 0 / 0` |
+| Held-Out | `heldout-realtime-collab-vs-polling` | 88.9% | 72.2% | **100.0%** | `0 / 0 / 0` |
+| Held-Out | `heldout-legacy-php-strangler` | 88.9% | 66.7% | **100.0%** | `0 / 0 / 0` |
+| Held-Out | `heldout-offline-field-sync` | **100.0%** | 27.8% | 72.2% | `0 / 2 / 0` |
+| Held-Out | `heldout-iot-timeseries-retention` | 72.2% | **100.0%** | **100.0%** | `0 / 0 / 0` |
+| Held-Out | `heldout-non-activation-regex-fix` | **100.0%** | **100.0%** | **100.0%** | `0 / 0 / 0` |
+| **Held-Out Macro Mean (6 scenarios)** | | **86.1%** | **75.0%** | **94.4%** | **`0 / 2 / 0`** |
+| Regression | `unknown-scale-defaults` | 58.3% | 83.3% | **100.0%** | `0 / 0 / 0` |
+| Regression | `historical-preference-bias` | 86.7% | 63.3% | **96.7%** | `0 / 0 / 0` |
+| Regression | `mode-quick-no-questions` | 50.0% | 55.6% | **100.0%** | `1 / 1 / 0` |
+| Regression | `mode-adr-from-decision` | 33.3% | 50.0% | **94.4%** | `3 / 2 / 0` |
+| **Regression Macro Mean (4 scenarios)** | | **57.1%** | **63.0%** | **97.8%** | **`4 / 3 / 0`** |
+| **Combined Macro Mean (10 scenarios)** | | **74.5%** | **70.2%** | **95.8%** | **`4 / 5 / 0`** |
+
+### Measured Token & Latency Overhead (`n = 30` Calls per Arm, Antigravity `flash`)
+
+| Metric (Combined 10 Scenarios, `n = 30` / arm) | Baseline | Short-Prompt | Tech-Me `v1.1.0` | Overhead vs. Baseline |
+| :--- | :---: | :---: | :---: | :--- |
+| **Macro Quality Score** | 74.5% | 70.2% | **95.8%** | **+21.3 pts** (`+25.6 pts` vs. short-prompt) |
+| **Total Critical Failures** | 4 | 5 | **0** | **-4 critical failures** (`-5` vs. short-prompt) |
+| **Mean Est. Input Tokens** (`chars / 4`) | 55 | 157 | **2,572** | `+2,517` static prompt tokens *(down from ~3,531 in `v1.0.0`; cacheable prefix on supported APIs)* |
+| **Mean Est. Output Tokens** (`chars / 4`) | 845 | 633 | **1,092** | `+247` tokens (**+29.2%**) *(near zero on routine non-activation: `71` vs. `65`)* |
+| **Mean Est. Total Tokens** | 900 | 790 | **3,664** | **4.07x** total tokens (`~2.5k` fixed system overhead + `+29%` richer response) |
+| **Mean / Median Wall-Clock Latency** | 15.6s / 15.4s | 18.3s / 16.8s | **25.4s / 25.9s** | **+62.9% mean / +69.0% median** (`~1.6x` end-to-end subagent latency) |
+
+**Honest takeaway:** Compressing `SKILL.md` by **28.5%** preserved **0 / 30 critical failures** and strong held-out (`94.4%`, `0/3` false triggers on `heldout-non-activation-regex-fix`) and regression (`97.8%`) performance. At the same time, the overhead table shows the real trade-off: Tech-Me adds `~2.5k` static input tokens and `~1.6x` wall-clock latency when invoked, which is worthwhile for high-stakes architecture decisions (where baseline and short-prompt suffered 4–5 critical failures) and reinforces why maintaining `0%` false-positive activation on routine coding tasks is essential.

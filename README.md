@@ -165,6 +165,11 @@ Validation is organized into two layers:
 1. **Structural Validation (`scripts/validate_repo.py`, `tests/`, CI `skills-ref`):** Offline deterministic checks for YAML frontmatter, relative reference links, plugin manifest parity, and evaluation schema conformity, plus upstream `skills-ref validate ./skills/tech-me` in GitHub Actions.
 2. **Behavioral Evaluation Suite (`evals/`, 31 scenarios):** 3-way blinded evaluations comparing unprompted `baseline`, a ~110-token `short-prompt`, and `tech-me` against [evals/RUBRIC.md](evals/RUBRIC.md) and [evals/RUNBOOK.md](evals/RUNBOOK.md).
 
+<p align="center">
+  <img src="assets/tech-me-v1.1-benchmark.jpg" alt="Tech-Me v1.1: Fewer Tokens. Same Power. 28.5% fewer prompt tokens (3,531 to 2,525 est. tokens), 95.8% blinded evaluation, 0% false triggers." width="760" />
+</p>
+<p align="center"><sub><code>v1.1.0</code> prompt compression (estimated tokens via <code>chars / 4</code>) verified on 10 blinded scenarios (<code>n = 3</code>, Antigravity <code>flash</code>) with 0 critical failures and 0/21 false triggers on routine coding tasks.</sub></p>
+
 ### Evaluation & Safety At-a-Glance
 
 | Benchmark / Check | Scope & Harness | Key Result (`tech-me`) | Notes & Caveats |
@@ -215,7 +220,7 @@ tech-me/
 │   │   ├── playbook-hosting.md  # Compute & hosting decision criteria
 │   │   └── playbook-migration.md# Boundary & migration decision ladder
 │   └── assets/adr-template.md   # Optional ADR template (Status: Proposed)
-├── assets/                      # Brand icons (SVG light/dark + 512px PNG) & README demo GIF (excluded from skill ZIP)
+├── assets/                      # Brand icons (SVG light/dark + 512px PNG), demo GIF & v1.1 benchmark banner (excluded from skill ZIP)
 ├── docs/
 │   └── COMPATIBILITY.md         # Verified cross-agent smoke-test matrix
 ├── evals/

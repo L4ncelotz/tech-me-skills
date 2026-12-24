@@ -1,6 +1,6 @@
 # Database & Storage Playbook
 
-> **last_verified:** 2026-12-02
+> **Scope:** General architectural heuristics only — not live vendor pricing, quotas, or version-specific benchmarks. Treat time-sensitive facts as unverified unless confirmed against current primary sources.
 
 Load only when comparing databases, storage engines, caching, or persistence trade-offs. Do not invent prices, quotas, or benchmark numbers.
 

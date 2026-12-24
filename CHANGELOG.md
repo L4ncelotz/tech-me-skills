@@ -4,6 +4,13 @@ All notable changes to this project should be documented here.
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-24
+
+### Fixed
+
+- `skills/tech-me/references/playbook-{database,hosting,migration}.md`: replaced unrecorded `last_verified: 2026-12-02` date stamps with an explicit heuristic-only scope disclaimer so playbooks do not imply verified live vendor data (remediates Snyk audit finding `E004`).
+- `skills/tech-me/references/playbook-hosting.md`: aligned external documentation wording with `SKILL.md` so hosting limits and pricing are flagged as time-sensitive without instructing unprompted external URL lookups (tightens Snyk audit finding `W011`).
+
 ## [1.1.0] - 2026-12-14
 
 ### Added

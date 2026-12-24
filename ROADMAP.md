@@ -1,6 +1,6 @@
 # Tech-Me Roadmap
 
-**Status as of Dec 2026** · **Latest Release:** `v1.1.0` (all 6 `v1.0.0` stable release gates passed + `v1.1.0` token efficiency & overhead benchmark complete)
+**Status as of Dec 2026** · **Latest Release:** `v1.1.1` (all 6 `v1.0.0` stable release gates passed + `v1.1.0` token efficiency & overhead benchmark + `v1.1.1` Snyk remediation)
 This document outlines product direction and release criteria, not a binding schedule. For completed release details, see [CHANGELOG.md](CHANGELOG.md); for empirical benchmarks, see [evals/RESULTS.md](evals/RESULTS.md); for agent verification status, see [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
 
 ---

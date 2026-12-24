@@ -1,6 +1,6 @@
 # Boundary & Migration Playbook
 
-> **last_verified:** 2026-12-02
+> **Scope:** General architectural heuristics only — not live vendor pricing, quotas, or version-specific benchmarks. Treat time-sensitive facts as unverified unless confirmed against current primary sources.
 
 Load only when evaluating monolith vs modular monolith vs microservices, or migrating an existing system (`X -> Y`). Never propose a rewrite without observed constraint/bottleneck evidence.
 

@@ -1,8 +1,8 @@
 # Hosting & Compute Playbook
 
-> **last_verified:** 2026-12-02
+> **Scope:** General architectural heuristics only — not live vendor pricing, quotas, or version-specific benchmarks. Treat time-sensitive facts as unverified unless confirmed against current primary sources.
 
-Load only when choosing where and how to deploy, scale, or operate workloads. Verify current hosting limits and pricing against primary docs if tools permit; never invent current tiers.
+Load only when choosing where and how to deploy, scale, or operate workloads. Flag current hosting limits and pricing as time-sensitive; never invent current tiers or consult external URLs unless the user asks or supplies a source.
 
 ## Questions that split options
 
